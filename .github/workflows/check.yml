@@ -28,7 +28,8 @@ jobs:
           disk = {d for d in os.listdir(".agents/skills") if os.path.isdir(f".agents/skills/{d}")}
           missing = [(k, s) for k, v in packs.items() for s in v if s not in disk]
           assert not missing, f"Missing skills in packs.json: {missing}"
-          assert set(packs["all"]) == disk, f"packs.all drift: {set(packs[\"all\"]) ^ disk}"
+          drift = set(packs["all"]) ^ disk
+          assert not drift, f"packs.all drift: {drift}"
           print(f"packs.json OK ({len(disk)} skills across {len(packs)} packs)")
           '
       - name: Smoke-test sync-skills (init, preservation, pruning)
