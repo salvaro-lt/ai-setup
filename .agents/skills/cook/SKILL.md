@@ -21,7 +21,7 @@ or the codebase defines them.
 ## Core Principles
 
 1. **Repo adapter first:** Obey `.agents/cook.config.md`, `AGENTS.md`, and `LESSONS.md`.
-2. **One blueprint, zero drift:** `docs/product/` (`PRODUCT.md`, `DESIGN.md`, `ROADMAP.md`, `STATE.md`) is the single source of truth. Any founder change updates `docs/product/` first via the `feedback` skill.
+2. **One blueprint, zero drift (multi-player safe):** `PRODUCT.md`, `DESIGN.md`, and `ROADMAP.md` are the committed source of truth; `docs/product/STATE.md` is **local-only** (gitignored, never committed in PRs). Derive shared global progress from `ROADMAP.md` (`[x]` shipped) + open GitHub PRs (in-flight). Any founder change updates `docs/product/` first via the `feedback` skill.
 3. **Visual quality locked upfront:** Never build business features before locking tokens & shells (Milestone 0) — or in `--polish` mode, before capturing live baseline screenshots.
 4. **Thin vertical milestones (≤ 1,500 net LOC):** Split anything larger into `M<N>a` / `M<N>b`. Keep net codebase size flat or shrinking via a dead-code sweep before review.
 5. **Real proof, never green mocks:** Static checks + real DB/module tests + E2E journeys (with Full HD video if configured) + live browser walkthrough (desktop `1440px` + mobile `390px`, 0 console/network errors).
@@ -32,7 +32,7 @@ or the codebase defines them.
    - Delegated children **never** call `watch_pull_request`; they run commands synchronously until exit and end their final line with `PR <full URL>, head <SHA>, checks and reviews <state>`.
 8. **Clean worktrees & fresh coordinator context:**
    - Remove temporary worktrees and merged local branches immediately after each shipped milestone.
-   - When the coordinator thread crosses ~400–500 items (or 2 batch checkpoints), persist exact state in `docs/product/STATE.md` and tell the user to continue in a fresh thread (`/cook`) so context stays crisp.
+   - When the coordinator thread crosses ~400–500 items (or 2 batch checkpoints), persist exact local state in `docs/product/STATE.md` (untracked) and tell the user to continue in a fresh thread (`/cook`) so context stays crisp.
 
 ---
 
@@ -43,7 +43,7 @@ or the codebase defines them.
 | New product / no `docs/product/` | **Full Kickoff** | Phase 1 → Phase 2 (M0) → Phase 3 |
 | Existing app + `"cook --polish"` or *"make this app awesome / 8–10 items"* | **Audit-to-Cook (`--polish`)** | [references/polish-mode.md](references/polish-mode.md) → Phase 3 |
 | `docs/product/` exists & `M0` unchecked | **Visual Lock** | Phase 2 (M0) |
-| `docs/product/` exists & `M0` `[x]` | **Autonomous Loop** | Phase 3 (`M1..MN`) |
+| `docs/product/` exists & `M0` `[x]` (or explicit target, e.g. `full cook M12`) | **Autonomous Loop** | Phase 3 (`M1..MN`) |
 | Founder feedback / *"I don't like X"* / `"/cook change"` | **Feedback & Course-Correct** | Run `feedback` skill → Phase 5 |
 
 ---
@@ -58,7 +58,7 @@ or the codebase defines them.
    - Explicit V1 non-goals
    - Language, realistic demo/seed data, roles/flags
    - Autonomy cadence: `full-cook` (`checkpoint_every: 2` milestones, default) vs `milestone` (pause every 1) vs `unattended`
-3. **Write `docs/product/`** using [references/templates.md](references/templates.md): `PRODUCT.md`, `DESIGN.md`, `ROADMAP.md`, `STATE.md`.
+3. **Write `docs/product/`** using [references/templates.md](references/templates.md): commit `PRODUCT.md`, `DESIGN.md`, `ROADMAP.md`; keep `docs/product/STATE.md` local-only and add `docs/product/STATE.md` to `.gitignore`.
 4. Present a concise summary and wait for **one** approval before M0.
 
 ---
@@ -75,37 +75,38 @@ or the codebase defines them.
 ## Phase 3: Autonomous Cooking Loop (`M1..MN`)
 
 ### 3.0 Preflight & Hygiene (Before Spawning Any Worker)
-1. **Worktree hygiene:** Run `git worktree prune` and verify the target milestone branch does not already exist locally (`git branch --list <branch>`) so worktree creation never fails with `branch_already_exists`.
+1. **Remote claim check & worktree hygiene:** Run `git fetch origin --prune`, `git worktree prune`, and inspect `gh pr list --state open`, remote branches (`git branch -r --list 'origin/feat/m*'`), and local branches (`git branch --list <branch>`). Skip any milestone already claimed by an open PR or remote `feat/m<N>-*` branch unless explicitly asked to take over, and ensure no stale local branch breaks worktree creation.
 2. **Optional skill freshness ping:** If `.agents/.ai-setup-lock.json` exists, note if a sync is needed (never block cooking on it).
 3. **CI & `dev` health:** Verify default branch CI and live `dev` health URL (from `.agents/cook.config.md`) are green; fix red baseline first.
-4. **Upfront blocker audit:** Check upcoming milestones for missing secrets, external accounts, or undecided product calls. Record blockers in `docs/product/STATE.md` and keep shipping independent unblocked milestones; only pause with `request_secret` if **no** unblocked milestone remains.
+4. **Upfront blocker audit:** Check upcoming milestones for missing secrets, external accounts, or undecided product calls. Record blockers locally in `docs/product/STATE.md` (untracked) and keep shipping independent unblocked milestones; only pause with `request_secret` if **no** unblocked milestone remains.
 
 ### 3.1 Pick & Dispatch
-- Pick next unblocked `[ ] M<N>`. Split if > ~1,500 net LOC (`M<N>a`, `M<N>b`).
+- Pick next unclaimed, unblocked `[ ] M<N>` — or the explicit milestone requested (e.g., `full cook M12`) for disjoint teammate tracks. Skip milestones claimed by an open PR or remote `feat/m<N>-*` branch unless explicitly asked to take over. Split if > ~1,500 net LOC (`M<N>a`, `M<N>b`).
 - Launch **up to 2** milestones in parallel **only** if they touch completely disjoint domains/files and do not collide on sequential SQL migrations. Otherwise run strictly sequentially.
 - **Do not write feature code in the coordinator.** Spawn each milestone via `delegate_task` (`isolation: "worktree"`) with `PRODUCT.md`, `DESIGN.md`, `ROADMAP.md`, `AGENTS.md`, `LESSONS.md`, and `.agents/cook.config.md`. End the coordinator turn immediately and let T3 wake you.
 
 ### 3.2 Inside Each Milestone Worktree
-1. **Risky-milestone pre-check (if touching DB migrations, auth/RLS, workers, or cross-module contracts):** One parallel read-only consult across 2 distinct providers (max 10 lines each) before coding.
-2. **Vertical slices:** Schema/Migrations → Auth/Permissions → API/RPC → UI composed strictly from locked shells → Repo-specific hooks from `.agents/cook.config.md` (e.g. admin testing playground, onboarding tour, AI tools) → Real tests.
-3. **Minimal code & dead-code sweep:** Delete retired routes, unused exports, dead styles, and superseded components so net size stays tight.
-4. **4-Layer Verification Gate (run all applicable layers from `.agents/cook.config.md`):**
+1. **Claim immediately via Draft PR:** As soon as the worktree is created (before coding), push an initial branch/WIP commit (`feat/m<N>-<slug>`), open a **Draft PR** (`WIP: M<N> <title>`), and call `link_pull_request` so teammates/coordinators see `M<N>` is claimed immediately.
+2. **Risky-milestone pre-check (if touching DB migrations, auth/RLS, workers, or cross-module contracts):** One parallel read-only consult across 2 distinct providers (max 10 lines each) before coding.
+3. **Vertical slices:** Schema/Migrations → Auth/Permissions → API/RPC → UI composed strictly from locked shells → Repo-specific hooks from `.agents/cook.config.md` (e.g. admin testing playground, onboarding tour, AI tools) → Real tests. For DB migrations, prefer timestamped filenames; if the repo uses sequential numbers, check `origin/<default>` and open PRs first and rebase/renumber before merging if another PR landed first.
+4. **Minimal code & dead-code sweep:** Delete retired routes, unused exports, dead styles, and superseded components so net size stays tight.
+5. **4-Layer Verification Gate (run all applicable layers from `.agents/cook.config.md`):**
    - **L1 Static + Unit:** typecheck, lint, unit/invariant tests
    - **L2 Real DB / Integration:** real database/module tests (upgrade shallow mocks you touch)
    - **L3 E2E Journeys:** Playwright/CLI specs covering every `Given / When / Then` journey + reload persistence + empty/error states (+ Full HD `1920x1080` video proof if configured)
    - **L4 Live Dogfooding:** desktop `1440px` + mobile `390px`, 0 console errors, 0 uncaught rejections, 0 unexpected `4xx`/`5xx`, screenshots captured
-5. **Cross-Model Single-Pass Review (Parallel, Max 1 Fix Round):**
+6. **Cross-Model Single-Pass Review (Parallel, Max 1 Fix Round):**
    Call `orchestrator_capabilities` and pick **top available models from distinct providers** (never the implementer alone):
    - **Visual/UX reviewer (e.g., Antigravity top Gemini or Claude):** inspects `1440px` + `390px` screenshots against `DESIGN.md` + [references/visual-bar.md](references/visual-bar.md).
    - **Correctness/Security/Dead-Code reviewer(s) (e.g., Codex top GPT + Claude):** inspects `git diff` for data loss, auth/RLS/security holes, race conditions, broken callers, dead code, and missing roadmap journeys. No style nitpicks, no `/10` scores.
-   Fix concrete findings in **one** focused pass, re-verify affected checks/screenshots, update `ROADMAP.md` (`[x]`), `STATE.md`, and `LESSONS.md`.
-6. **Open & Link PR:** Open PR with Milestone Proof Pack, call `link_pull_request`, and end final line with:
+   Fix concrete findings in **one** focused pass, re-verify affected checks/screenshots, update `ROADMAP.md` (`[x]`) and `LESSONS.md` (never commit `docs/product/STATE.md`).
+7. **Mark Ready & Link PR:** Update the Draft PR with the Milestone Proof Pack, mark it ready for review (`gh pr ready`), call `link_pull_request`, and end final line with:
    `PR <full URL>, head <SHA>, checks and reviews <state>`
 
 ### 3.3 Coordinator Merge, Live `dev` Verification & Cleanup
-1. Call `watch_pull_request` if checks are pending and end turn. Once green, merge (serializing parallel PRs with rebase + fast check re-run).
-2. If `.agents/cook.config.md` defines a `dev` deploy/health target, track deploy cleanly (no 600s blocking watch), verify health endpoint + live `dev` browser flow (0 console/network errors). Fix immediately if `dev` breaks — never move on while `dev` is red.
-3. Remove the temporary worktree (`git worktree remove`) and local feature branch, call `unwatch_pull_request`, post a 3-line progress ping, and increment `completed_in_batch`.
+1. **Serialized merge:** Before merging, rebase onto latest `origin/<default>` (renumbering sequential DB migrations if another PR landed first) — or use GitHub Merge Queue — and verify green CI on the updated head. Call `watch_pull_request` if checks are pending and end turn; merge only once green on the latest head.
+2. **Safe shared `dev` verification:** If `.agents/cook.config.md` configures a per-PR preview environment, verify there; otherwise on shared live `dev`, track deploy cleanly (no 600s blocking watch) and confirm the deployed commit SHA includes your merged commit before running health/browser checks (0 console/network errors). If a teammate's deploy is mid-rollout, wait for the rollout containing your SHA instead of treating their rollout as your failure. Fix immediately if your commit breaks `dev` — never move on while `dev` is red.
+3. Remove the temporary worktree (`git worktree remove`) and local feature branch, call `unwatch_pull_request`, update local `docs/product/STATE.md` (untracked), post a 3-line progress ping, and increment `completed_in_batch`.
 4. **Batch Checkpoint (default every 2 milestones):** Present merged PRs, net LOC, live `dev` URLs, screenshots/videos (`![journey](/abs/path/video.webm)`), and any blocked items. Pause for founder sign-off or `/feedback`.
 
 ---
@@ -120,6 +121,7 @@ When all milestones are `[x]` and verified:
 
 ## Phase 5: Founder Feedback & Course Correction (`/cook change`)
 
-1. Run the `feedback` skill FIRST so `docs/product/PRODUCT.md`, `DESIGN.md`, `ROADMAP.md`, and `STATE.md` reflect the change cleanly (never patch code without updating the blueprint).
-2. If an in-flight worker conflicts with the change, cancel or let it finish cleanly — never let two branches fight over the same files.
-3. Fix at the right layer (fix locked shells for visual/layout critiques, delete superseded code, lock with regression tests), verify, PR → merge → live `dev` check → clean up worktree, and resume cooking if requested.
+1. Check open PRs (`gh pr list --state open`) first — warn if any in-flight teammate PR overlaps `DESIGN.md`, locked UI shells, or affected `ROADMAP.md` milestones.
+2. Run the `feedback` skill FIRST so `docs/product/PRODUCT.md`, `DESIGN.md`, and `ROADMAP.md` (plus local untracked `STATE.md`) reflect the change cleanly (never patch code without updating the blueprint).
+3. If an in-flight worker conflicts with the change, cancel or let it finish cleanly — never let two branches fight over the same files.
+4. Fix at the right layer (fix locked shells for visual/layout critiques, delete superseded code, lock with regression tests), verify, PR → merge → live `dev` check → clean up worktree, and resume cooking if requested.

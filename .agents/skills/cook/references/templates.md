@@ -127,14 +127,17 @@ Keep every file tight, scannable, and concrete. Long prose gets ignored; crisp t
 
 ---
 
-## 4. `docs/product/STATE.md`
+## 4. `docs/product/STATE.md` *(Local-Only — Gitignored)*
+
+> **Multi-player rule:** Add `docs/product/STATE.md` to `.gitignore` and **never commit it in PRs**. Each developer/coordinator keeps local thread handoff state here; derive shared global progress from `docs/product/ROADMAP.md` (`[x]` shipped) + open GitHub PRs (in-flight).
 
 ```markdown
-# Cooking State
+# Local Cooking State (Untracked / Gitignored)
 
 - **Active Milestone:** M0
 - **Branch / Worktree:** `feat/m0-design-system`
-- **Last Completed:** —
+- **Claimed PR:** `#<num>` *(draft | ready)*
+- **Last Completed (Local):** —
 - **Batch Progress:** `0 / 2` milestones since last founder checkpoint
 - **Verification Commands:**
   - `pnpm typecheck && pnpm lint && pnpm test:unit`

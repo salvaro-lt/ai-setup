@@ -3,18 +3,19 @@ name: feedback
 description: >-
   Process founder or user feedback, bug reports, UX dislikes, screenshots, or
   feature ideas and automatically update docs/product/PRODUCT.md,
-  docs/product/ROADMAP.md, docs/product/DESIGN.md, and docs/product/STATE.md
-  with zero contradictions. Use when the user says "feedback", "/feedback",
-  "update roadmap", "update product", "I don't like X", "add this to roadmap",
-  or drops product notes/screenshots.
+  docs/product/ROADMAP.md, docs/product/DESIGN.md, and local
+  docs/product/STATE.md with zero contradictions. Use when the user says
+  "feedback", "/feedback", "update roadmap", "update product", "I don't like X",
+  "add this to roadmap", or drops product notes/screenshots.
 ---
 
 # Feedback — Auto-Update Product Blueprint & Roadmap
 
 Turn raw founder/user feedback (single tweak, screenshot, or a messy dump of
 10 thoughts in any language) into clean, contradiction-free updates to
-`docs/product/` — keeping `PRODUCT.md`, `DESIGN.md`, `ROADMAP.md`, and
-`STATE.md` as the single source of truth before any code changes.
+`docs/product/` — keeping committed `PRODUCT.md`, `DESIGN.md`, and `ROADMAP.md`
+as the single source of truth (with `STATE.md` kept local-only / gitignored)
+before any code changes.
 
 ## When to Use
 
@@ -23,18 +24,24 @@ Turn raw founder/user feedback (single tweak, screenshot, or a messy dump of
 - Founder dumps ideas and wants `PRODUCT.md` and `ROADMAP.md` updated
   automatically (without writing code yet, OR right before running `cook`).
 
-## Step 1: Read Current Blueprint & Repo Adapter
+## Step 1: Read Current Blueprint, Repo Adapter & Open PRs
 
 Read (whichever exist):
 - `docs/product/PRODUCT.md`
 - `docs/product/ROADMAP.md`
 - `docs/product/DESIGN.md`
-- `docs/product/STATE.md`
+- `docs/product/STATE.md` *(local-only, gitignored)*
 - `.agents/cook.config.md` (if present)
 
+**Multi-player guard:** Run `gh pr list --state open` before editing `DESIGN.md`
+/ locked UI shells or `ROADMAP.md`. If an in-flight teammate PR overlaps those
+files, shells, or milestones, warn the user explicitly so work can be
+coordinated before merging.
+
 If `docs/product/` does not exist yet, initialize minimal `PRODUCT.md`,
-`ROADMAP.md`, and `STATE.md` from the `cook` skill templates (pre-filled from a
-30-second repo scan) before applying the feedback.
+`ROADMAP.md`, and local `STATE.md` from the `cook` skill templates (pre-filled
+from a 30-second repo scan) and add `docs/product/STATE.md` to `.gitignore`
+before applying the feedback.
 
 ## Step 2: Triage Every Feedback Item
 
@@ -46,7 +53,7 @@ classify each one:
 | **Product behavior, workflow, entity, invariant, or non-goal** | `docs/product/PRODUCT.md` | Update the matching journey, entity table, invariant, or non-goal. Never append a contradictory rule — edit or replace the old one. |
 | **Visual taste, layout, shell, density, copy, or interaction pattern** | `docs/product/DESIGN.md` (+ `docs/product/references/`) | Save any attached reference screenshot to `docs/product/references/<slug>.png`. Update tokens, locked shell rules, or forbidden patterns so every screen inherits the fix. |
 | **Bug fix, polish tweak, priority shift, or new feature** | `docs/product/ROADMAP.md` | Route to the right slot (see **Roadmap Routing** below) with explicit slices and `Given / When / Then` acceptance journeys. |
-| **Urgent blocker or change affecting active work** | `docs/product/STATE.md` | Record under `Open Issues / Blockers` or `Founder Feedback Queue`; flag if an active `cook` milestone/worktree is invalidated. |
+| **Urgent blocker or change affecting active work** | `docs/product/STATE.md` *(local-only, gitignored)* | Record locally under `Open Issues / Blockers` or `Founder Feedback Queue`; flag if your active `cook` milestone/worktree or an open teammate PR is invalidated. |
 
 ### Roadmap Routing Rules
 
@@ -63,16 +70,17 @@ Before finishing edits, check across all `docs/product/*.md` files:
 - **Zero contradictions:** If feedback reversed an earlier decision (e.g., "use centered modal instead of right drawer"), grep `PRODUCT.md`, `DESIGN.md`, and `ROADMAP.md` for the old wording and update EVERY occurrence.
 - **Testable criteria:** Every new or modified `[ ]` roadmap item has at least one concrete `Given / When / Then` journey (including reload/edge state where relevant).
 - **Size guard:** No newly edited milestone exceeds ~1,500 net LOC; split into `a`/`b` if it grew too big.
-- **Feedback log:** Append a compact dated entry (1 line per item) to a `## Feedback Log` section at the bottom of `docs/product/STATE.md` (`YYYY-MM-DD — <summary> → <file(s) updated>`).
+- **Feedback log (local-only):** Append a compact dated entry (1 line per item) to a `## Feedback Log` section at the bottom of local `docs/product/STATE.md` (`YYYY-MM-DD — <summary> → <file(s) updated>`). Never commit `docs/product/STATE.md` in shared PRs.
 
 ## Step 4: Git & Handoff Mode
 
 Choose based on user intent (ask only if genuinely ambiguous):
 
 - **Docs-only capture (default when user asks to "update roadmap/product" or dumps backlog feedback):**
-  - Keep changes strictly inside `docs/product/`.
+  - Keep committed changes strictly inside `docs/product/` (`PRODUCT.md`, `DESIGN.md`, `ROADMAP.md`, `references/` — never stage or commit `docs/product/STATE.md`).
   - Show a crisp **Blueprint Diff Summary** table:
     `| Feedback item | Files updated | Roadmap slot / action |`
+  - Call out any open-PR overlap warnings discovered in Step 1.
   - If on a clean working tree and the repo uses PRs, offer (or commit if asked) `docs(product): apply founder feedback (<slug>)`.
 - **Immediate fix (`"/cook change"` or user asks to fix/implement right now):**
   - Complete Steps 1–3 first, then immediately proceed with **Phase 5** of the `cook` skill to implement, prove, review, and ship the fix to `dev`.

@@ -12,7 +12,8 @@ This file is owned by this repository and is NEVER overwritten by `ai-setup sync
 
 ## Dev Deployment & Live Verification
 - **Dev URL:** *(e.g. `https://dev.example.com`)*
-- **Health endpoint:** *(e.g. `https://dev.example.com/api/health/ready`)*
+- **Health endpoint:** *(e.g. `https://dev.example.com/api/health/ready` — include deployed commit SHA if available for multi-player rollout checks)*
+- **Preview environment:** *(optional, e.g. per-PR preview URL pattern to avoid shared `dev` contention)*
 - **Deploy workflow:** *(e.g. GitHub Actions `Deploy` -> Coolify)*
 
 ## Repo-Specific Platform Conventions

@@ -16,10 +16,8 @@ Create lightweight versions of:
 - `docs/product/PRODUCT.md` — concise current-state summary + core invariants
 - `docs/product/DESIGN.md` — locked polish rules & target aesthetic (derived from existing UI + `references/visual-bar.md`)
 - `docs/product/ROADMAP.md` — **8–10 concrete, high-impact items** grouped into **2–4 thin milestones** (`P1`, `P2`, `P3`, each ≤ ~1,500 net LOC) with `Given / When / Then` acceptance journeys. Mark `M0` as `[x] Existing UI baseline captured`.
-- `docs/product/STATE.md` — starting at `P1`.
+- `docs/product/STATE.md` *(local-only, gitignored — add to `.gitignore` and never commit in PRs)* — starting at `P1`.
 
 ## Step 3: Single Founder Approval → Full Cook
 
-Show the ranked 8–10 item list + milestone grouping in one compact table and
-ask for a single **"go"** (or quick swaps). Once confirmed, jump straight into
-**Phase 3 (Autonomous Cooking Loop)** in `SKILL.md`.
+Check `gh pr list --state open` if teammates are active on the repo so polish milestones don't collide with in-flight PRs. Show the ranked 8–10 item list + milestone grouping in one compact table and ask for a single **"go"** (or quick swaps). Once confirmed, jump straight into **Phase 3 (Autonomous Cooking Loop)** in `SKILL.md`.
