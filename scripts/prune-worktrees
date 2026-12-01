@@ -94,6 +94,8 @@ def is_pushed_or_merged(repo: Path, commit: str) -> bool:
 
 
 def main() -> int:
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(line_buffering=True)
     parser = argparse.ArgumentParser(description="Safely prune stale git worktrees.")
     parser.add_argument("--apply", action="store_true", help="Actually delete safe worktrees (default: dry-run)")
     parser.add_argument("--repos", nargs="*", help="Explicit repo paths (default: scan ~/Projects)")
