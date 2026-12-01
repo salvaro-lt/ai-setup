@@ -1,0 +1,22 @@
+{
+  "name": "@salvaro/ai-setup",
+  "version": "1.0.0",
+  "description": "Shared agent skills (cook, feedback, sdlc, release) and auto-sync CLI for AI-assisted repositories",
+  "type": "module",
+  "bin": {
+    "ai-setup": "bin/ai-setup.mjs"
+  },
+  "files": [
+    ".agents",
+    "bin",
+    "packs.json",
+    "scripts",
+    "templates",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/salvaro-lt/ai-setup.git"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,19 @@
+# Cook Repo Adapter
+
+Project-specific overrides read by the `cook`, `feedback`, and `release` skills.
+This file is owned by this repository and is NEVER overwritten by `ai-setup sync`.
+
+## Stack & Commands
+- **Default branch:** `main`
+- **Fast static + unit gate:** `pnpm typecheck && pnpm lint && pnpm test`
+- **Real DB / integration gate:** *(leave blank if not applicable)*
+- **E2E / browser proof command:** *(e.g. `pnpm e2e` or `<cli> e2e --changed --video`)*
+- **Local app URL:** `http://localhost:3000`
+
+## Dev Deployment & Live Verification
+- **Dev URL:** *(e.g. `https://dev.example.com`)*
+- **Health endpoint:** *(e.g. `https://dev.example.com/api/health/ready`)*
+- **Deploy workflow:** *(e.g. GitHub Actions `Deploy` -> Coolify)*
+
+## Repo-Specific Platform Conventions
+- *(e.g. admin playground route, onboarding tour, AI assistant tool registry, auth/RLS rules, or Electron/CLI specifics)*

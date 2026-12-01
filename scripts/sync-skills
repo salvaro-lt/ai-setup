@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""Sync shared agent skills from salvaro-lt/ai-setup into any git repository.
+
+Zero external dependencies (Python 3 stdlib only).
+
+Examples:
+  # Initialize a repo with packs + GitHub Action + starter cook.config.md
+  scripts/sync-skills init --packs core,postgres-nextjs
+
+  # Sync an existing repo using its .agents/ai-setup.json
+  scripts/sync-skills sync
+
+  # Sync directly from a local checkout (fast / offline)
+  scripts/sync-skills sync --source /path/to/ai-setup --target /path/to/repo
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+DEFAULT_SOURCE = "salvaro-lt/ai-setup"
+DEFAULT_REF = "main"
+
+
+def git_rev_parse(path: Path) -> str:
+    try:
+        out = subprocess.check_output(
+            ["git", "-C", str(path), "rev-parse", "HEAD"],
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+        return out
+    except Exception:
+        return "local"
+
+
+def get_github_token() -> str | None:
+    for env in ("AI_SETUP_TOKEN", "GITHUB_TOKEN", "GH_TOKEN"):
+        val = os.environ.get(env)
+        if val:
+            return val.strip()
+    try:
+        out = subprocess.check_output(
+            ["gh", "auth", "token"],
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+        return out or None
+    except Exception:
+        return None
+
+
+def fetch_remote_source(repo: str, ref: str, tmpdir: Path) -> tuple[Path, str]:
+    token = get_github_token()
+    headers = {"User-Agent": "salvaro-ai-setup-sync"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    # Resolve commit SHA for lockfile
+    sha = ref
+    commit_url = f"https://api.github.com/repos/{repo}/commits/{ref}"
+    req = urllib.request.Request(commit_url, headers={**headers, "Accept": "application/vnd.github+json"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            sha = data.get("sha", ref)
+    except Exception:
+        pass
+
+    tar_url = f"https://api.github.com/repos/{repo}/tarball/{sha}"
+    req = urllib.request.Request(tar_url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            raw = resp.read()
+    except urllib.error.HTTPError as e:
+        raise SystemExit(
+            f"ERROR: Failed to fetch {repo}@{ref} (HTTP {e.code}). "
+            f"If the repo is private, set GITHUB_TOKEN or run `gh auth login`."
+        )
+
+    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as tf:
+        top = tf.getmembers()[0].name.split("/")[0]
+        try:
+            tf.extractall(path=tmpdir, filter="data")
+        except TypeError:
+            tf.extractall(path=tmpdir)
+    return tmpdir / top, sha
+
+
+def resolve_skills(packs_data: dict, config: dict) -> list[str]:
+    available = set(packs_data["packs"]["all"])
+    selected: set[str] = set()
+    for pack in config.get("packs", ["core"]):
+        if pack not in packs_data["packs"]:
+            valid = ", ".join(sorted(packs_data["packs"].keys()))
+            raise SystemExit(f"ERROR: Unknown pack '{pack}'. Valid packs: {valid}")
+        selected.update(packs_data["packs"][pack])
+
+    for s in config.get("include", []):
+        if s not in available:
+            raise SystemExit(f"ERROR: Included skill '{s}' not found in source repo.")
+        selected.add(s)
+
+    for s in config.get("exclude", []):
+        selected.discard(s)
+
+    return sorted(selected)
+
+
+def ensure_claude_symlink(target: Path) -> None:
+    claude_dir = target / ".claude"
+    claude_dir.mkdir(parents=True, exist_ok=True)
+    link_path = claude_dir / "skills"
+    desired = Path("../.agents/skills")
+    if link_path.is_symlink():
+        if os.readlink(link_path) == str(desired):
+            return
+        link_path.unlink()
+    elif link_path.exists():
+        # Do not clobber a real directory with custom Claude-only skills; warn instead.
+        print(f"WARN: {link_path} is a real directory (not symlink); left untouched.", file=sys.stderr)
+        return
+    link_path.symlink_to(desired)
+
+
+def copy_skill(src_dir: Path, dst_dir: Path) -> None:
+    if dst_dir.exists() or dst_dir.is_symlink():
+        shutil.rmtree(dst_dir) if dst_dir.is_dir() and not dst_dir.is_symlink() else dst_dir.unlink()
+    shutil.copytree(src_dir, dst_dir, ignore=shutil.ignore_patterns(".DS_Store", "__pycache__"))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Sync shared skills from salvaro-lt/ai-setup.")
+    parser.add_argument("command", nargs="?", default="sync", choices=["init", "sync"], help="init or sync (default: sync)")
+    parser.add_argument("--target", default=".", help="Target repository directory (default: current directory)")
+    parser.add_argument("--source", default=None, help="GitHub owner/repo OR local directory path (default: salvaro-lt/ai-setup)")
+    parser.add_argument("--ref", default=None, help="Git ref/branch/tag (default: main)")
+    parser.add_argument("--packs", default=None, help="Comma-separated skill packs (e.g. core,postgres-nextjs)")
+    parser.add_argument("--include", default=None, help="Comma-separated extra skills to include")
+    parser.add_argument("--exclude", default=None, help="Comma-separated skills to exclude")
+    parser.add_argument("--with-workflow", action="store_true", help="Install/update .github/workflows/sync-ai-skills.yml")
+    parser.add_argument("--no-workflow", action="store_true", help="Skip installing GitHub Action workflow during init")
+    parser.add_argument("--dry-run", action="store_true", help="Print planned changes without writing files")
+    args = parser.parse_args()
+
+    target = Path(args.target).resolve()
+    agents_dir = target / ".agents"
+    skills_dir = agents_dir / "skills"
+    config_path = agents_dir / "ai-setup.json"
+    lock_path = agents_dir / ".ai-setup-lock.json"
+
+    # Load or build config
+    if config_path.is_file():
+        config = json.loads(config_path.read_text())
+    else:
+        config = {
+            "source": DEFAULT_SOURCE,
+            "ref": DEFAULT_REF,
+            "packs": ["core"],
+            "include": [],
+            "exclude": [],
+        }
+
+    if args.source and not os.path.isdir(args.source):
+        config["source"] = args.source
+    if args.ref:
+        config["ref"] = args.ref
+    if args.packs is not None:
+        config["packs"] = [p.strip() for p in args.packs.split(",") if p.strip()]
+    if args.include is not None:
+        config["include"] = [s.strip() for s in args.include.split(",") if s.strip()]
+    if args.exclude is not None:
+        config["exclude"] = [s.strip() for s in args.exclude.split(",") if s.strip()]
+
+    # Resolve source (local path vs GitHub remote)
+    tmpdir_obj = None
+    try:
+        if args.source and os.path.isdir(args.source):
+            src_root = Path(args.source).resolve()
+            sha = git_rev_parse(src_root)
+        else:
+            tmpdir_obj = tempfile.TemporaryDirectory(prefix="ai-setup-sync-")
+            src_root, sha = fetch_remote_source(
+                config.get("source", DEFAULT_SOURCE),
+                config.get("ref", DEFAULT_REF),
+                Path(tmpdir_obj.name),
+            )
+
+        packs_file = src_root / "packs.json"
+        if not packs_file.is_file():
+            raise SystemExit(f"ERROR: Source {src_root} is missing packs.json")
+        packs_data = json.loads(packs_file.read_text())
+
+        desired_skills = resolve_skills(packs_data, config)
+
+        prev_managed: set[str] = set()
+        if lock_path.is_file():
+            prev_lock = json.loads(lock_path.read_text())
+            prev_managed = set(prev_lock.get("managedSkills", []))
+
+        to_remove = sorted(prev_managed - set(desired_skills))
+        existing_dirs = {p.name for p in skills_dir.iterdir() if p.is_dir()} if skills_dir.is_dir() else set()
+        local_kept = sorted(existing_dirs - prev_managed - set(desired_skills))
+
+        if args.dry_run:
+            print(f"[dry-run] target: {target}")
+            print(f"[dry-run] source: {config['source']}@{config['ref']} ({sha[:12]})")
+            print(f"[dry-run] packs: {config['packs']}")
+            print(f"[dry-run] install/update ({len(desired_skills)}): {', '.join(desired_skills)}")
+            print(f"[dry-run] remove managed ({len(to_remove)}): {', '.join(to_remove) or '(none)'}")
+            print(f"[dry-run] keep local ({len(local_kept)}): {', '.join(local_kept) or '(none)'}")
+            return 0
+
+        skills_dir.mkdir(parents=True, exist_ok=True)
+
+        # Install / update desired skills
+        for s in desired_skills:
+            copy_skill(src_root / ".agents" / "skills" / s, skills_dir / s)
+
+        # Prune ONLY previously managed skills that are no longer desired
+        for s in to_remove:
+            p = skills_dir / s
+            if p.is_dir():
+                shutil.rmtree(p)
+
+        ensure_claude_symlink(target)
+
+        # Write config (always keep clean) and lockfile
+        config_path.write_text(json.dumps(config, indent=2) + "\n")
+        lock_data = {
+            "source": config.get("source", DEFAULT_SOURCE),
+            "ref": config.get("ref", DEFAULT_REF),
+            "sha": sha,
+            "syncedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "managedSkills": desired_skills,
+        }
+        lock_path.write_text(json.dumps(lock_data, indent=2) + "\n")
+
+        # Starter .agents/cook.config.md (NEVER overwrite if it already exists)
+        cook_cfg_dst = agents_dir / "cook.config.md"
+        cook_cfg_src = src_root / "templates" / "cook.config.md"
+        created_cook_cfg = False
+        if not cook_cfg_dst.exists() and cook_cfg_src.is_file():
+            shutil.copy2(cook_cfg_src, cook_cfg_dst)
+            created_cook_cfg = True
+
+        # Optional GitHub Action workflow
+        install_wf = args.with_workflow or (args.command == "init" and not args.no_workflow)
+        wf_written = False
+        if install_wf:
+            wf_src = src_root / "templates" / "sync-ai-skills.yml"
+            wf_dst = target / ".github" / "workflows" / "sync-ai-skills.yml"
+            if wf_src.is_file():
+                wf_dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(wf_src, wf_dst)
+                wf_written = True
+
+        print(
+            f"Synced {len(desired_skills)} skills from {config['source']}@{sha[:12]} -> {target}"
+        )
+        if to_remove:
+            print(f"  Removed dropped managed skills: {', '.join(to_remove)}")
+        if local_kept:
+            print(f"  Preserved repo-local skills: {', '.join(local_kept)}")
+        if created_cook_cfg:
+            print("  Created starter .agents/cook.config.md (customize for this repo)")
+        if wf_written:
+            print("  Installed .github/workflows/sync-ai-skills.yml")
+        return 0
+    finally:
+        if tmpdir_obj is not None:
+            tmpdir_obj.cleanup()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

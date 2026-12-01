@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Safely prune stale git worktrees across local repositories.
+
+Default mode is --dry-run (prints what would be removed without deleting anything).
+Pass --apply to actually remove safe worktrees.
+
+Safety rules (never deletes work):
+  1. Always prunes missing/prunable worktree metadata (`git worktree prune`).
+  2. Removes an extra worktree ONLY when:
+     - Its working tree has zero real modified/untracked files (only optional
+       noise entries: .DS_Store, .serena/, .sdlc/), AND
+     - Its HEAD commit is already reachable from at least one `origin/*` ref
+       (i.e. pushed or merged — zero unpushed commits).
+  3. Worktrees with uncommitted code changes or unpushed commits are SKIPPED
+     and reported clearly.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+NOISE_PREFIXES = (".DS_Store", ".serena/", ".sdlc/")
+
+
+def run_git(repo: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        ["git", "-C", str(repo), *args],
+        capture_output=True,
+        text=True,
+    )
+
+
+def discover_repos(search_roots: list[Path]) -> list[Path]:
+    repos: list[Path] = []
+    seen: set[Path] = set()
+    for root in search_roots:
+        if not root.is_dir():
+            continue
+        for dirpath, dirnames, _ in os.walk(root):
+            p = Path(dirpath)
+            if (p / ".git").is_dir():
+                real = p.resolve()
+                if real not in seen:
+                    seen.add(real)
+                    repos.append(real)
+                dirnames[:] = []
+                continue
+            # Prune heavy or irrelevant directories
+            dirnames[:] = [
+                d for d in dirnames
+                if d not in ("node_modules", ".git", "dist", "build", ".next", "target", "venv", ".venv", "__pycache__")
+            ]
+            rel_depth = len(p.relative_to(root).parts)
+            if rel_depth >= 4:
+                dirnames[:] = []
+    return sorted(repos)
+
+
+def parse_worktrees(repo: Path) -> list[dict]:
+    out = run_git(repo, "worktree", "list", "--porcelain").stdout
+    entries: list[dict] = []
+    cur: dict = {}
+    for line in out.splitlines():
+        if not line:
+            if cur:
+                entries.append(cur)
+                cur = {}
+        else:
+            k, _, v = line.partition(" ")
+            cur[k] = v if v else True
+    if cur:
+        entries.append(cur)
+    return entries
+
+
+def is_noise_status_line(line: str) -> bool:
+    if not line.startswith("?? "):
+        return False
+    path = line[3:].strip().strip('"')
+    base = os.path.basename(path.rstrip("/"))
+    if base == ".DS_Store":
+        return True
+    return any(path == pref or path.startswith(pref) for pref in NOISE_PREFIXES)
+
+
+def is_pushed_or_merged(repo: Path, commit: str) -> bool:
+    if not commit:
+        return False
+    res = run_git(repo, "branch", "-r", "--contains", commit)
+    return res.returncode == 0 and bool(res.stdout.strip())
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Safely prune stale git worktrees.")
+    parser.add_argument("--apply", action="store_true", help="Actually delete safe worktrees (default: dry-run)")
+    parser.add_argument("--repos", nargs="*", help="Explicit repo paths (default: scan ~/Projects)")
+    parser.add_argument("--delete-merged-branches", action="store_true", help="Delete local branches whose worktree was removed and commit is on origin/*")
+    args = parser.parse_args()
+
+    if args.repos:
+        repos = [Path(r).expanduser().resolve() for r in args.repos]
+    else:
+        repos = discover_repos([Path.home() / "Projects"])
+
+    total_pruned_meta = 0
+    total_removed = 0
+    total_skipped = 0
+    skipped_details: list[str] = []
+
+    mode = "APPLY" if args.apply else "DRY-RUN"
+    print(f"=== prune-worktrees ({mode}) across {len(repos)} repos ===")
+
+    for repo in repos:
+        entries = parse_worktrees(repo)
+        if len(entries) <= 1:
+            continue
+
+        extra = entries[1:]
+        repo_removed = 0
+        repo_prunable = 0
+        repo_skipped = 0
+
+        for e in extra:
+            wp = Path(e["worktree"])
+            branch_ref = e.get("branch", "")
+            branch_name = branch_ref.replace("refs/heads/", "") if isinstance(branch_ref, str) else ""
+            head = e.get("HEAD", "")
+
+            if e.get("prunable") or not wp.exists():
+                repo_prunable += 1
+                total_pruned_meta += 1
+                continue
+
+            status_lines = [
+                ln for ln in run_git(wp, "status", "--porcelain").stdout.splitlines() if ln.strip()
+            ]
+            real_dirty = [ln for ln in status_lines if not is_noise_status_line(ln)]
+
+            if real_dirty:
+                repo_skipped += 1
+                total_skipped += 1
+                skipped_details.append(f"  [DIRTY {len(real_dirty)} files] {repo.name} | {branch_name or head[:8]} | {wp}")
+                continue
+
+            if not is_pushed_or_merged(repo, head):
+                repo_skipped += 1
+                total_skipped += 1
+                skipped_details.append(f"  [UNPUSHED]       {repo.name} | {branch_name or head[:8]} | {wp}")
+                continue
+
+            # Safe to remove!
+            repo_removed += 1
+            total_removed += 1
+            if args.apply:
+                force = ["--force"] if status_lines else []
+                rm = run_git(repo, "worktree", "remove", *force, str(wp))
+                if rm.returncode != 0:
+                    print(f"  WARN: failed to remove {wp}: {rm.stderr.strip()}", file=sys.stderr)
+                elif args.delete_merged_branches and branch_name:
+                    run_git(repo, "branch", "-D", branch_name)
+
+        if args.apply and repo_prunable:
+            run_git(repo, "worktree", "prune")
+
+        if repo_removed or repo_prunable or repo_skipped:
+            print(
+                f"  {repo.name:28s} | removed={repo_removed:2d} | pruned_meta={repo_prunable:2d} | skipped={repo_skipped:2d}"
+            )
+
+    print(f"\nSummary ({mode}): removed={total_removed}, pruned_meta={total_pruned_meta}, skipped={total_skipped}")
+    if skipped_details:
+        print("\nSkipped worktrees (preserved — contain local changes or unpushed commits):")
+        for line in skipped_details:
+            print(line)
+    if not args.apply and (total_removed or total_pruned_meta):
+        print("\nRe-run with --apply (and optionally --delete-merged-branches) to execute.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

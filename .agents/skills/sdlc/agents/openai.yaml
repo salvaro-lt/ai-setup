@@ -1,0 +1,4 @@
+interface:
+  display_name: "SDLC"
+  short_description: "Take a feature or local ticket through to a merged PR"
+  default_prompt: "Use $sdlc to take this feature or repository-local ticket through intake, plan, spec, implementation, and a merged PR."

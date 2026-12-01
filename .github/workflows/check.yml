@@ -1,0 +1,63 @@
+name: Check skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lint all skills (frontmatter, skill references, links, executable scripts)
+        run: scripts/check-skills
+      - name: Validate packs.json & CLI syntax
+        run: |
+          python3 -m py_compile scripts/check-skills scripts/sync-skills scripts/prune-worktrees
+          node --check bin/ai-setup.mjs
+          python3 -c '
+          import json, os
+          packs = json.load(open("packs.json"))["packs"]
+          disk = {d for d in os.listdir(".agents/skills") if os.path.isdir(f".agents/skills/{d}")}
+          missing = [(k, s) for k, v in packs.items() for s in v if s not in disk]
+          assert not missing, f"Missing skills in packs.json: {missing}"
+          assert set(packs["all"]) == disk, f"packs.all drift: {set(packs[\"all\"]) ^ disk}"
+          print(f"packs.json OK ({len(disk)} skills across {len(packs)} packs)")
+          '
+      - name: Smoke-test sync-skills (init, preservation, pruning)
+        run: |
+          tmp=$(mktemp -d)
+          scripts/sync-skills init --source . --target "$tmp" --packs core
+          test -L "$tmp/.claude/skills"
+          test -f "$tmp/.agents/skills/cook/SKILL.md"
+          test -f "$tmp/.agents/skills/feedback/SKILL.md"
+          test -f "$tmp/.agents/cook.config.md"
+          test -f "$tmp/.github/workflows/sync-ai-skills.yml"
+          mkdir -p "$tmp/.agents/skills/my-local-skill"
+          printf -- "---\nname: my-local-skill\ndescription: Local\n---\n# Local\n" > "$tmp/.agents/skills/my-local-skill/SKILL.md"
+          echo "# CUSTOM" > "$tmp/.agents/cook.config.md"
+          scripts/sync-skills sync --source . --target "$tmp" --packs all
+          scripts/check-skills "$tmp/.agents/skills"
+          scripts/sync-skills sync --source . --target "$tmp" --packs core
+          test ! -d "$tmp/.agents/skills/postgres"
+          test -f "$tmp/.agents/skills/my-local-skill/SKILL.md"
+          grep -q "# CUSTOM" "$tmp/.agents/cook.config.md"
+          rm -rf "$tmp"
+      - name: Skill unit tests
+        run: |
+          python3 .agents/skills/babysit-pr/tests/test_pr_wait.py
+          python3 .agents/skills/break-ai-fix-loops/scripts/test_fingerprint.py
+      - name: Shell syntax of bundled scripts
+        run: |
+          for f in .agents/skills/*/scripts/* .agents/skills/*/*.sh; do
+            [ -f "$f" ] || continue
+            head -1 "$f" | grep -q 'bash\|/sh' || continue
+            bash -n "$f" && echo "ok $f"
+          done

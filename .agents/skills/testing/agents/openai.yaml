@@ -1,0 +1,4 @@
+interface:
+  display_name: "Testing"
+  short_description: "Write, run and speed up the Vitest and Playwright tests"
+  default_prompt: "Use $testing to choose the test tier, write the test and run it with the right command."
