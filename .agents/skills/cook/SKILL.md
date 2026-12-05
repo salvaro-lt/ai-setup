@@ -44,6 +44,7 @@ or the codebase defines them.
 | Existing app + `"cook --polish"` or *"make this app awesome / 8–10 items"* | **Audit-to-Cook (`--polish`)** | [references/polish-mode.md](references/polish-mode.md) → Phase 3 |
 | `docs/product/` exists & `M0` unchecked | **Visual Lock** | Phase 2 (M0) |
 | `docs/product/` exists & `M0` `[x]` (or explicit target, e.g. `full cook M12` / `full cook M10-M11`) | **Autonomous Loop** | Phase 3 (`M1..MN`) |
+| One GitHub issue, start to merged PR | **Single issue** | The `sdlc` skill; its issue mode uses the same Bebras queue |
 | Founder feedback / *"I don't like X"* / `"/cook change"` | **Feedback & Course-Correct** | Run `feedback` skill → Phase 5 |
 
 ---
@@ -114,6 +115,10 @@ or the codebase defines them.
 ---
 
 ## Phase 4: Finish Line
+
+With `work_source: bebras` the loop ends earlier: `bebras work next --claim`
+returns `data: null`. Report the empty queue, the merged issues with their PRs,
+and anything left blocked. The report below is for `roadmap` mode.
 
 When all milestones are `[x]` and verified:
 1. Present the **Finished Product Report** (live URL + health, merged PRs, verified journeys, dead code removed, key screenshots/videos).
