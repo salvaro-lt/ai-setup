@@ -43,6 +43,8 @@ If `docs/product/` does not exist yet, initialize minimal `PRODUCT.md`,
 from a 30-second repo scan) and add `docs/product/STATE.md` to `.gitignore`
 before applying the feedback.
 
+> **Work source Bebras.** If `.agents/cook.config.md` has `work_source: bebras`, roadmap items (bugs, features, priority shifts) do not go into `ROADMAP.md`. Create or update GitHub issues with `bebras work create|update --json` (existing milestone, `Priority`, `Status: Backlog`, Given/When/Then acceptance in the body). Never create milestones; propose them to the founder. `PRODUCT.md` and `DESIGN.md` rules below still apply. See `cook/references/work-source-bebras.md`.
+
 ## Step 2: Triage Every Feedback Item
 
 Break the user's message (and any attached screenshots) into discrete items and
