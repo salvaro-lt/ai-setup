@@ -2,8 +2,8 @@
 name: sdlc
 description: >-
   Use when the user says "sdlc", requests the full development lifecycle,
-  or asks to take a feature or repository-local ticket through implementation
-  to a merged PR.
+  or asks to take a feature, a repository-local ticket, or a GitHub issue
+  ("sdlc #123", "take the next issue") through implementation to a merged PR.
 ---
 
 # SDLC
@@ -17,6 +17,41 @@ questions, no check-ins, no progress updates that wait for a reply. See
 "Working alone". Since you cannot ask later, Phase 1 must settle everything
 up front.
 
+## Work source: a GitHub issue through Bebras
+
+Use this mode when `.agents/cook.config.md` has `work_source: bebras`, or when
+the user asks to take a GitHub issue ("sdlc #123", "take the next issue"). The
+issue replaces the user's request and the repository-local ticket. Follow
+[references/work-source-bebras.md](references/work-source-bebras.md) for the
+commands: claim with `bebras work next --claim`, heartbeat while you work, and
+`bebras work done` when the PR is filed. Never claim work outside Bebras.
+
+A person moved the issue to `Ready`, and that is the confirmation Phase 1
+normally asks for, so do not wait for a reply in the thread. Where a phase says
+to ask the user, ask on the issue instead: comment, then
+`bebras work release --blocked`, and stop. The exception is the person who
+started this thread: when they asked for this issue and are still there, ask
+them once with the question tool, record the answer on the issue, and continue.
+If the tool returns no answer, take the blocked path.
+
+What changes in this mode:
+
+- **Setup:** run the preflight, then claim. The claim decides the issue, and
+  everything else in Setup follows it. Name the work `<repo>-<n>-<slug>` (for
+  example `bebras-107-app-field`) and branch `feat/<repo>-<n>-<slug>` from the
+  default branch.
+- **Source:** the issue body and its milestone description (outcome, scope,
+  acceptance journeys, dependencies) are the request and its acceptance
+  criteria. `INTAKE.md` cites the issue URL.
+- **Open questions:** anything that would change the result becomes a blocked
+  release on the issue, never a guess.
+- **PR:** the description contains `Closes <owner>/<repo>#<n>`, so the merge
+  closes the issue.
+- **Tracking:** `bebras work done <repo>#<n> --claim <id> --pr <url> --json`
+  replaces "update the repository-local ticket".
+- **New scope:** create a `Backlog` issue with `bebras work create`; never
+  widen this PR.
+
 ## Setup
 
 1. **Name the work.** Use an existing repository-local ticket ID plus a short
@@ -25,7 +60,8 @@ up front.
    and acceptance criteria. No external tracker or tracker CLI is required.
    Do not create external issues or update tracker states unless the user
    explicitly requests it. Local source references also satisfy tracking
-   requirements in downstream skills used by this workflow.
+   requirements in downstream skills used by this workflow. In issue mode, the
+   issue's number names the work; see "Work source".
 2. **Create a worktree.** Every feature starts in its own worktree on a new
    branch from the latest default branch:
 
@@ -87,7 +123,8 @@ Goal: no open question remains that would change the result.
    again until you report the finished PR.
 
 **Done when** the user has confirmed `INTAKE.md`. Never start Phase 2
-without that confirmation.
+without that confirmation. In issue mode, the issue's `Ready` status is that
+confirmation; see "Work source".
 
 ## Phase 2: Plan (alone)
 
@@ -249,8 +286,10 @@ mode.
   satisfy the merge gate.
 - Update the repository-local ticket with the PR link, review outcome,
   evidence and actual merge/deployment status. If no ticket exists, record
-  these in `EVIDENCE.md` and the final report. A merged PR is not proof of
-  deployment; record a release only after observing the target environment.
+  these in `EVIDENCE.md` and the final report. In issue mode, `bebras work
+  done` and the PR's `Closes` line record this; see "Work source". A merged PR
+  is not proof of deployment; record a release only after observing the target
+  environment.
 
 **Done when** the PR is merged (or handed off under `full-stop`), reusable
 learnings are recorded as described below, and you have sent the final
@@ -317,7 +356,7 @@ before the line that credits the model:
 ```md
 ## Evidence
 
-Source: <repository-local ticket or plan path and ID, or the user's request>
+Source: <repository-local ticket or plan path and ID, the issue URL, or the user's request>
 
 | Acceptance criterion | Proof | Result |
 | --- | --- | --- |
@@ -375,6 +414,9 @@ the final report. This overrides "Asking the user" in `full-send`.
     ⚠️ in the evidence table.
   - If the goal turns out to be ambiguous, choose the reading that best
     fits `INTAKE.md` and list it as a decision in the report.
+- In issue mode, never leave a claim to go stale. Before the final report the
+  claim must have ended: `bebras work done` with the PR, or `bebras work
+  release` (with `--blocked` when a person has to unblock it).
 - Put every blocker and open question at the top of the final report, with
   your recommendation for each.
 - Harness approval prompts are outside your control. If one appears, it is

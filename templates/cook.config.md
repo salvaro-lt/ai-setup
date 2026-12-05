@@ -4,7 +4,7 @@ Project-specific overrides read by the `cook`, `feedback`, and `release` skills.
 This file is owned by this repository and is NEVER overwritten by `ai-setup sync`.
 
 ## Work Source
-- **work_source:** `roadmap` *(default: milestones in `docs/product/ROADMAP.md`)*, or `bebras` *(the repo's GitHub Project served by `bebras work`; see `cook/references/work-source-bebras.md`)*
+- work_source: roadmap *(default: milestones in `docs/product/ROADMAP.md`)*, or bebras *(the repo's GitHub Project served by `bebras work`; see `cook/references/work-source-bebras.md` for the loop and `sdlc/references/work-source-bebras.md` for one issue)*
 
 ## Stack & Commands
 - **Default branch:** `main`

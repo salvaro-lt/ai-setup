@@ -25,6 +25,9 @@ If the Linear issue is known, add its key (required in DIG projects)
 
 > ✅ perf(server): DIG-123 cut websocket frame size by 70%+ with gzipping
 
+If the work came from a GitHub issue, add `Closes <owner>/<repo>#<n>` to the
+description so the merge closes the issue.
+
 Open the description with a simple explanation of the problem based on the
 user's original prompt, then briefly explain the solution. Do not lead with an
 implementation inventory:
