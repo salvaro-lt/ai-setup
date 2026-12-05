@@ -21,7 +21,7 @@ or the codebase defines them.
 ## Core Principles
 
 1. **Repo adapter first:** Obey `.agents/cook.config.md`, `AGENTS.md`, and `LESSONS.md`.
-2. **One blueprint, zero drift (multi-player safe):** `PRODUCT.md`, `DESIGN.md`, and `ROADMAP.md` are the committed source of truth; `docs/product/STATE.md` is **local-only** (gitignored, never committed in PRs). Derive shared global progress from `ROADMAP.md` (`[x]` shipped) + open GitHub PRs (in-flight). Any founder change updates `docs/product/` first via the `feedback` skill.
+2. **One blueprint, zero drift (multi-player safe):** `PRODUCT.md`, `DESIGN.md`, and `ROADMAP.md` are the committed source of truth; `docs/product/STATE.md` is **local-only** (gitignored, never committed in PRs). Derive shared global progress from `ROADMAP.md` (`[x]` shipped) + open GitHub PRs (in-flight). Any founder change updates `docs/product/` first via the `feedback` skill. **Exception:** with `work_source: bebras` in `.agents/cook.config.md`, the work queue is the repo's GitHub Project served by Bebras, not `ROADMAP.md`. Follow [references/work-source-bebras.md](references/work-source-bebras.md) for picking, claiming, heartbeats and completion.
 3. **Visual quality locked upfront:** Never build business features before locking tokens & shells (Milestone 0) — or in `--polish` mode, before capturing live baseline screenshots.
 4. **Thin vertical milestones (≤ 1,500 net LOC):** Split anything larger into `M<N>a` / `M<N>b`. Keep net codebase size flat or shrinking via a dead-code sweep before review.
 5. **Real proof, never green mocks:** Static checks + real DB/module tests + E2E journeys (with Full HD video if configured) + live browser walkthrough (desktop `1440px` + mobile `390px`, 0 console/network errors).
@@ -81,6 +81,8 @@ or the codebase defines them.
 4. **Upfront blocker audit:** Check upcoming milestones for missing secrets, external accounts, or undecided product calls. Record blockers locally in `docs/product/STATE.md` (untracked) and keep shipping independent unblocked milestones; only pause with `request_secret` if **no** unblocked milestone remains.
 
 ### 3.1 Pick & Dispatch
+> With `work_source: bebras`, replace this step with *Coordinator loop* steps 2–4 in [references/work-source-bebras.md](references/work-source-bebras.md). Everything else in Phase 3 still applies, with one issue as the unit instead of one milestone.
+
 - Pick next unclaimed, unblocked `[ ] M<N>` — or the explicit milestone/range requested (e.g., `full cook M12` or `full cook M10-M11`) for disjoint teammate tracks. Skip any `[ ] M<N>` claimed by an open PR or remote `feat/m<N>-*` branch unless explicitly asked to take over. Split if > ~1,500 net LOC (`M<N>a`, `M<N>b`).
 - Never dispatch a milestone concurrently with another in-flight milestone (yours or a teammate's open PR) if they overlap files, locked UI shells (`DESIGN.md` / M0), or sequential DB migrations. Launch **up to 2** milestones in parallel **only** when completely disjoint; otherwise run strictly sequentially.
 - **Do not write feature code in the coordinator.** Spawn each milestone via `delegate_task` (`isolation: "worktree"`) with `PRODUCT.md`, `DESIGN.md`, `ROADMAP.md`, `AGENTS.md`, `LESSONS.md`, and `.agents/cook.config.md`. End the coordinator turn immediately and let T3 wake you.
@@ -99,7 +101,7 @@ or the codebase defines them.
    Call `orchestrator_capabilities` and pick **top available models from distinct providers** (never the implementer alone):
    - **Visual/UX reviewer (e.g., Antigravity top Gemini or Claude):** inspects `1440px` + `390px` screenshots against `DESIGN.md` + [references/visual-bar.md](references/visual-bar.md).
    - **Correctness/Security/Dead-Code reviewer(s) (e.g., Codex top GPT + Claude):** inspects `git diff` for data loss, auth/RLS/security holes, race conditions, broken callers, dead code, and missing roadmap journeys. No style nitpicks, no `/10` scores.
-   Fix concrete findings in **one** focused pass, re-verify affected checks/screenshots, update `ROADMAP.md` (`[x]`) and `LESSONS.md` (never commit `docs/product/STATE.md`).
+   Fix concrete findings in **one** focused pass, re-verify affected checks/screenshots, update `ROADMAP.md` (`[x]`, unless `work_source: bebras`, where you run `bebras work done` instead) and `LESSONS.md` (never commit `docs/product/STATE.md`).
 7. **Mark Ready & Link PR:** Update the Draft PR with the Milestone Proof Pack, mark it ready for review (`gh pr ready`), call `link_pull_request`, and end final line with:
    `PR <full URL>, head <SHA>, checks and reviews <state>`
 
