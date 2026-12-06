@@ -43,7 +43,7 @@ If `docs/product/` does not exist yet, initialize minimal `PRODUCT.md`,
 from a 30-second repo scan) and add `docs/product/STATE.md` to `.gitignore`
 before applying the feedback.
 
-> **Work source Bebras.** If `.agents/cook.config.md` has `work_source: bebras`, roadmap items (bugs, features, priority shifts) do not go into `ROADMAP.md`. Create or update GitHub issues with `bebras work create|update --json` (existing milestone, `Priority`, `Status: Backlog`, Given/When/Then acceptance in the body). Never create milestones; propose them to the founder. `PRODUCT.md` and `DESIGN.md` rules below still apply. See `cook/references/work-source-bebras.md`.
+> **GitHub Projects work source.** In GitHub Project mode (`work_source: github`, legacy `bebras` alias), create or update issues with `gh issue create/edit`, use `gh project item-add/item-edit` for native fields, and set new scope to Backlog. Preserve milestone, priority and Given/When/Then acceptance. Only promote approved unblocked work. See `cook/references/work-source-bebras.md` for the direct CLI protocol.
 
 ## Step 2: Triage Every Feedback Item
 
