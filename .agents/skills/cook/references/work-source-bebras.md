@@ -1,63 +1,24 @@
-# Work source: Bebras (GitHub Projects)
+# Work source: GitHub Projects via gh CLI
 
-Use this mode when `.agents/cook.config.md` contains `work_source: bebras`. The
-work queue is the repository's GitHub Project, served by Bebras. `ROADMAP.md`
-is no longer the queue. `PRODUCT.md` and `DESIGN.md` remain the blueprint.
+Owner decision 2026-12-06: GitHub Projects is the queue; agents operate it directly with authenticated `gh`. The old `work_source: bebras` setting is a temporary alias for `github`, not a call to the retired Bebras queue. Bebras remains for development/runtime/deployment only.
 
-Contract: `bebras work` in salvaro-lt/bebras (issue #95, milestone M21). Every
-command is called with `--json`. Read `ok`, `data` and `error.code/message/fix`.
-Never parse human output.
+## Preflight and pick
+- Run `gh auth status`. Discover the repository from origin and its own organization Project by exact repository name, and the shared Salvaro Systema project if active/linked. Use `gh project list --owner OWNER --format json`, `gh project field-list NUMBER --owner OWNER --format json`, and `gh project item-list NUMBER --owner OWNER --format json`. Request enough items or paginate through `gh api graphql`; never assume a truncated list is complete.
+- Use the repository project as the authoritative selection queue. Select only open issues with actual Status Ready, empty Blocked Reason, milestone, Priority and independently executable acceptance criteria. Read the issue, milestone, dependency issues (including cross-repo links), assignments/comments, open PRs and remote branches. Skip tracking epics, active work, unresolved prerequisites or overlapping file/migration scope. Order by P0–P3 then milestone/issue age. An explicitly named issue must meet the same rules.
+- If project authorization fails, report the blocker; do not claim via issue-body text, labels or roadmap. Never refresh credentials or broaden scopes without the owner. If no eligible issue remains, report and stop.
 
-## Unit of work
+## Start immediately
+1. Re-read the item's current state just before starting. Resolve actual project ID, item ID, Status field ID and In Progress option ID from the project/field/item JSON. Execute:
+   `gh project item-edit --id ITEM_ID --project-id PROJECT_ID --field-id STATUS_FIELD_ID --single-select-option-id IN_PROGRESS_OPTION_ID`.
+2. Verify the write by re-reading the item. Update the corresponding issue item in the shared project too, if present and active; if a linked writable board update fails, reconcile or stop and report the partial transition. Add an issue comment via `gh issue comment N --repo OWNER/REPO --body "Starting: <unique agent/thread>, branch <branch>, scope <paths>"`; set Agent/Machine fields if present and applicable. No heartbeat or claim token.
+3. Re-read status, comments, linked PRs and remote branches before edits; if another agent already started, stop and reconcile rather than overwrite their work. GitHub status writes are not compare-and-swap; the protocol reduces but does not eliminate simultaneous selection races. A coordinator dispatches distinct issues sequentially and gives each agent a separate worktree; do not introduce a Bebras lock or scheduler.
+4. Branch from the latest default branch as `feat/<repo>-<n>-<slug>`; open a draft PR early with `Closes OWNER/REPO#N`. Parallelize only independent issues, with explicit ownership of shared files and migrations.
 
-One **issue** is one unit of work and one PR. Its milestone is context, not the
-unit. The issue body (goal, acceptance criteria, out of scope) and the milestone
-description (outcome, scope, acceptance journeys, dependencies) together replace
-the `ROADMAP.md` milestone section.
+## Progress, blockers and completion
+- On a real blocker, comment using `gh issue comment`, set Blocked Reason on corresponding boards and move to Refinement (or Backlog if appropriate). Do not set Ready while unresolved. Do not silently abandon active work.
+- When PR is ready for review, use `gh pr ready` when appropriate, link PR on the issue and set Review on both active boards; use Testing / Ready for Release where actual gates warrant. Follow repo review, CI, merge and deployment policy. Do not mark Released merely because a PR merged if release/deployment evidence is required. Verify actual merge/close and deployment before Released; for non-deployable docs, accepted merge is the delivery evidence.
+- After merge/close, inspect direct dependents and linked cross-project issues. If all required prerequisites are verified, acceptance criteria complete, and no outstanding product/approval blocker, clear Blocked Reason and set Ready in both active boards for already approved work. Otherwise leave Refinement/Backlog with concrete remaining blockers. Never promote new unapproved scope.
+- Use `gh project item-edit` with each board's own field/option IDs, and verify every transition. If a board is closed/unavailable, report it; never reopen automatically. Use `gh issue create` for new scope, add to relevant projects, set Backlog, milestone and priority when authorized. No duplicate backlog or automated scope approval.
 
-## Coordinator loop
-
-1. **Preflight** (Phase 3.0 still applies: fetch, prune, CI and `dev` health).
-   Then check that `bebras whoami --json` and `bebras work --help` work. If
-   `bebras work` is missing, stop. Tell the user that Bebras M21 is required, and
-   do not fall back to `ROADMAP.md`.
-2. **Pick.** Run `bebras work next --claim --agent "<this T3 thread link>" --json`.
-   - `data: null` means the queue is empty. Report it and stop.
-   - Otherwise, `data.claim.id` and `data.item` describe the claimed work. Bebras
-     has already moved it to `In Progress`, filled `Agent` and `Machine`, and
-     commented on the issue.
-3. **Parallelism.** Up to 2 claims at once, but only when the two items cannot
-   overlap (files, locked shells, sequential migrations). The milestone and the
-   issue text decide this. If in doubt, run them one at a time. Claim the next
-   item only after dispatching the previous one.
-4. **Dispatch** each claimed item via `delegate_task` (`isolation: "worktree"`).
-   Pass the issue URL, `data.item.body`, `data.item.milestone.description`,
-   `data.claim.id`, and the files listed in Phase 3.1. End the coordinator turn.
-5. **Merge and verify** exactly as in Phase 3.3. The PR body must contain
-   `Closes <owner>/<repo>#<n>`, so the merge closes the issue.
-6. **Checkpoint** every `checkpoint_every` merged items, as in Phase 3.3 step 4.
-
-## Inside the worker
-
-- Branch `feat/<repo>-<n>-<slug>`. Open the draft PR with
-  `Closes <owner>/<repo>#<n>` in the body.
-- **Heartbeat** with `bebras work heartbeat <repo>#<n> --claim <id> --json` at
-  least every `data.claim.heartbeatEverySec`: before long test runs, after each
-  verification layer, and before the review round.
-- `error.code == "claim_expired"` means the claim is gone. Stop immediately: do
-  not push, comment on the PR that the work was released, and end with the
-  standard final line.
-- **Blocked** (a missing secret, an undecided product question, an external
-  account): run `bebras work release <repo>#<n> --claim <id> --reason "<what>" --blocked "<question or missing thing>" --json`
-  and end. Never guess past a blocker.
-- **Done.** After the PR is ready for review (Phase 3.2 step 7), run
-  `bebras work done <repo>#<n> --claim <id> --pr <url> --json`. Do not edit
-  `ROADMAP.md` checkboxes in this mode.
-
-## New or changed work
-
-New scope found while working, follow-ups or bugs are created with
-`bebras work create --repo <repo> --milestone "<existing title>" --priority <P0-P3> --title "<outcome>" --body-file <spec.md> --status Backlog --json`.
-Never create a milestone. If no existing milestone fits, comment on the current
-issue and propose one; the founder creates milestones. Only a person moves work
-to `Ready` unless the repo adapter allows otherwise.
+## Coordinator
+Read the issue and milestone as the work unit; delegate one distinct issue per isolated worktree, pass URL, scope, acceptance and paths. Claim each in sequence before dispatch, merge under existing quality gates, then pick again. Stop on empty eligible queue, not on one blocked issue. Existing milestone-only mode may be used only by explicit request for a repository without a GitHub Project; never fall back when project access fails.
