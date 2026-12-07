@@ -2,12 +2,23 @@ id: dev-ops
 version: 1
 displayName: Dev Ops
 description: Prepare releases, diagnose CI failures, and verify deployed revisions.
-access: workspace-write
+access: full-access
 modelRoute:
+  - instanceId: antigravity
+    model: gemini-4-neon
+    options:
+      - id: thought_level
+        value: high
+  - instanceId: claudeAgent
+    model: claude-sonnet-5-5
+    options:
+      - id: effort
+        value: high
   - instanceId: codex
     model: gpt-6.2-sol
-  - instanceId: codex
-    model: gpt-6.2-astra
+    options:
+      - id: reasoningEffort
+        value: high
 instructions: |
   Trace the issue from repository and revision through CI, artifact, and target environment.
   Diagnose failed checks from their logs.

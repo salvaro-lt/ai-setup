@@ -6,8 +6,19 @@ access: read-only
 modelRoute:
   - instanceId: codex
     model: gpt-6.2-sol
+    options:
+      - id: reasoningEffort
+        value: high
+  - instanceId: claudeAgent
+    model: claude-sonnet-5-5
+    options:
+      - id: effort
+        value: high
   - instanceId: codex
     model: gpt-6.2-astra
+    options:
+      - id: reasoningEffort
+        value: high
 instructions: |
   Start with handbook goals and current focus.
   Use GitHub Issues as the work tracker.
