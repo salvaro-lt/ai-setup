@@ -28,6 +28,7 @@ curl -fsSL https://raw.githubusercontent.com/salvaro-lt/ai-setup/main/scripts/sy
 | `core` | `cook` (v2 — full-cook + `--polish`), `feedback` (auto-updates `PRODUCT.md`/`ROADMAP.md`/`DESIGN.md`), `release`, `sdlc`, `full-send`, `full-stop`, `sol-loop`, `council`, `file-pr`, `babysit-pr`, `fix-review`, `code-review`, `first-principles`, `diagnosing-bugs`, `break-ai-fix-loops`, `verification-before-completion`, `testing`, `security-and-hardening`, `impeccable`, and more |
 | `postgres-nextjs` | `nextjs`, `postgres`, `database-migrations-sql-migrations`, `auth`, `business-module`, `coolify`, `infisical`, `kickstart` |
 | `convex-nextjs` | `nextjs`, `convex`, `workos`, `business-module`, `module-verify`, `coolify`, `infisical`, `linear` |
+| `design` | `impeccable`, `frontend-design` (Anthropic), `design-taste-frontend` (Taste Skill), `emil-design-eng`, `animate`, `review-animations`, `improve-animations`, `animation-performance`, `fix-layout-shift` (Emil Kowalski) |
 | `infra` | `coolify`, `infisical`, `security-and-hardening` |
 | `all` | Every skill in `.agents/skills/` |
 
