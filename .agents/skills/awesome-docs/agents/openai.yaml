@@ -1,0 +1,4 @@
+interface:
+  display_name: "Awesome Docs"
+  short_description: "Audience-specific, high-quality HTML documentation"
+  default_prompt: "Use $awesome-docs to turn this material into a stunning HTML document for a specific audience: ask who the reader is, lock a style guide, build, and verify."

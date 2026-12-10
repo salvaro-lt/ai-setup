@@ -1,0 +1,2173 @@
+<!doctype html>
+<html lang="en" data-style="editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Library</title>
+<meta name="description" content="Every flowchart, diagram and chart awesome-docs can generate, in every style guide.">
+<meta name="style-guide" content="all">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('doc-theme');if(t)document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('viz-style');if(s)document.documentElement.setAttribute('data-style',s)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;family=Instrument+Sans:wght@400..600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Figtree:wght@400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..800&amp;family=Manrope:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..800&amp;family=Source+Serif+4:opsz,wght@8..60,400..600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..600;1,400..600&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<style>
+/* ================================================================
+   1. TOKENS — replace this block with the style guide's token block
+   ================================================================ */
+:root{
+  --font-display:"Newsreader",Georgia,serif;
+  --font-body:"Instrument Sans",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --display-weight:500;--display-tracking:-0.02em;--display-leading:1.04;--display-transform:none;
+  --bg:#F5F1EA;--bg-alt:#EDE7DC;--surface:#FBF8F3;--surface-2:#F0EBE2;
+  --ink:#17140F;--ink-2:#3B352C;--muted:#655D52;
+  --line:#DDD5C7;--line-strong:#B5A994;
+  --accent:#B4361C;--accent-ink:#FFF8F2;--accent-soft:#F3DED4;--accent-2:#1F3A5F;
+  --good:#2F6B3A;--warn:#8A5A00;--bad:#A32020;
+  --good-soft:#E1EDE2;--warn-soft:#F4E8CF;--bad-soft:#F5DCDC;
+  --chart-1:#B4361C;--chart-2:#1F3A5F;--chart-3:#7A8B5C;--chart-4:#C49A52;--chart-5:#8C8377;
+  --radius:2px;--radius-sm:2px;--shadow:none;
+  --hero-bg:var(--bg);
+  --ease:cubic-bezier(.22,1,.36,1);--dur:.5s;--dur-slow:.8s;--reveal-distance:12px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14120F;--bg-alt:#1B1814;--surface:#1F1C17;--surface-2:#27231D;
+  --ink:#F2ECE2;--ink-2:#CFC6B8;--muted:#A0968A;
+  --line:#332E27;--line-strong:#5A5246;
+  --accent:#F0784F;--accent-ink:#1A0D07;--accent-soft:#3A2017;--accent-2:#9DB7DA;
+  --good:#7BC48A;--warn:#E5B158;--bad:#F08A8A;
+  --good-soft:#1C2B1F;--warn-soft:#2E2410;--bad-soft:#331717;
+  --chart-1:#F0784F;--chart-2:#9DB7DA;--chart-3:#A9B98A;--chart-4:#E0BC7A;--chart-5:#A39A8E;
+}}
+:root[data-theme="dark"]{
+  --bg:#14120F;--bg-alt:#1B1814;--surface:#1F1C17;--surface-2:#27231D;
+  --ink:#F2ECE2;--ink-2:#CFC6B8;--muted:#A0968A;
+  --line:#332E27;--line-strong:#5A5246;
+  --accent:#F0784F;--accent-ink:#1A0D07;--accent-soft:#3A2017;--accent-2:#9DB7DA;
+  --good:#7BC48A;--warn:#E5B158;--bad:#F08A8A;
+  --good-soft:#1C2B1F;--warn-soft:#2E2410;--bad-soft:#331717;
+  --chart-1:#F0784F;--chart-2:#9DB7DA;--chart-3:#A9B98A;--chart-4:#E0BC7A;--chart-5:#A39A8E;
+}
+
+/* ================================================================
+   2. SCALE + BASE (shared by every style)
+   ================================================================ */
+:root{
+  --step--1:clamp(.82rem,.8rem + .12vw,.9rem);
+  --step-0:clamp(1rem,.96rem + .2vw,1.125rem);
+  --step-1:clamp(1.18rem,1.08rem + .45vw,1.45rem);
+  --step-2:clamp(1.42rem,1.22rem + .9vw,2rem);
+  --step-3:clamp(1.8rem,1.4rem + 1.8vw,2.9rem);
+  --step-4:clamp(2.3rem,1.6rem + 3.2vw,4.4rem);
+  --step-5:clamp(2.7rem,1.5rem + 5.6vw,7rem);
+  --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.5rem;
+  --space-6:2rem;--space-7:3rem;--space-8:4rem;--space-9:6rem;--space-10:9rem;
+  --max:1240px;--measure:66ch;--gutter:clamp(16px,4vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:1.62;
+  font-feature-settings:"kern","liga","calt";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+img,svg,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration-line:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em;transition:text-decoration-thickness var(--dur) var(--ease),color var(--dur) var(--ease)}
+a:hover{text-decoration-thickness:2px;color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:var(--radius-sm)}
+::selection{background:var(--accent);color:var(--accent-ink)}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);
+  line-height:var(--display-leading);text-transform:var(--display-transform);text-wrap:balance;margin:0;color:var(--ink)}
+h2{font-size:var(--step-3)} h3{font-size:var(--step-1);letter-spacing:-.01em;line-height:1.2}
+h4{font-size:var(--step-0);font-family:var(--font-body);font-weight:600;letter-spacing:0}
+p{margin:0 0 1em;text-wrap:pretty} p:last-child{margin-bottom:0}
+strong{font-weight:600;color:var(--ink)}
+code,kbd,pre{font-family:var(--font-mono);font-size:.88em}
+:not(pre)>code{background:var(--surface-2);border:1px solid var(--line);padding:.08em .35em;border-radius:var(--radius-sm)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.muted{color:var(--muted)}
+.num,.kpi-value,table.data td.n{font-variant-numeric:tabular-nums lining-nums}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:1rem;top:-3rem;z-index:100;background:var(--ink);color:var(--bg);padding:.5rem 1rem;border-radius:var(--radius-sm)}
+.skip:focus{top:1rem}
+
+/* ================================================================
+   3. CHROME: progress, topbar, theme toggle
+   ================================================================ */
+.progress{position:fixed;inset:0 0 auto 0;height:3px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:var(--space-4);height:3.5rem}
+.topbar .doc-title{font-family:var(--font-display);font-weight:var(--display-weight);font-size:1rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;opacity:0;transform:translateY(4px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.topbar.is-scrolled .doc-title{opacity:1;transform:none}
+.topbar .tag{font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.theme-toggle{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:2.25rem;height:2.25rem;border-radius:999px;display:grid;place-items:center;cursor:pointer;transition:transform .15s var(--ease),border-color var(--dur) var(--ease)}
+.theme-toggle:hover{border-color:var(--line-strong)} .theme-toggle:active{transform:scale(.94)}
+.theme-toggle svg{width:16px;height:16px}
+
+/* ================================================================
+   4. HERO
+   ================================================================ */
+.hero{background:var(--hero-bg);padding-block:clamp(4rem,12vh,9rem) clamp(3rem,8vh,6rem);position:relative}
+.eyebrow{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--space-5);display:flex;flex-wrap:wrap;gap:.4rem 1rem}
+.eyebrow b{color:var(--accent);font-weight:500}
+.display{font-size:var(--step-5);max-width:18ch;margin-bottom:var(--space-6)}
+.display em{font-style:italic;color:var(--accent)}
+.standfirst{font-size:var(--step-1);line-height:1.45;color:var(--ink-2);max-width:44ch;margin-bottom:var(--space-7)}
+.meta{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;font-size:var(--step--1);color:var(--muted);margin-top:var(--space-6)}
+/* split words (added by JS on [data-split]) */
+.split .w{display:inline-block;overflow:clip;vertical-align:top;padding:0 .12em .06em .04em;margin:0 -.12em -.06em -.04em}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform var(--dur-slow) var(--ease);transition-delay:calc(var(--i)*45ms)}
+.split.is-in .w>span{transform:none}
+
+/* ================================================================
+   5. LAYOUT: TOC + article
+   ================================================================ */
+.layout{display:grid;gap:var(--space-7);padding-block:var(--space-8) var(--space-10)}
+@media (min-width:1100px){.layout{grid-template-columns:200px minmax(0,1fr);gap:var(--space-9)}}
+.toc{display:none}
+@media (min-width:1100px){.toc{display:block;position:sticky;top:5rem;align-self:start;max-height:calc(100vh - 6rem);overflow:auto;font-size:var(--step--1)}}
+.toc p{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--space-3)}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc a{display:block;padding:.35rem 0 .35rem .9rem;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;color:var(--muted);line-height:1.35;transition:color .2s var(--ease),border-color .2s var(--ease)}
+.toc a:hover{color:var(--ink)}
+.toc a[aria-current="true"]{color:var(--ink);border-left-color:var(--accent)}
+.doc{min-width:0}
+.sec{padding-block:var(--space-8);border-top:1px solid var(--line)}
+.sec:first-child{border-top:0;padding-top:0}
+.sec-head{margin-bottom:var(--space-6)}
+.sec-num{display:block;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.1em;color:var(--accent);margin-bottom:var(--space-3)}
+.sec-head h2{max-width:22ch}
+.lede{font-size:var(--step-1);line-height:1.5;color:var(--ink-2);max-width:52ch;margin-top:var(--space-4)}
+.prose{max-width:var(--measure)}
+.prose ul,.prose ol{padding-left:1.2em} .prose li{margin-bottom:.4em} .prose li::marker{color:var(--accent)}
+.prose h3{margin:var(--space-6) 0 var(--space-3)}
+.grid-2,.grid-3{display:grid;gap:var(--space-5)}
+@media (min-width:760px){.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stack>*+*{margin-top:var(--space-5)}
+.wide{max-width:none}
+
+/* ================================================================
+   6. COMPONENTS
+   ================================================================ */
+/* KPI row */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--space-4)}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-5);box-shadow:var(--shadow)}
+.kpi-label{font-size:var(--step--1);color:var(--muted);margin:0 0 var(--space-2)}
+.kpi-value{display:block;font-family:var(--font-display);font-weight:var(--display-weight);font-size:var(--step-4);line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.kpi-delta{display:inline-flex;align-items:center;gap:.3em;font-size:var(--step--1);font-weight:600;margin-top:var(--space-3)}
+.kpi-delta.up{color:var(--good)} .kpi-delta.down{color:var(--bad)} .kpi-delta.flat{color:var(--muted)}
+.kpi-note{display:block;font-size:var(--step--1);color:var(--muted);margin-top:var(--space-1)}
+
+/* callouts */
+.callout{--c:var(--accent);--cs:var(--accent-soft);background:var(--cs);border-left:3px solid var(--c);border-radius:var(--radius-sm);padding:var(--space-4) var(--space-5);max-width:var(--measure)}
+.callout[data-kind="good"]{--c:var(--good);--cs:var(--good-soft)}
+.callout[data-kind="warn"]{--c:var(--warn);--cs:var(--warn-soft)}
+.callout[data-kind="risk"]{--c:var(--bad);--cs:var(--bad-soft)}
+.callout[data-kind="note"]{--c:var(--line-strong);--cs:var(--surface-2)}
+.callout-label{display:block;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:var(--space-2);font-weight:500}
+
+/* the ask / decision box */
+.ask{border:1px solid var(--line-strong);border-top:4px solid var(--accent);background:var(--surface);border-radius:var(--radius);padding:clamp(1.25rem,3vw,2.5rem);box-shadow:var(--shadow)}
+.ask .callout-label{color:var(--accent)}
+.ask h3{font-size:var(--step-2);margin-bottom:var(--space-5);max-width:28ch}
+.ask dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:var(--space-4);margin:0}
+.ask dt{font-size:var(--step--1);color:var(--muted)} .ask dd{margin:0;font-weight:600}
+
+/* option cards */
+.options{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.option{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-5);box-shadow:var(--shadow);transition:transform .25s var(--ease),border-color .25s var(--ease)}
+.option:hover{transform:translateY(-2px);border-color:var(--line-strong)}
+.option h3{margin-bottom:var(--space-3)}
+.option.is-recommended{border:2px solid var(--accent)}
+.option .badge{position:absolute;top:-.75rem;left:var(--space-5);background:var(--accent);color:var(--accent-ink);font-size:.7rem;font-family:var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:.2rem .55rem;border-radius:var(--radius-sm)}
+.option ul{list-style:none;padding:0;margin:var(--space-4) 0 0;font-size:var(--step--1)}
+.option li{padding:.35rem 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem}
+.option li span:last-child{font-weight:600;text-align:right}
+
+/* chips / status */
+.chip{display:inline-flex;align-items:center;gap:.4em;font-size:.78rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.chip::before{content:"";width:.5em;height:.5em;border-radius:2px;background:currentColor}
+.chip.good{background:var(--good-soft);color:var(--good)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.bad{background:var(--bad-soft);color:var(--bad)}
+
+/* tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius-sm)}
+table.data{width:100%;border-collapse:collapse;font-size:var(--step--1);min-width:520px}
+table.data caption{text-align:left;font-weight:600;padding-bottom:var(--space-3);color:var(--ink)}
+table.data th,table.data td{text-align:left;padding:.75rem .9rem .75rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.data thead th{font-weight:600;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;border-bottom-color:var(--line-strong)}
+table.data td.n,table.data th.n{text-align:right}
+table.data tbody tr{transition:background .2s var(--ease)}
+table.data tbody tr:hover{background:var(--surface-2)}
+
+/* timeline / milestones */
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-5);counter-reset:t}
+@media (min-width:860px){.timeline{grid-auto-flow:column;grid-auto-columns:1fr;gap:0}}
+.timeline li{position:relative;padding:var(--space-5) var(--space-4) 0 0;border-top:2px solid var(--line)}
+.timeline li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line-strong)}
+.timeline li.done{border-top-color:var(--accent)} .timeline li.done::before{background:var(--accent);border-color:var(--accent)}
+.timeline li.now::before{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.timeline .when{font-family:var(--font-mono);font-size:.75rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.timeline .what{font-weight:600;margin-top:var(--space-1);display:block}
+.timeline p{font-size:var(--step--1);color:var(--ink-2);margin-top:var(--space-2)}
+
+/* journey (numbered steps across) */
+.journey{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-5);counter-reset:j}
+@media (min-width:760px){.journey{grid-auto-flow:column;grid-auto-columns:1fr}}
+.journey li{counter-increment:j;position:relative}
+.journey li::before{content:counter(j);display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:600;font-size:.9rem;margin-bottom:var(--space-4);position:relative;z-index:1}
+@media (min-width:760px){.journey li:not(:last-child)::after{content:"";position:absolute;top:1.1rem;left:2.75rem;right:.5rem;height:2px;background:var(--line-strong);transform-origin:0 50%;transition:transform var(--dur-slow) var(--ease);transition-delay:calc(var(--i,0)*120ms + 200ms)}
+  html.js .journey:not(.is-in) li::after{transform:scaleX(0)}}
+.journey h3{font-size:var(--step-0);font-family:var(--font-body);font-weight:600;letter-spacing:0;margin-bottom:var(--space-2)}
+.journey p{font-size:var(--step--1);color:var(--ink-2)}
+
+/* before / after */
+.compare{display:grid;gap:var(--space-4)}
+@media (min-width:760px){.compare{grid-template-columns:1fr 1fr}}
+.compare>div{border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-5);background:var(--surface)}
+.compare .after{border-color:var(--accent);background:linear-gradient(var(--accent-soft),var(--accent-soft)) 0 0/100% 4px no-repeat,var(--surface)}
+.compare h3{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--space-3)}
+.compare .after h3{color:var(--accent)}
+.compare .big{font-family:var(--font-display);font-size:var(--step-3);line-height:1.05;letter-spacing:-.02em;display:block;margin-bottom:var(--space-2)}
+
+/* figures: diagrams and charts */
+.figure{margin:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:clamp(1rem,3vw,2rem);overflow-x:auto}
+.figure svg{min-width:560px;width:100%;height:auto}
+.figure figcaption{font-size:var(--step--1);color:var(--ink-2);margin-top:var(--space-4);max-width:var(--measure)}
+.figure figcaption b{color:var(--ink)}
+.figure .source{display:block;color:var(--muted);font-size:.75rem;margin-top:var(--space-2)}
+.diagram .node rect{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1.25}
+.diagram .node.key rect{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.75}
+.diagram .node text{fill:var(--ink);font-family:var(--font-body);font-size:14px;font-weight:600}
+.diagram .node text.sub{fill:var(--muted);font-family:var(--font-mono);font-size:11px;font-weight:400}
+.diagram .edge{fill:none;stroke:var(--line-strong);stroke-width:1.5}
+.diagram .edge.active{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 7;animation:flow 1.4s linear infinite}
+.diagram .edge-label{fill:var(--muted);font-family:var(--font-mono);font-size:11px}
+.diagram marker path{fill:var(--line-strong)} .diagram marker.on path{fill:var(--accent)}
+@keyframes flow{to{stroke-dashoffset:-26}}
+.chart .axis line,.chart .grid line{stroke:var(--line)} .chart .axis text,.chart .label{fill:var(--muted);font-family:var(--font-body);font-size:12px}
+.chart .bar{fill:var(--line-strong)} .chart .bar.key{fill:var(--chart-1)}
+.chart .value{fill:var(--ink);font-family:var(--font-body);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.chart .target{stroke:var(--ink-2);stroke-dasharray:4 4;stroke-width:1.25}
+html.js .chart .bar{transform-box:fill-box;transform-origin:50% 100%;transition:transform var(--dur-slow) var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+html.js .figure:not(.is-in) .chart .bar{transform:scaleY(0)}
+
+/* code */
+.code{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2);overflow:hidden}
+.code .code-head{display:flex;justify-content:space-between;align-items:center;padding:.5rem .9rem;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:.75rem;color:var(--muted)}
+.code pre{margin:0;padding:1rem 1.1rem;overflow-x:auto;line-height:1.6;color:var(--ink)}
+.code .tok-k{color:var(--accent)} .code .tok-s{color:var(--good)} .code .tok-c{color:var(--muted);font-style:italic}
+.copy{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-size:.72rem;padding:.2rem .55rem;border-radius:var(--radius-sm);cursor:pointer}
+.copy:hover{border-color:var(--line-strong);color:var(--ink)}
+html:not(.js) .copy{display:none}
+
+/* numbered procedure */
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;max-width:var(--measure)}
+.steps>li{counter-increment:s;position:relative;padding:0 0 var(--space-5) 3rem;border-left:1px solid var(--line);margin-left:1rem}
+.steps>li:last-child{border-left-color:transparent}
+.steps>li::before{content:counter(s);position:absolute;left:-1rem;top:0;width:2rem;height:2rem;border-radius:50%;background:var(--surface);border:1px solid var(--line-strong);display:grid;place-items:center;font-family:var(--font-mono);font-size:.8rem}
+.steps h4{margin:.3rem 0 .5rem}
+
+/* audience switcher / tabs */
+.switcher{margin-bottom:var(--space-6)}
+.switcher [role="tablist"]{display:inline-flex;gap:.25rem;padding:.25rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);flex-wrap:wrap}
+.switcher [role="tab"]{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:var(--step--1);font-weight:600;padding:.45rem 1rem;border-radius:999px;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease)}
+.switcher [role="tab"][aria-selected="true"]{background:var(--ink);color:var(--bg)}
+html.js [role="tabpanel"][hidden]{display:none}
+html:not(.js) .switcher [role="tablist"]{display:none}
+
+/* folds */
+details.fold{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);max-width:var(--measure)}
+details.fold+details.fold{margin-top:var(--space-3)}
+details.fold summary{cursor:pointer;list-style:none;padding:var(--space-4) var(--space-5);font-weight:600;display:flex;justify-content:space-between;gap:1rem}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::after{content:"+";font-family:var(--font-mono);color:var(--accent);transition:transform .25s var(--ease)}
+details.fold[open] summary::after{transform:rotate(45deg)}
+details.fold .fold-body{padding:0 var(--space-5) var(--space-5)}
+
+/* open questions */
+.questions{list-style:none;padding:0;margin:0;max-width:var(--measure)}
+.questions li{display:flex;justify-content:space-between;gap:1rem;padding:var(--space-4) 0;border-bottom:1px dashed var(--line-strong)}
+.questions li span:last-child{color:var(--muted);font-size:var(--step--1);white-space:nowrap}
+
+/* quote (real, attributed only) */
+.quote{margin:0;max-width:var(--measure);border-left:3px solid var(--accent);padding-left:var(--space-5)}
+.quote p{font-family:var(--font-display);font-size:var(--step-2);line-height:1.25;letter-spacing:-.01em}
+.quote footer{margin-top:var(--space-3);font-size:var(--step--1);color:var(--muted)}
+
+/* glossary */
+dl.glossary{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:var(--space-3) var(--space-6);max-width:var(--measure)}
+dl.glossary dt{font-weight:600} dl.glossary dd{margin:0;color:var(--ink-2)}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding-block:var(--space-7);font-size:var(--step--1);color:var(--muted)}
+.foot .wrap{display:grid;gap:var(--space-4)}
+@media (min-width:760px){.foot .wrap{grid-template-columns:1fr 2fr}}
+.foot ul{margin:0;padding-left:1.1em}
+
+/* status flags (roadmaps, feature lists) */
+.flags{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;padding:.75rem 1rem;border:1px dashed var(--line-strong);border-radius:var(--radius);font-size:var(--step--1);color:var(--ink-2)}
+.flag{display:inline-flex;align-items:center;gap:.5em;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.flag::before{content:"";width:1em;height:.72em;background:currentColor;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%)}
+.flag.shipped{color:var(--good)} .flag.charted{color:var(--warn)} .flag.charted::before{opacity:.55}
+.flag.horizon{color:var(--muted)} .flag.horizon::before{background:none;clip-path:none;border:1.5px dashed currentColor;height:.7em;width:.85em}
+/* spec table: mono keys, plain values */
+dl.spec{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;margin:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:.25rem 1.25rem}
+dl.spec dt,dl.spec dd{padding:.85rem 0;border-top:1px solid var(--line);margin:0}
+dl.spec dt:first-of-type,dl.spec dt:first-of-type+dd{border-top:0}
+dl.spec dt{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-right:1.5rem}
+dl.spec dd{color:var(--ink-2)}
+/* VIZ:START — generated figures (scripts/viz.py). Colours come from tokens only. */
+.viz{font-family:var(--font-body);overflow:visible}
+.figure.compact svg{min-width:0;max-width:var(--vw,100%);margin-inline:auto}
+.figure.viz-fig svg{min-width:min(560px,var(--vw,560px))}
+.viz text{fill:var(--ink-2);font-size:12px}
+.viz .t-label{fill:var(--muted);font-size:12px}
+.viz .t-label.strong,.viz .t-label.key{fill:var(--ink);font-weight:600}
+.viz .t-mono,.viz .lane-label,.viz .t-group{font-family:var(--font-mono);font-size:10.5px;fill:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.viz .t-group{fill:var(--ink);font-weight:600}
+.viz .t-value{fill:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.viz .t-value.key{fill:var(--chart-1)}
+.viz .t-end{font-weight:600;fill:var(--ink-2)} .viz .t-end.key{fill:var(--chart-1)} .viz .t-end.alt{fill:var(--chart-2)}
+.viz .t-endv{fill:var(--muted);font-variant-numeric:tabular-nums}
+.viz .t-annot{fill:var(--ink-2);font-size:11.5px;font-style:italic}
+.viz .t-in{font-size:11px;font-weight:600;fill:var(--bg)}
+.viz .t-conv{fill:var(--muted);font-size:12px} .viz .t-conv.bad{fill:var(--bad);font-weight:600}
+.viz .t-ring{font-family:var(--font-display);font-size:26px;fill:var(--ink);font-weight:var(--display-weight);letter-spacing:-.02em}
+.viz .t-cell{font-size:11px;font-weight:600;fill:var(--ink);font-variant-numeric:tabular-nums} .viz .t-cell.inv{fill:var(--bg)}
+.viz .t-quad{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;fill:var(--muted)} .viz .t-quad.hot{fill:var(--accent)}
+.viz .t-pt{fill:var(--ink-2);font-size:12px} .viz .t-pt.key{fill:var(--ink);font-weight:600}
+.viz .gridline{stroke:var(--line);stroke-width:1}
+.viz .baseline{stroke:var(--line-strong);stroke-width:1}
+.viz .series{fill:none;stroke:var(--chart-3);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.viz .series.key{stroke:var(--chart-1);stroke-width:3} .viz .series.alt{stroke:var(--chart-2);stroke-width:2.5}
+.viz .area{fill:var(--chart-1);opacity:.12}
+.viz .dot{fill:var(--chart-3)} .viz .dot.key{fill:var(--chart-1)} .viz .dot.alt{fill:var(--chart-2)}
+.viz .ref{stroke:var(--ink-2);stroke-dasharray:4 4;stroke-width:1.25;fill:none}
+.viz .annot{stroke:var(--line-strong);stroke-width:1;stroke-dasharray:2 3}
+.viz .bar{fill:var(--line-strong)} .viz .bar.key{fill:var(--chart-1)}
+.viz .f1{fill:var(--chart-1)} .viz .f2{fill:var(--chart-2)} .viz .f3{fill:var(--chart-3)} .viz .f4{fill:var(--chart-4)} .viz .f5{fill:var(--chart-5)}
+.viz .wf.good{fill:var(--good)} .viz .wf.bad{fill:var(--bad)} .viz .wf.neutral{fill:var(--ink-2)}
+.viz .connector{stroke:var(--line-strong);stroke-dasharray:2 3}
+.viz .funnel{fill:var(--chart-1)} .viz-funnel .t-value{fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.viz .track{fill:none;stroke:var(--surface-2);stroke-width:12}
+.viz .ring{fill:none;stroke:var(--chart-1);stroke-width:12;stroke-linecap:round;transition:stroke-dasharray 1.2s var(--ease);transition-delay:calc(var(--i,0)*120ms)}
+.viz .ring.alt{stroke:var(--chart-2)} .viz .ring.good{stroke:var(--good)} .viz .ring.bad{stroke:var(--bad)}
+.viz .ring-target{stroke:var(--ink);stroke-width:2}
+.viz .cell{fill:var(--chart-1)} .viz .cell-empty{fill:none;stroke:var(--line);stroke-dasharray:2 3}
+.viz .quad{fill:var(--surface-2)} .viz .quad.hot{fill:var(--accent-soft)}
+.viz .pt{fill:var(--chart-3);stroke:var(--surface);stroke-width:2} .viz .pt.key{fill:var(--chart-1)}
+/* diagrams */
+.viz .node rect,.viz .node polygon,.viz .node path,.viz .node circle{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1.25}
+.viz .node .lid{fill:none}
+.viz .node.key rect,.viz .node.key polygon,.viz .node.key path{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.75}
+.viz .node.ext rect{fill:none;stroke-dasharray:5 4}
+.viz .node.decision polygon{fill:var(--surface)}
+.viz .node.start circle,.viz .node.end circle{fill:var(--ink);stroke:none} .viz .node.end .ring-o{fill:none;stroke:var(--ink);stroke-width:1.5}
+.viz .node text{fill:var(--ink);font-size:13px;font-weight:600}
+.viz .node text.sub{fill:var(--muted);font-family:var(--font-mono);font-size:10.5px;font-weight:400}
+.viz .node.muted text{fill:var(--muted)}
+.viz .edge{fill:none;stroke:var(--line-strong);stroke-width:1.5}
+.viz .edge.muted{stroke:var(--line)}
+.viz .edge.dashed{stroke-dasharray:5 4}
+.viz .edge.active{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 7;animation:flow 1.4s linear infinite}
+.viz .arrow{fill:var(--line-strong)} .viz .arrow.on{fill:var(--accent)} .viz .arrow.mu{fill:var(--muted)}
+.viz .edge-label rect{fill:var(--surface);stroke:var(--line)} .viz .edge-label text{fill:var(--ink-2);font-family:var(--font-mono);font-size:10.5px}
+.viz .lane{fill:var(--surface-2);stroke:none} .viz .lane.alt{fill:none;stroke:var(--line);stroke-dasharray:2 4}
+.viz .group rect{fill:none;stroke:var(--line-strong);stroke-dasharray:3 4}
+.viz .group text,.viz .boundary text,.viz .panel text{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;fill:var(--muted);font-weight:600}
+.viz .boundary rect{fill:var(--bad-soft);fill-opacity:.45;stroke:var(--bad);stroke-dasharray:6 4}
+.viz .boundary text{fill:var(--bad)}
+.viz .panel rect{fill:var(--surface-2);stroke:var(--line)} .viz .panel text{fill:var(--ink)}
+.viz .lifeline{stroke:var(--line-strong);stroke-dasharray:3 5}
+.viz .msg{fill:none;stroke:var(--ink-2);stroke-width:1.4} .viz .msg.return{stroke:var(--muted);stroke-dasharray:5 4}
+.viz .msg.async{stroke-dasharray:1 4;stroke-linecap:round} .viz .msg.key{stroke:var(--accent);stroke-width:2}
+.viz .msg-label{fill:var(--ink-2);font-size:11.5px}
+.viz .note rect{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1} .viz .note text{fill:var(--ink);font-size:11.5px}
+.viz .link{fill:none;stroke:var(--line-strong);stroke-width:1.5}
+.viz .task{fill:var(--line-strong)} .viz .task.done{fill:var(--chart-1);opacity:.45} .viz .task.now{fill:var(--chart-1)}
+.viz .task.risk{fill:var(--bad)} .viz .milestone{fill:var(--ink)}
+.viz .today{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 3} .viz .today-label{fill:var(--accent);font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em}
+.viz .route{fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:2 6;stroke-linecap:round}
+.viz .route.done{stroke:var(--accent);stroke-width:2}
+.viz .stop circle{fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5}
+.viz .stop.done circle{fill:var(--accent);stroke:var(--accent)} .viz .stop.now circle{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.viz .stop-n{font-family:var(--font-mono);font-size:11px;font-weight:600;fill:var(--ink)} .viz .stop.done .stop-n{fill:var(--accent-ink)}
+.viz .stop-label{fill:var(--ink);font-size:12.5px;font-weight:600} .viz .stop-sub{fill:var(--muted);font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.viz .arc{fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:2 5;stroke-linecap:round} .viz .arc.key{stroke:var(--accent)}
+.viz .sea{fill:none;stroke:var(--line);stroke-width:1.25}
+.viz .traveller{fill:var(--accent-2);offset-rotate:0deg;animation:travel 3.2s var(--ease) infinite}
+.viz .traveller.key{fill:var(--accent)}
+@keyframes travel{0%{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.viz.spark{display:inline-block;min-width:0!important;vertical-align:middle}
+.scorecard th[scope="row"]{font-weight:600;color:var(--ink);text-transform:none;letter-spacing:0;font-size:inherit}
+.source-line{font-size:.75rem;color:var(--muted);margin-top:.5rem}
+/* motion: everything is in its final state without JS, in print and under reduced motion */
+.viz .draw{stroke-dasharray:1 1;stroke-dashoffset:0;transition:stroke-dashoffset 1.4s var(--ease);transition-delay:calc(var(--i,0)*160ms)}
+html.js .figure:not(.is-in) .viz .draw,html.js .scorecard:not(.is-in) .viz .draw{stroke-dashoffset:1}
+.viz .pop{transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:calc(var(--i,0)*60ms + 120ms)}
+html.js .figure:not(.is-in) .viz .pop{opacity:0;transform:translateY(6px)}
+.viz .grow,.viz .grow-x,.viz .grow-c{transform-box:fill-box;transition:transform .9s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.viz .grow{transform-origin:50% 100%} .viz .grow-x{transform-origin:0 50%} .viz .grow-c{transform-origin:50% 50%}
+html.js .figure:not(.is-in) .viz .grow{transform:scaleY(0)}
+html.js .figure:not(.is-in) .viz .grow-x,html.js .figure:not(.is-in) .viz .grow-c{transform:scaleX(0)}
+html.js .figure:not(.is-in) .viz .ring{stroke-dasharray:0 100}
+@media (prefers-reduced-motion:reduce){
+  .viz .pop,.viz .grow,.viz .grow-x,.viz .grow-c,.viz .ring,.viz .draw{transition:none!important;opacity:1!important;transform:none!important}
+  html.js .viz .draw{stroke-dashoffset:0!important}
+  .viz .traveller{display:none} .viz .edge.active{animation:none;stroke-dasharray:none}
+}
+@media print{
+  .viz .pop,.viz .grow,.viz .grow-x,.viz .grow-c{opacity:1!important;transform:none!important}
+  .viz .draw{stroke-dashoffset:0!important}
+  .viz .traveller{display:none}
+}
+/* VIZ:END */
+
+/* ================================================================
+   7. REVEAL (only when JS runs; content is visible without it)
+   ================================================================ */
+html.js [data-reveal]{opacity:0;transform:translateY(var(--reveal-distance));transition:opacity var(--dur-slow) var(--ease),transform var(--dur-slow) var(--ease);transition-delay:calc(var(--d,0)*1ms)}
+html.js [data-reveal].is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html.js [data-reveal]{opacity:1;transform:none;transition:none}
+  .split .w>span{transform:none!important;transition:none!important}
+  .diagram .edge.active{animation:none;stroke-dasharray:none}
+  html.js .figure .chart .bar{transform:none!important;transition:none!important}
+  html.js .journey li::after{transform:none!important;transition:none!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* ================================================================
+   8. PRINT
+   ================================================================ */
+@media print{
+  :root{--bg:#fff;--bg-alt:#fff;--surface:#fff;--surface-2:#f5f5f5;--ink:#000;--ink-2:#222;--muted:#555;--line:#ccc;--line-strong:#888;--shadow:none}
+  @page{margin:16mm 14mm}
+  body{font-size:11pt;background:#fff}
+  .topbar,.progress,.toc,.theme-toggle,.copy,.skip,.switcher [role="tablist"]{display:none!important}
+  [role="tabpanel"][hidden]{display:block!important}
+  .hero{padding-block:0 1.5rem;background:#fff}
+  .layout{display:block;padding:0}
+  .sec{break-inside:auto;padding-block:1.25rem}
+  .sec-head,.figure,.ask,.kpis,.option,table,.callout,.compare,.code{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  html.js [data-reveal]{opacity:1!important;transform:none!important}
+  .split .w>span,.chart .bar,.journey li::after{transform:none!important}
+  .diagram .edge.active{animation:none;stroke-dasharray:none}
+  .doc a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em;color:#555;word-break:break-all}
+  .figure,.table-wrap{overflow:visible}
+  .figure svg{min-width:0}
+}
+
+
+/* style-scoped tokens */
+:root[data-style="editorial"]{
+  --font-display:"Newsreader",Georgia,serif;
+  --font-body:"Instrument Sans",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --display-weight:500;--display-tracking:-0.02em;--display-leading:1.04;--display-transform:none;
+  --bg:#F5F1EA;--bg-alt:#EDE7DC;--surface:#FBF8F3;--surface-2:#F0EBE2;
+  --ink:#17140F;--ink-2:#3B352C;--muted:#655D52;
+  --line:#DDD5C7;--line-strong:#B5A994;
+  --accent:#B4361C;--accent-ink:#FFF8F2;--accent-soft:#F3DED4;--accent-2:#1F3A5F;
+  --good:#2F6B3A;--warn:#8A5A00;--bad:#A32020;
+  --good-soft:#E1EDE2;--warn-soft:#F4E8CF;--bad-soft:#F5DCDC;
+  --chart-1:#B4361C;--chart-2:#1F3A5F;--chart-3:#7A8B5C;--chart-4:#C49A52;--chart-5:#8C8377;
+  --radius:2px;--radius-sm:2px;--shadow:none;
+  --hero-bg:var(--bg);
+  --ease:cubic-bezier(.22,1,.36,1);--dur:.5s;--dur-slow:.8s;--reveal-distance:12px;
+}
+@media (prefers-color-scheme:dark){:root[data-style="editorial"]:not([data-theme="light"]){
+  --bg:#14120F;--bg-alt:#1B1814;--surface:#1F1C17;--surface-2:#27231D;
+  --ink:#F2ECE2;--ink-2:#CFC6B8;--muted:#A0968A;
+  --line:#332E27;--line-strong:#5A5246;
+  --accent:#F0784F;--accent-ink:#1A0D07;--accent-soft:#3A2017;--accent-2:#9DB7DA;
+  --good:#7BC48A;--warn:#E5B158;--bad:#F08A8A;
+  --good-soft:#1C2B1F;--warn-soft:#2E2410;--bad-soft:#331717;
+  --chart-1:#F0784F;--chart-2:#9DB7DA;--chart-3:#A9B98A;--chart-4:#E0BC7A;--chart-5:#A39A8E;
+}}
+:root[data-style="editorial"][data-theme="dark"]{
+  --bg:#14120F;--bg-alt:#1B1814;--surface:#1F1C17;--surface-2:#27231D;
+  --ink:#F2ECE2;--ink-2:#CFC6B8;--muted:#A0968A;
+  --line:#332E27;--line-strong:#5A5246;
+  --accent:#F0784F;--accent-ink:#1A0D07;--accent-soft:#3A2017;--accent-2:#9DB7DA;
+  --good:#7BC48A;--warn:#E5B158;--bad:#F08A8A;
+  --good-soft:#1C2B1F;--warn-soft:#2E2410;--bad-soft:#331717;
+  --chart-1:#F0784F;--chart-2:#9DB7DA;--chart-3:#A9B98A;--chart-4:#E0BC7A;--chart-5:#A39A8E;
+}
+:root[data-style="editorial"] .hero .display{font-size:clamp(2.6rem,6.4vw,7rem);max-width:16ch}
+:root[data-style="editorial"] .hero .display em{font-style:italic;color:var(--accent)}
+:root[data-style="editorial"] .kpis{border-top:1px solid var(--line-strong);gap:0}
+:root[data-style="editorial"] .kpi{border:0;border-left:1px solid var(--line);background:none;border-radius:0;padding:1.25rem 1.5rem;box-shadow:none}
+:root[data-style="editorial"] .kpi:first-child{border-left:0;padding-left:0}
+@media (max-width:640px){:root[data-style="editorial"] .kpi{border-left:0;border-top:1px solid var(--line);padding-left:0}
+:root[data-style="editorial"] .kpi:first-child{border-top:0}}
+:root[data-style="editorial"] .kpi-value{font-family:var(--font-display);font-size:clamp(2.6rem,5vw,4.5rem);font-weight:400}
+:root[data-style="editorial"] .sec-head h2{font-size:clamp(1.9rem,3.4vw,3rem)}
+:root[data-style="swiss"]{
+  --font-display:"Archivo",system-ui,sans-serif;
+  --font-body:"Archivo",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --display-weight:700;--display-tracking:-0.035em;--display-leading:.98;--display-transform:none;
+  --bg:#FFFFFF;--bg-alt:#F4F4F2;--surface:#FFFFFF;--surface-2:#F4F4F2;
+  --ink:#0A0A0A;--ink-2:#2B2B2B;--muted:#5C5C5C;
+  --line:#E0E0DD;--line-strong:#0A0A0A;
+  --accent:#D10F08;--accent-ink:#FFFFFF;--accent-soft:#FDE7E6;--accent-2:#0A0A0A;
+  --good:#1D7A35;--warn:#946200;--bad:#D10F08;
+  --good-soft:#E3F2E7;--warn-soft:#FBF0D9;--bad-soft:#FDE7E6;
+  --chart-1:#0A0A0A;--chart-2:#D10F08;--chart-3:#7A7A7A;--chart-4:#B8B8B8;--chart-5:#4A4A4A;
+  --radius:0;--radius-sm:0;--shadow:none;
+  --hero-bg:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px) calc(100%/12));
+  --ease:cubic-bezier(.2,0,0,1);--dur:.3s;--dur-slow:.45s;--reveal-distance:0px;
+}
+@media (prefers-color-scheme:dark){:root[data-style="swiss"]:not([data-theme="light"]){
+  --bg:#0A0A0A;--bg-alt:#121212;--surface:#0F0F0F;--surface-2:#1A1A1A;
+  --ink:#F5F5F3;--ink-2:#D6D6D3;--muted:#A3A3A0;
+  --line:#262626;--line-strong:#F5F5F3;
+  --accent:#FF5A4E;--accent-ink:#0A0A0A;--accent-soft:#2A0F0D;--accent-2:#F5F5F3;
+  --good:#5CCB7A;--warn:#E8B04A;--bad:#FF5A4E;
+  --good-soft:#0F2416;--warn-soft:#2A1F08;--bad-soft:#2A0F0D;
+  --chart-1:#F5F5F3;--chart-2:#FF5A4E;--chart-3:#8F8F8C;--chart-4:#5A5A58;--chart-5:#C4C4C0;
+}}
+:root[data-style="swiss"][data-theme="dark"]{
+  --bg:#0A0A0A;--bg-alt:#121212;--surface:#0F0F0F;--surface-2:#1A1A1A;
+  --ink:#F5F5F3;--ink-2:#D6D6D3;--muted:#A3A3A0;
+  --line:#262626;--line-strong:#F5F5F3;
+  --accent:#FF5A4E;--accent-ink:#0A0A0A;--accent-soft:#2A0F0D;--accent-2:#F5F5F3;
+  --good:#5CCB7A;--warn:#E8B04A;--bad:#FF5A4E;
+  --good-soft:#0F2416;--warn-soft:#2A1F08;--bad-soft:#2A0F0D;
+  --chart-1:#F5F5F3;--chart-2:#FF5A4E;--chart-3:#8F8F8C;--chart-4:#5A5A58;--chart-5:#C4C4C0;
+}
+:root[data-style="swiss"] .hero{border-bottom:2px solid var(--line-strong)}
+@media (max-width:999px){:root[data-style="swiss"] .hero{background:var(--bg)}}
+:root[data-style="swiss"] .hero .display{font-size:clamp(3rem,8vw,9rem);max-width:12ch}
+:root[data-style="swiss"] .sec-num{font-family:var(--font-display);font-weight:700;font-size:clamp(3rem,6vw,5.5rem);color:var(--accent);line-height:.9;letter-spacing:-.04em}
+@media (min-width:1000px){:root[data-style="swiss"] .sec-head{display:grid;grid-template-columns:3fr 9fr;gap:1rem 2rem;align-items:start}
+:root[data-style="swiss"] .sec-head .lede{grid-column:2}}
+:root[data-style="swiss"] table.data thead th{border-bottom:2px solid var(--line-strong)}
+:root[data-style="swiss"] table.data{border-top:2px solid var(--line-strong);border-bottom:2px solid var(--line-strong)}
+:root[data-style="swiss"] .callout{border:2px solid var(--line-strong);border-radius:0}
+:root[data-style="technical"]{
+  --font-display:"Geist",system-ui,sans-serif;
+  --font-body:"Geist",system-ui,sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,monospace;
+  --display-weight:600;--display-tracking:-0.03em;--display-leading:1.05;--display-transform:none;
+  --bg:#F7F8FA;--bg-alt:#EEF1F5;--surface:#FFFFFF;--surface-2:#F1F4F8;
+  --ink:#0B1220;--ink-2:#2A3547;--muted:#556173;
+  --line:#DDE3EA;--line-strong:#B8C2D0;
+  --accent:#0F766E;--accent-ink:#FFFFFF;--accent-soft:#D5F2EE;--accent-2:#6D28D9;
+  --good:#15803D;--warn:#8A5700;--bad:#B91C1C;
+  --good-soft:#DCFCE7;--warn-soft:#FEF3C7;--bad-soft:#FEE2E2;
+  --chart-1:#0F766E;--chart-2:#6D28D9;--chart-3:#2563EB;--chart-4:#D97706;--chart-5:#64748B;
+  --radius:10px;--radius-sm:6px;--shadow:0 1px 0 rgba(11,18,32,.04),0 8px 24px -12px rgba(11,18,32,.12);
+  --hero-bg:radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 0) 0 0/22px 22px,var(--bg);
+  --ease:cubic-bezier(.2,.8,.2,1);--dur:.22s;--dur-slow:.5s;--reveal-distance:8px;
+}
+@media (prefers-color-scheme:dark){:root[data-style="technical"]:not([data-theme="light"]){
+  --bg:#0A0C10;--bg-alt:#0F1218;--surface:#12161D;--surface-2:#181D26;
+  --ink:#E8EDF4;--ink-2:#B8C2D0;--muted:#8592A6;
+  --line:#1F2630;--line-strong:#2E3846;
+  --accent:#5EEAD4;--accent-ink:#04201C;--accent-soft:#0E2A28;--accent-2:#A78BFA;
+  --good:#4ADE80;--warn:#FBBF24;--bad:#F87171;
+  --good-soft:#0F2A1A;--warn-soft:#2A2108;--bad-soft:#2E1212;
+  --chart-1:#5EEAD4;--chart-2:#A78BFA;--chart-3:#60A5FA;--chart-4:#FBBF24;--chart-5:#94A3B8;
+  --shadow:0 0 0 1px rgba(255,255,255,.02),0 12px 32px -16px rgba(0,0,0,.6);
+}}
+:root[data-style="technical"][data-theme="dark"]{
+  --bg:#0A0C10;--bg-alt:#0F1218;--surface:#12161D;--surface-2:#181D26;
+  --ink:#E8EDF4;--ink-2:#B8C2D0;--muted:#8592A6;
+  --line:#1F2630;--line-strong:#2E3846;
+  --accent:#5EEAD4;--accent-ink:#04201C;--accent-soft:#0E2A28;--accent-2:#A78BFA;
+  --good:#4ADE80;--warn:#FBBF24;--bad:#F87171;
+  --good-soft:#0F2A1A;--warn-soft:#2A2108;--bad-soft:#2E1212;
+  --chart-1:#5EEAD4;--chart-2:#A78BFA;--chart-3:#60A5FA;--chart-4:#FBBF24;--chart-5:#94A3B8;
+  --shadow:0 0 0 1px rgba(255,255,255,.02),0 12px 32px -16px rgba(0,0,0,.6);
+}
+:root[data-style="technical"] .eyebrow,:root[data-style="technical"] .sec-num{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;color:var(--accent)}
+:root[data-style="technical"] .sec-num::before{content:"// "}
+:root[data-style="technical"] .figure.diagram{background:radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 0) 0 0/18px 18px,var(--surface)}
+:root[data-style="technical"] .diagram .edge.active{stroke:var(--accent);stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+:root[data-style="technical"] .diagram .edge.alt{stroke:var(--accent-2)}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){:root[data-style="technical"] .diagram .edge.active{animation:none;stroke-dasharray:none}}
+:root[data-style="product"]{
+  --font-display:"Bricolage Grotesque",system-ui,sans-serif;
+  --font-body:"Figtree",system-ui,sans-serif;
+  --font-mono:"DM Mono",ui-monospace,monospace;
+  --display-weight:700;--display-tracking:-0.025em;--display-leading:1.02;--display-transform:none;
+  --bg:#FBF7F2;--bg-alt:#F4EDE3;--surface:#FFFFFF;--surface-2:#F7F1E9;
+  --ink:#1D1A24;--ink-2:#423C4D;--muted:#665F70;
+  --line:#E8DFD3;--line-strong:#CFC3B3;
+  --accent:#5B4BDB;--accent-ink:#FFFFFF;--accent-soft:#E9E5FB;--accent-2:#E86A3E;
+  --good:#237A4B;--warn:#855400;--bad:#B42E2E;
+  --good-soft:#E0F2E7;--warn-soft:#FBEED3;--bad-soft:#FBE3E3;
+  --chart-1:#5B4BDB;--chart-2:#E86A3E;--chart-3:#2F9E8F;--chart-4:#D9A400;--chart-5:#8B8496;
+  --radius:18px;--radius-sm:10px;--shadow:0 1px 2px rgba(29,26,36,.04),0 10px 30px -18px rgba(29,26,36,.18);
+  --hero-bg:radial-gradient(60% 50% at 85% 0%,var(--accent-soft),transparent 70%),var(--bg);
+  --ease:cubic-bezier(.22,1,.36,1);--dur:.45s;--dur-slow:.7s;--reveal-distance:16px;
+}
+@media (prefers-color-scheme:dark){:root[data-style="product"]:not([data-theme="light"]){
+  --bg:#15131A;--bg-alt:#1B1822;--surface:#201D28;--surface-2:#282431;
+  --ink:#F3EFF8;--ink-2:#D2CBDD;--muted:#A49CB0;
+  --line:#2F2A3A;--line-strong:#463F55;
+  --accent:#A99BFF;--accent-ink:#15131A;--accent-soft:#2B2550;--accent-2:#FF9A73;
+  --good:#6FD39B;--warn:#F0C062;--bad:#F28B8B;
+  --good-soft:#132A1E;--warn-soft:#2C2310;--bad-soft:#321818;
+  --chart-1:#A99BFF;--chart-2:#FF9A73;--chart-3:#5FD3C2;--chart-4:#F0C94A;--chart-5:#A49CB0;
+  --shadow:0 12px 32px -18px rgba(0,0,0,.6);
+}}
+:root[data-style="product"][data-theme="dark"]{
+  --bg:#15131A;--bg-alt:#1B1822;--surface:#201D28;--surface-2:#282431;
+  --ink:#F3EFF8;--ink-2:#D2CBDD;--muted:#A49CB0;
+  --line:#2F2A3A;--line-strong:#463F55;
+  --accent:#A99BFF;--accent-ink:#15131A;--accent-soft:#2B2550;--accent-2:#FF9A73;
+  --good:#6FD39B;--warn:#F0C062;--bad:#F28B8B;
+  --good-soft:#132A1E;--warn-soft:#2C2310;--bad-soft:#321818;
+  --chart-1:#A99BFF;--chart-2:#FF9A73;--chart-3:#5FD3C2;--chart-4:#F0C94A;--chart-5:#A49CB0;
+  --shadow:0 12px 32px -18px rgba(0,0,0,.6);
+}
+:root[data-style="product"] mark,:root[data-style="product"] .hl{background:linear-gradient(var(--accent-soft),var(--accent-soft)) no-repeat 0 85%/100% 45%;color:inherit;padding:0 .1em}
+html[data-style="product"].js .is-in mark{animation:mark var(--dur-slow) var(--ease) both}
+@keyframes mark{from{background-size:0 45%}}
+:root[data-style="product"] .journey li::before{background:var(--accent);color:var(--accent-ink)}
+:root[data-style="product"] .journey li.is-here::before{background:var(--accent-2)}
+:root[data-style="product"] .kpi,:root[data-style="product"] .option,:root[data-style="product"] .card{border-radius:var(--radius)}
+:root[data-style="launch"]{
+  --font-display:"Unbounded",system-ui,sans-serif;
+  --font-body:"Manrope",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --display-weight:700;--display-tracking:-0.02em;--display-leading:.95;--display-transform:none;
+  --bg:#F2F0EB;--bg-alt:#E8E5DD;--surface:#FFFFFF;--surface-2:#ECE9E2;
+  --ink:#0D0D0D;--ink-2:#2E2E2E;--muted:#5A5853;
+  --line:#D9D5CC;--line-strong:#0D0D0D;
+  --accent:#2B44FF;--accent-ink:#FFFFFF;--accent-soft:#DDE2FF;--accent-2:#D7FF3A;--accent-2-ink:#0D0D0D;
+  --good:#1E7B3C;--warn:#946000;--bad:#C0262D;
+  --good-soft:#DFF3E5;--warn-soft:#F7EBCF;--bad-soft:#FADDDF;
+  --chart-1:#2B44FF;--chart-2:#0D0D0D;--chart-3:#8FA800;--chart-4:#FF6B3D;--chart-5:#8A877F;
+  --radius:14px;--radius-sm:8px;--shadow:none;
+  --hero-bg:var(--bg);
+  --ease:cubic-bezier(.16,1,.3,1);--dur:.6s;--dur-slow:.9s;--reveal-distance:28px;
+}
+@media (prefers-color-scheme:dark){:root[data-style="launch"]:not([data-theme="light"]){
+  --bg:#0D0D0D;--bg-alt:#151515;--surface:#171717;--surface-2:#202020;
+  --ink:#F4F2EC;--ink-2:#CFCBC2;--muted:#9A968D;
+  --line:#262626;--line-strong:#F4F2EC;
+  --accent:#8291FF;--accent-ink:#0D0D0D;--accent-soft:#1E2350;--accent-2:#D7FF3A;--accent-2-ink:#0D0D0D;
+  --good:#5ED47F;--warn:#F0BC4E;--bad:#FF7A80;
+  --good-soft:#102616;--warn-soft:#2B210A;--bad-soft:#2E1214;
+  --chart-1:#8291FF;--chart-2:#F4F2EC;--chart-3:#D7FF3A;--chart-4:#FF8A5C;--chart-5:#9A968D;
+}}
+:root[data-style="launch"][data-theme="dark"]{
+  --bg:#0D0D0D;--bg-alt:#151515;--surface:#171717;--surface-2:#202020;
+  --ink:#F4F2EC;--ink-2:#CFCBC2;--muted:#9A968D;
+  --line:#262626;--line-strong:#F4F2EC;
+  --accent:#8291FF;--accent-ink:#0D0D0D;--accent-soft:#1E2350;--accent-2:#D7FF3A;--accent-2-ink:#0D0D0D;
+  --good:#5ED47F;--warn:#F0BC4E;--bad:#FF7A80;
+  --good-soft:#102616;--warn-soft:#2B210A;--bad-soft:#2E1214;
+  --chart-1:#8291FF;--chart-2:#F4F2EC;--chart-3:#D7FF3A;--chart-4:#FF8A5C;--chart-5:#9A968D;
+}
+:root[data-style="launch"] .hero .display{font-size:clamp(2.6rem,8.5vw,9.5rem);max-width:14ch}
+:root[data-style="launch"] .block-lime{background:var(--accent-2);color:var(--accent-2-ink)}
+:root[data-style="launch"] .block-lime .muted,:root[data-style="launch"] .block-lime .lede{color:var(--accent-2-ink);opacity:.82}
+:root[data-style="launch"] .block-accent{background:var(--accent);color:var(--accent-ink)}
+:root[data-style="launch"] .kpi-value{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5rem)}
+:root[data-style="data"]{
+  --font-display:"Libre Franklin",system-ui,sans-serif;
+  --font-body:"Source Serif 4",Georgia,serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --display-weight:800;--display-tracking:-0.02em;--display-leading:1.05;--display-transform:none;
+  --bg:#FFFFFF;--bg-alt:#F6F6F4;--surface:#FFFFFF;--surface-2:#F3F3F0;
+  --ink:#121212;--ink-2:#333333;--muted:#5F5F5F;
+  --line:#E5E5E2;--line-strong:#121212;
+  --accent:#0B5FA5;--accent-ink:#FFFFFF;--accent-soft:#E1EEF9;--accent-2:#C2410C;
+  --good:#2B7A3D;--warn:#9A5B00;--bad:#B3261E;
+  --good-soft:#E3F1E6;--warn-soft:#F8ECD6;--bad-soft:#F9E0DE;
+  --chart-1:#0B5FA5;--chart-2:#C2410C;--chart-3:#A3A3A0;--chart-4:#C9C9C5;--chart-5:#6B6B68;
+  --radius:4px;--radius-sm:2px;--shadow:none;
+  --hero-bg:var(--bg);
+  --ease:cubic-bezier(.33,1,.68,1);--dur:.4s;--dur-slow:.8s;--reveal-distance:8px;
+}
+@media (prefers-color-scheme:dark){:root[data-style="data"]:not([data-theme="light"]){
+  --bg:#111214;--bg-alt:#17181B;--surface:#18191C;--surface-2:#202125;
+  --ink:#EDEDEB;--ink-2:#CACAC6;--muted:#9E9E9A;
+  --line:#2A2B2F;--line-strong:#EDEDEB;
+  --accent:#5AA9F0;--accent-ink:#0B1622;--accent-soft:#11263A;--accent-2:#FF8A4C;
+  --good:#6CCB84;--warn:#E9B45C;--bad:#F2837C;
+  --good-soft:#12261A;--warn-soft:#2A200E;--bad-soft:#2E1513;
+  --chart-1:#5AA9F0;--chart-2:#FF8A4C;--chart-3:#6E6E6B;--chart-4:#4A4A48;--chart-5:#9E9E9A;
+}}
+:root[data-style="data"][data-theme="dark"]{
+  --bg:#111214;--bg-alt:#17181B;--surface:#18191C;--surface-2:#202125;
+  --ink:#EDEDEB;--ink-2:#CACAC6;--muted:#9E9E9A;
+  --line:#2A2B2F;--line-strong:#EDEDEB;
+  --accent:#5AA9F0;--accent-ink:#0B1622;--accent-soft:#11263A;--accent-2:#FF8A4C;
+  --good:#6CCB84;--warn:#E9B45C;--bad:#F2837C;
+  --good-soft:#12261A;--warn-soft:#2A200E;--bad-soft:#2E1513;
+  --chart-1:#5AA9F0;--chart-2:#FF8A4C;--chart-3:#6E6E6B;--chart-4:#4A4A48;--chart-5:#9E9E9A;
+}
+:root[data-style="data"] .doc{--measure:62ch}
+:root[data-style="data"] .figure.wide{margin-inline:calc(50% - min(48vw,600px))}
+:root[data-style="data"] .figure .source{font-family:var(--font-display);font-size:.78rem;color:var(--muted)}
+:root[data-style="data"] .chart .series{stroke:var(--chart-3)}
+:root[data-style="data"] .chart .series.key{stroke:var(--chart-1);stroke-width:3}
+:root[data-style="data"] .chart .annot{font-family:var(--font-display);font-size:12px;fill:var(--ink-2)}
+:root[data-style="harbor"]{
+  --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Crimson Pro",Georgia,serif;
+  --font-body:"DM Sans",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --display-weight:400;--display-tracking:-0.02em;--display-leading:1.08;--display-transform:none;
+  --bg:#F4EFE4;--bg-alt:#EBE4D4;--surface:#FAF7F0;--surface-2:#EFE8DA;
+  --ink:#12202F;--ink-2:#2E3D4D;--muted:#5A6571;
+  --line:#DDD4C2;--line-strong:#B5AA94;
+  --accent:#7D5E16;--accent-ink:#FFFFFF;--accent-soft:#F0E4C4;--accent-2:#E0735C;
+  --good:#256548;--warn:#80570A;--bad:#A63A28;
+  --good-soft:#DCEDE3;--warn-soft:#F3E6C8;--bad-soft:#F6DED7;
+  --chart-1:#B8892E;--chart-2:#12304D;--chart-3:#A3ACB4;--chart-4:#2F7D5B;--chart-5:#E0735C;
+  --radius:14px;--radius-sm:8px;--shadow:0 1px 0 rgba(18,32,47,.04),0 12px 30px -20px rgba(18,32,47,.25);
+  --night:#061220;--night-2:#0E2238;--night-glow:#163A5F;--night-ink:#DFE9EE;--night-muted:#9FB0BE;--night-line:#1F3550;--night-good:#4FB98A;--gold:#D4AE57;
+  --hero-bg:radial-gradient(70% 60% at 50% 0%,var(--night-glow),transparent 70%),repeating-radial-gradient(ellipse 130% 70% at 50% 135%,transparent 0 46px,var(--night-line) 46px 47px),var(--night);
+  --ease:cubic-bezier(.22,1,.36,1);--dur:.5s;--dur-slow:.85s;--reveal-distance:14px;
+}
+@media (prefers-color-scheme:dark){:root[data-style="harbor"]:not([data-theme="light"]){
+  --bg:#061220;--bg-alt:#0A1828;--surface:#0D1D30;--surface-2:#12263D;
+  --ink:#DFE9EE;--ink-2:#B7C5CF;--muted:#8B9BAA;
+  --line:#182B42;--line-strong:#2E4762;
+  --accent:#D9B45E;--accent-ink:#061220;--accent-soft:#2A2818;--accent-2:#E8836F;
+  --good:#4FB98A;--warn:#E3B24F;--bad:#EF8E7A;
+  --good-soft:#0F2A22;--warn-soft:#2A2210;--bad-soft:#2E1714;
+  --chart-1:#D9B45E;--chart-2:#7FB2E0;--chart-3:#4F6378;--chart-4:#4FB98A;--chart-5:#E8836F;
+  --shadow:0 14px 34px -20px rgba(0,0,0,.7);
+}}
+:root[data-style="harbor"][data-theme="dark"]{
+  --bg:#061220;--bg-alt:#0A1828;--surface:#0D1D30;--surface-2:#12263D;
+  --ink:#DFE9EE;--ink-2:#B7C5CF;--muted:#8B9BAA;
+  --line:#182B42;--line-strong:#2E4762;
+  --accent:#D9B45E;--accent-ink:#061220;--accent-soft:#2A2818;--accent-2:#E8836F;
+  --good:#4FB98A;--warn:#E3B24F;--bad:#EF8E7A;
+  --good-soft:#0F2A22;--warn-soft:#2A2210;--bad-soft:#2E1714;
+  --chart-1:#D9B45E;--chart-2:#7FB2E0;--chart-3:#4F6378;--chart-4:#4FB98A;--chart-5:#E8836F;
+  --shadow:0 14px 34px -20px rgba(0,0,0,.7);
+}
+:root[data-style="harbor"] body{background:linear-gradient(color-mix(in srgb,var(--line) 50%,transparent) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,color-mix(in srgb,var(--line) 50%,transparent) 1px,transparent 1px) 0 0/56px 56px,var(--bg)}
+:root[data-style="harbor"] .hero{color:var(--night-ink);border-bottom:1px solid var(--night-line);text-align:center}
+:root[data-style="harbor"] .hero .eyebrow,:root[data-style="harbor"] .hero .meta{justify-content:center;color:var(--night-muted)}
+:root[data-style="harbor"] .hero .eyebrow b,:root[data-style="harbor"] .hero .display em{color:var(--gold)}
+:root[data-style="harbor"] .hero .display{color:var(--night-ink);font-size:clamp(2.6rem,5.8vw,5.4rem);max-width:20ch;margin-inline:auto}
+:root[data-style="harbor"] .hero .standfirst{color:var(--night-muted);margin-inline:auto}
+:root[data-style="harbor"] .hero .kpi{background:color-mix(in srgb,var(--night-ink) 4%,transparent);border-color:var(--night-line);text-align:left;box-shadow:none}
+:root[data-style="harbor"] .hero .kpi-value{color:var(--night-ink)}
+:root[data-style="harbor"] .hero .kpi-label,:root[data-style="harbor"] .hero .kpi-note{color:var(--night-muted)}
+:root[data-style="harbor"] .hero .kpi-delta.up{color:var(--night-good)}
+:root[data-style="harbor"] .topbar{background:color-mix(in srgb,var(--night) 88%,transparent);border-bottom-color:var(--night-line);color:var(--night-ink)}
+:root[data-style="harbor"] .topbar .tag{color:var(--night-muted)}
+:root[data-style="harbor"] .topbar .theme-toggle{background:transparent;border-color:var(--night-line);color:var(--night-ink)}
+:root[data-style="harbor"] .sec-num,:root[data-style="harbor"] .eyebrow{font-family:var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
+:root[data-style="harbor"] .sec{border-top:0}
+:root[data-style="harbor"] .figure,:root[data-style="harbor"] .option,:root[data-style="harbor"] .compare>div,:root[data-style="harbor"] .ask,:root[data-style="harbor"] details.fold{background:var(--surface);border-radius:var(--radius)}
+:root[data-style="harbor"] table.data thead th{font-family:var(--font-mono);font-weight:500}
+/* gallery */
+body{transition:background-color .4s var(--ease),color .4s var(--ease)}
+.switch{display:flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.switch button{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:.8rem;font-weight:600;padding:.4rem .85rem;border-radius:999px;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease)}
+.switch button:hover{color:var(--ink)}
+.switch button[aria-checked="true"]{background:var(--ink);color:var(--bg)}
+.topbar .wrap{height:auto;min-height:3.5rem;padding-block:.5rem;flex-wrap:wrap}
+.topbar .doc-title{opacity:1;transform:none;flex:0 1 auto;margin-right:auto}
+@media (max-width:760px){.switch{flex-wrap:nowrap;overflow-x:auto;max-width:calc(100vw - 6rem);order:3;scrollbar-width:none}.switch button{white-space:nowrap}}
+.vgrid{display:grid;gap:var(--space-7)}
+.vcard{min-width:0}
+.vhead{margin-bottom:var(--space-4);display:grid;gap:.35rem}
+.vtype{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.vhead h3{font-size:var(--step-2)}
+.vbest{color:var(--muted);font-size:var(--step--1);margin:0}
+.vspec{margin-top:var(--space-3);max-width:none}
+.vspec pre{max-height:340px}
+.style-note{color:var(--muted);font-size:var(--step--1);margin-top:var(--space-4);min-height:1.5em}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar"><div class="wrap">
+  <span class="doc-title">Visual library</span>
+  <div class="switch" role="radiogroup" aria-label="Style guide"><button type="button" role="radio" aria-checked="true" data-set-style="editorial" title="a page from a serious financial weekly.">Executive Editorial</button><button type="button" role="radio" aria-checked="false" data-set-style="swiss" title="International Typographic Style.">Swiss Clarity</button><button type="button" role="radio" aria-checked="false" data-set-style="technical" title="an instrument panel.">Technical Precision</button><button type="button" role="radio" aria-checked="false" data-set-style="product" title="a well-made product team&#x27;s internal launch page.">Warm Product</button><button type="button" role="radio" aria-checked="false" data-set-style="launch" title="a launch page that happens to be a document.">Bold Launch</button><button type="button" role="radio" aria-checked="false" data-set-style="data" title="a newsroom graphics desk.">Data Journal</button><button type="button" role="radio" aria-checked="false" data-set-style="harbor" title="a captain&#x27;s chart.">Harbor</button></div>
+  <button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button>
+</div></header>
+<main id="content">
+  <section class="hero" id="top"><div class="wrap">
+    <p class="eyebrow"><b>awesome-docs</b><span>20 visuals</span><span>7 style guides</span></p>
+    <h1 class="display" data-split>Every diagram and chart, <em>in every style</em>.</h1>
+    <p class="standfirst">Flowcharts, swimlanes, architecture, sequence, routes, roadmaps and ten chart types, generated from a short JSON spec by <code>scripts/viz.py</code>. Switch the style guide and theme above; every figure follows. All data is example data.</p>
+    <p class="style-note" aria-live="polite"></p>
+  </div></section>
+  <div class="wrap layout">
+    <nav class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#flows-processes">Flows &amp; processes</a></li><li><a href="#systems">Systems</a></li><li><a href="#plans-journeys">Plans &amp; journeys</a></li><li><a href="#charts">Charts</a></li></ol></nav>
+    <article class="doc"><section class="sec" id="flows-processes" data-reveal><header class="sec-head"><span class="sec-num">01</span><h2>Flows &amp; processes</h2></header><div class="vgrid"><article class="vcard" id="ex-flow"><header class="vhead"><span class="vtype">flowchart</span><h3>Refund request flow</h3><p class="vbest">Engineering, ops, product: any process with decisions</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-flow" viewBox="0 0 808 390" role="img" aria-labelledby="ex-flow-t ex-flow-d" style="--vw:808px"><title id="ex-flow-t">Refund request flow</title><desc id="ex-flow-d">A refund request is checked for amount. Under 100 dollars it is approved automatically; otherwise a manager reviews it and either approves or rejects it. Approved refunds are paid by Stripe.</desc><defs><marker id="ex-flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0 0L10 5L0 10z"/></marker><marker id="ex-flow-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow on" d="M0 0L10 5L0 10z"/></marker><marker id="ex-flow-mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow mu" d="M0 0L10 5L0 10z"/></marker></defs><g class="edges pop" style="--i:9"><path class="edge" d="M204.8 89.0 L234.0 89.0" marker-end="url(#ex-flow-a)"/><path class="edge active" d="M390.0 89.0 L428.0 89.0" marker-end="url(#ex-flow-on)"/><path class="edge" d="M312.0 132.0 L312.0 166.0" marker-end="url(#ex-flow-a)"/><path class="edge" d="M312.0 224.0 L312.0 258.0" marker-end="url(#ex-flow-a)"/><path class="edge" d="M234.0 301.0 L201.0 301.0" marker-end="url(#ex-flow-a)"/><path class="edge" d="M390.0 301.0 L487.5 301.0 Q497.5 301.0 497.5 291.0 L497.5 205.0 Q497.5 195.0 507.5 195.0 L605.0 195.0" marker-end="url(#ex-flow-a)"/><path class="edge active" d="M496.0 118.0 L496.0 185.0 Q496.0 195.0 506.0 195.0 L605.0 195.0" marker-end="url(#ex-flow-on)"/><path class="edge" d="M680.0 224.0 L680.0 278.0" marker-end="url(#ex-flow-a)"/></g><g class="node terminal pop" style="--i:0"><rect x="51.2" y="66.0" width="153.6" height="46.0" rx="23.0"/><text x="128.0" y="89.0" text-anchor="middle" dominant-baseline="middle"><tspan>Refund requested</tspan></text></g><g class="node decision pop" style="--i:1"><polygon points="312.0,46.0 390.0,89.0 312.0,132.0 234.0,89.0"/><text x="312.0" y="81.0" text-anchor="middle" dominant-baseline="middle"><tspan>Amount</tspan><tspan x="312.0" dy="16.0">over $100?</tspan></text></g><g class="node process key pop" style="--i:2"><rect x="428.0" y="60.0" width="136.0" height="58.0" rx="8"/><text x="496.0" y="81.0" text-anchor="middle" dominant-baseline="middle"><tspan>Auto-approve</tspan></text><text class="sub" x="496.0" y="99.0" text-anchor="middle" dominant-baseline="middle">rules engine</text></g><g class="node process pop" style="--i:3"><rect x="242.8" y="166.0" width="138.4" height="58.0" rx="8"/><text x="312.0" y="187.0" text-anchor="middle" dominant-baseline="middle"><tspan>Manager review</tspan></text><text class="sub" x="312.0" y="205.0" text-anchor="middle" dominant-baseline="middle">SLA 4 h</text></g><g class="node decision pop" style="--i:4"><polygon points="312.0,258.0 390.0,301.0 312.0,344.0 234.0,301.0"/><text x="312.0" y="301.0" text-anchor="middle" dominant-baseline="middle"><tspan>Approved?</tspan></text></g><g class="node process pop" style="--i:5"><rect x="55.0" y="274.0" width="146.0" height="54.0" rx="8"/><text x="128.0" y="301.0" text-anchor="middle" dominant-baseline="middle"><tspan>Reject + notify</tspan></text></g><g class="node io pop" style="--i:6"><polygon points="619.0,166.0 755.0,166.0 741.0,224.0 605.0,224.0"/><text x="680.0" y="187.0" text-anchor="middle" dominant-baseline="middle"><tspan>Pay out</tspan></text><text class="sub" x="680.0" y="205.0" text-anchor="middle" dominant-baseline="middle">stripe.refunds</text></g><g class="node terminal pop" style="--i:7"><rect x="615.0" y="278.0" width="130.0" height="46.0" rx="23.0"/><text x="680.0" y="301.0" text-anchor="middle" dominant-baseline="middle"><tspan>Done</tspan></text></g><g class="pop" style="--i:10"><g class="edge-label"><rect x="396.5" y="80.0" width="25.0" height="18" rx="9"/><text x="409.0" y="89.0" text-anchor="middle" dominant-baseline="central">No</text></g><g class="edge-label"><rect x="296.2" y="140.0" width="31.5" height="18" rx="9"/><text x="312.0" y="149.0" text-anchor="middle" dominant-baseline="central">Yes</text></g><g class="edge-label"><rect x="205.0" y="292.0" width="25.0" height="18" rx="9"/><text x="217.5" y="301.0" text-anchor="middle" dominant-baseline="central">No</text></g><g class="edge-label"><rect x="428.0" y="292.0" width="31.5" height="18" rx="9"/><text x="443.8" y="301.0" text-anchor="middle" dominant-baseline="central">Yes</text></g></g></svg><figcaption><b>Most refunds never reach a person.</b> Only requests over $100 wait for a manager.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-flow.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;flowchart&quot;,
+  &quot;id&quot;: &quot;ex-flow&quot;,
+  &quot;title&quot;: &quot;Refund request flow&quot;,
+  &quot;desc&quot;: &quot;A refund request is checked for amount. Under 100 dollars it is approved automatically; otherwise a manager reviews it and either approves or rejects it. Approved refunds are paid by Stripe.&quot;,
+  &quot;caption&quot;: &quot;**Most refunds never reach a person.** Only requests over $100 wait for a manager.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;start&quot;,
+      &quot;label&quot;: &quot;Refund requested&quot;,
+      &quot;shape&quot;: &quot;terminal&quot;,
+      &quot;row&quot;: 0,
+      &quot;col&quot;: 0
+    },
+    {
+      &quot;id&quot;: &quot;amt&quot;,
+      &quot;label&quot;: &quot;Amount\nover $100?&quot;,
+      &quot;shape&quot;: &quot;decision&quot;,
+      &quot;row&quot;: 0,
+      &quot;col&quot;: 1
+    },
+    {
+      &quot;id&quot;: &quot;auto&quot;,
+      &quot;label&quot;: &quot;Auto-approve&quot;,
+      &quot;sub&quot;: &quot;rules engine&quot;,
+      &quot;row&quot;: 0,
+      &quot;col&quot;: 2,
+      &quot;key&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;review&quot;,
+      &quot;label&quot;: &quot;Manager review&quot;,
+      &quot;sub&quot;: &quot;SLA 4 h&quot;,
+      &quot;row&quot;: 1,
+      &quot;col&quot;: 1
+    },
+    {
+      &quot;id&quot;: &quot;ok&quot;,
+      &quot;label&quot;: &quot;Approved?&quot;,
+      &quot;shape&quot;: &quot;decision&quot;,
+      &quot;row&quot;: 2,
+      &quot;col&quot;: 1
+    },
+    {
+      &quot;id&quot;: &quot;reject&quot;,
+      &quot;label&quot;: &quot;Reject + notify&quot;,
+      &quot;row&quot;: 2,
+      &quot;col&quot;: 0
+    },
+    {
+      &quot;id&quot;: &quot;pay&quot;,
+      &quot;label&quot;: &quot;Pay out&quot;,
+      &quot;sub&quot;: &quot;stripe.refunds&quot;,
+      &quot;shape&quot;: &quot;io&quot;,
+      &quot;row&quot;: 1,
+      &quot;col&quot;: 3
+    },
+    {
+      &quot;id&quot;: &quot;done&quot;,
+      &quot;label&quot;: &quot;Done&quot;,
+      &quot;shape&quot;: &quot;terminal&quot;,
+      &quot;row&quot;: 2,
+      &quot;col&quot;: 3
+    }
+  ],
+  &quot;edges&quot;: [
+    {
+      &quot;from&quot;: &quot;start&quot;,
+      &quot;to&quot;: &quot;amt&quot;
+    },
+    {
+      &quot;from&quot;: &quot;amt&quot;,
+      &quot;to&quot;: &quot;auto&quot;,
+      &quot;label&quot;: &quot;No&quot;,
+      &quot;active&quot;: true
+    },
+    {
+      &quot;from&quot;: &quot;amt&quot;,
+      &quot;to&quot;: &quot;review&quot;,
+      &quot;label&quot;: &quot;Yes&quot;
+    },
+    {
+      &quot;from&quot;: &quot;review&quot;,
+      &quot;to&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;from&quot;: &quot;ok&quot;,
+      &quot;to&quot;: &quot;reject&quot;,
+      &quot;label&quot;: &quot;No&quot;
+    },
+    {
+      &quot;from&quot;: &quot;ok&quot;,
+      &quot;to&quot;: &quot;pay&quot;,
+      &quot;label&quot;: &quot;Yes&quot;,
+      &quot;fromSide&quot;: &quot;right&quot;,
+      &quot;toSide&quot;: &quot;left&quot;
+    },
+    {
+      &quot;from&quot;: &quot;auto&quot;,
+      &quot;to&quot;: &quot;pay&quot;,
+      &quot;active&quot;: true
+    },
+    {
+      &quot;from&quot;: &quot;pay&quot;,
+      &quot;to&quot;: &quot;done&quot;
+    }
+  ]
+}</code></pre></div></div></details></article><article class="vcard" id="ex-swim"><header class="vhead"><span class="vtype">swimlane</span><h3>Release process across teams</h3><p class="vbest">Product, ops, onboarding: who does what, across teams</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-flow" viewBox="0 0 1020 440" role="img" aria-labelledby="ex-swim-t ex-swim-d" style="--vw:1020px"><title id="ex-swim-t">Release process across teams</title><desc id="ex-swim-d">Engineering opens a pull request, QA tests it on staging, product approves the release note, and ops deploys to production and monitors it.</desc><defs><marker id="ex-swim-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0 0L10 5L0 10z"/></marker><marker id="ex-swim-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow on" d="M0 0L10 5L0 10z"/></marker><marker id="ex-swim-mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow mu" d="M0 0L10 5L0 10z"/></marker></defs><rect class="lane" x="18" y="36.0" width="984" height="92" rx="6"/><text x="34.0" y="82.0" text-anchor="start" dominant-baseline="middle" class="lane-label"><tspan>Engineering</tspan></text><rect class="lane alt" x="18" y="128.0" width="984" height="92" rx="6"/><text x="34.0" y="174.0" text-anchor="start" dominant-baseline="middle" class="lane-label"><tspan>QA</tspan></text><rect class="lane" x="18" y="220.0" width="984" height="92" rx="6"/><text x="34.0" y="266.0" text-anchor="start" dominant-baseline="middle" class="lane-label"><tspan>Product</tspan></text><rect class="lane alt" x="18" y="312.0" width="984" height="92" rx="6"/><text x="34.0" y="358.0" text-anchor="start" dominant-baseline="middle" class="lane-label"><tspan>Ops</tspan></text><g class="edges pop" style="--i:7"><path class="edge" d="M296.0 82.0 L328.0 82.0" marker-end="url(#ex-swim-a)"/><path class="edge" d="M396.0 109.0 L396.0 164.0 Q396.0 174.0 406.0 174.0 L491.0 174.0" marker-end="url(#ex-swim-a)"/><path class="edge" d="M564.0 203.0 L564.0 256.0 Q564.0 266.0 574.0 266.0 L664.0 266.0" marker-end="url(#ex-swim-a)"/><path class="edge" d="M732.0 293.0 L732.0 331.0" marker-end="url(#ex-swim-a)"/><path class="edge active" d="M800.0 358.0 L832.0 358.0" marker-end="url(#ex-swim-on)"/></g><g class="node process pop" style="--i:0"><rect x="160.0" y="55.0" width="136.0" height="54.0" rx="8"/><text x="228.0" y="82.0" text-anchor="middle" dominant-baseline="middle"><tspan>Open PR</tspan></text></g><g class="node process pop" style="--i:1"><rect x="328.0" y="55.0" width="136.0" height="54.0" rx="8"/><text x="396.0" y="82.0" text-anchor="middle" dominant-baseline="middle"><tspan>CI green</tspan></text></g><g class="node process key pop" style="--i:2"><rect x="491.0" y="145.0" width="146.0" height="58.0" rx="8"/><text x="564.0" y="166.0" text-anchor="middle" dominant-baseline="middle"><tspan>Test on staging</tspan></text><text class="sub" x="564.0" y="184.0" text-anchor="middle" dominant-baseline="middle">avg 1.5 days</text></g><g class="node process pop" style="--i:3"><rect x="664.0" y="239.0" width="136.0" height="54.0" rx="8"/><text x="732.0" y="266.0" text-anchor="middle" dominant-baseline="middle"><tspan>Approve notes</tspan></text></g><g class="node process pop" style="--i:4"><rect x="664.0" y="331.0" width="136.0" height="54.0" rx="8"/><text x="732.0" y="358.0" text-anchor="middle" dominant-baseline="middle"><tspan>Deploy</tspan></text></g><g class="node process pop" style="--i:5"><rect x="832.0" y="331.0" width="136.0" height="54.0" rx="8"/><text x="900.0" y="358.0" text-anchor="middle" dominant-baseline="middle"><tspan>Monitor 24 h</tspan></text></g><g class="pop" style="--i:8"></g></svg><figcaption><b>Three hand-offs, one owner each.</b> The QA lane is where releases wait longest.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-swim.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;swimlane&quot;,
+  &quot;id&quot;: &quot;ex-swim&quot;,
+  &quot;title&quot;: &quot;Release process across teams&quot;,
+  &quot;desc&quot;: &quot;Engineering opens a pull request, QA tests it on staging, product approves the release note, and ops deploys to production and monitors it.&quot;,
+  &quot;caption&quot;: &quot;**Three hand-offs, one owner each.** The QA lane is where releases wait longest.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;lanes&quot;: [
+    &quot;Engineering&quot;,
+    &quot;QA&quot;,
+    &quot;Product&quot;,
+    &quot;Ops&quot;
+  ],
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;pr&quot;,
+      &quot;label&quot;: &quot;Open PR&quot;,
+      &quot;lane&quot;: &quot;Engineering&quot;,
+      &quot;col&quot;: 0
+    },
+    {
+      &quot;id&quot;: &quot;ci&quot;,
+      &quot;label&quot;: &quot;CI green&quot;,
+      &quot;lane&quot;: &quot;Engineering&quot;,
+      &quot;col&quot;: 1
+    },
+    {
+      &quot;id&quot;: &quot;stg&quot;,
+      &quot;label&quot;: &quot;Test on staging&quot;,
+      &quot;sub&quot;: &quot;avg 1.5 days&quot;,
+      &quot;lane&quot;: &quot;QA&quot;,
+      &quot;col&quot;: 2,
+      &quot;key&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;note&quot;,
+      &quot;label&quot;: &quot;Approve notes&quot;,
+      &quot;lane&quot;: &quot;Product&quot;,
+      &quot;col&quot;: 3
+    },
+    {
+      &quot;id&quot;: &quot;dep&quot;,
+      &quot;label&quot;: &quot;Deploy&quot;,
+      &quot;lane&quot;: &quot;Ops&quot;,
+      &quot;col&quot;: 3
+    },
+    {
+      &quot;id&quot;: &quot;mon&quot;,
+      &quot;label&quot;: &quot;Monitor 24 h&quot;,
+      &quot;lane&quot;: &quot;Ops&quot;,
+      &quot;col&quot;: 4
+    }
+  ],
+  &quot;edges&quot;: [
+    {
+      &quot;from&quot;: &quot;pr&quot;,
+      &quot;to&quot;: &quot;ci&quot;
+    },
+    {
+      &quot;from&quot;: &quot;ci&quot;,
+      &quot;to&quot;: &quot;stg&quot;
+    },
+    {
+      &quot;from&quot;: &quot;stg&quot;,
+      &quot;to&quot;: &quot;note&quot;
+    },
+    {
+      &quot;from&quot;: &quot;note&quot;,
+      &quot;to&quot;: &quot;dep&quot;
+    },
+    {
+      &quot;from&quot;: &quot;dep&quot;,
+      &quot;to&quot;: &quot;mon&quot;,
+      &quot;active&quot;: true
+    }
+  ],
+  &quot;cell&quot;: [
+    168,
+    92
+  ]
+}</code></pre></div></div></details></article><article class="vcard" id="ex-state"><header class="vhead"><span class="vtype">flowchart</span><h3>Order states</h3><p class="vbest">Engineering, product: lifecycle of an order, ticket or account</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-flow" viewBox="0 0 922 280" role="img" aria-labelledby="ex-state-t ex-state-d" style="--vw:922px"><title id="ex-state-t">Order states</title><desc id="ex-state-d">An order starts as draft, becomes placed, then paid, then shipped. A placed order can be cancelled; a paid order can be refunded.</desc><defs><marker id="ex-state-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0 0L10 5L0 10z"/></marker><marker id="ex-state-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow on" d="M0 0L10 5L0 10z"/></marker><marker id="ex-state-mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow mu" d="M0 0L10 5L0 10z"/></marker></defs><g class="edges pop" style="--i:9"><path class="edge" d="M131.0 88.0 L221.0 88.0" marker-end="url(#ex-state-a)"/><path class="edge" d="M361.0 88.0 L391.0 88.0" marker-end="url(#ex-state-a)"/><path class="edge active" d="M531.0 88.0 L561.0 88.0" marker-end="url(#ex-state-on)"/><path class="edge" d="M701.0 88.0 L731.0 88.0" marker-end="url(#ex-state-a)"/><path class="edge dashed" d="M461.0 113.0 L461.0 167.0" marker-end="url(#ex-state-a)"/><path class="edge dashed" d="M631.0 113.0 L631.0 167.0" marker-end="url(#ex-state-a)"/><path class="edge" d="M801.0 113.0 L801.0 180.0" marker-end="url(#ex-state-a)"/></g><g class="node start pop" style="--i:0"><circle cx="121.0" cy="88.0" r="10"/></g><g class="node state pop" style="--i:1"><rect x="221.0" y="63.0" width="140.0" height="50.0" rx="18"/><text x="291.0" y="88.0" text-anchor="middle" dominant-baseline="middle"><tspan>Draft</tspan></text></g><g class="node state pop" style="--i:2"><rect x="391.0" y="63.0" width="140.0" height="50.0" rx="18"/><text x="461.0" y="88.0" text-anchor="middle" dominant-baseline="middle"><tspan>Placed</tspan></text></g><g class="node state key pop" style="--i:3"><rect x="561.0" y="63.0" width="140.0" height="50.0" rx="18"/><text x="631.0" y="88.0" text-anchor="middle" dominant-baseline="middle"><tspan>Paid</tspan></text></g><g class="node state pop" style="--i:4"><rect x="731.0" y="63.0" width="140.0" height="50.0" rx="18"/><text x="801.0" y="88.0" text-anchor="middle" dominant-baseline="middle"><tspan>Shipped</tspan></text></g><g class="node state muted pop" style="--i:5"><rect x="391.0" y="167.0" width="140.0" height="50.0" rx="18"/><text x="461.0" y="192.0" text-anchor="middle" dominant-baseline="middle"><tspan>Cancelled</tspan></text></g><g class="node state muted pop" style="--i:6"><rect x="561.0" y="167.0" width="140.0" height="50.0" rx="18"/><text x="631.0" y="192.0" text-anchor="middle" dominant-baseline="middle"><tspan>Refunded</tspan></text></g><g class="node end pop" style="--i:7"><circle class="ring-o" cx="801.0" cy="192.0" r="12"/><circle cx="801.0" cy="192.0" r="7"/></g><g class="pop" style="--i:10"><g class="edge-label"><rect x="350.5" y="79.0" width="51.1" height="18" rx="9"/><text x="376.0" y="88.0" text-anchor="middle" dominant-baseline="central">submit</text></g><g class="edge-label"><rect x="520.5" y="79.0" width="51.1" height="18" rx="9"/><text x="546.0" y="88.0" text-anchor="middle" dominant-baseline="central">charge</text></g><g class="edge-label"><rect x="697.0" y="79.0" width="38.0" height="18" rx="9"/><text x="716.0" y="88.0" text-anchor="middle" dominant-baseline="central">ship</text></g><g class="edge-label"><rect x="435.5" y="131.0" width="51.1" height="18" rx="9"/><text x="461.0" y="140.0" text-anchor="middle" dominant-baseline="central">cancel</text></g><g class="edge-label"><rect x="605.5" y="131.0" width="51.1" height="18" rx="9"/><text x="631.0" y="140.0" text-anchor="middle" dominant-baseline="central">refund</text></g></g></svg><figcaption><b>Five states, two exits.</b> Only paid orders can be refunded.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-state.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;flowchart&quot;,
+  &quot;id&quot;: &quot;ex-state&quot;,
+  &quot;title&quot;: &quot;Order states&quot;,
+  &quot;desc&quot;: &quot;An order starts as draft, becomes placed, then paid, then shipped. A placed order can be cancelled; a paid order can be refunded.&quot;,
+  &quot;caption&quot;: &quot;**Five states, two exits.** Only paid orders can be refunded.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;cell&quot;: [
+    170,
+    104
+  ],
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;s&quot;,
+      &quot;shape&quot;: &quot;start&quot;,
+      &quot;row&quot;: 0,
+      &quot;col&quot;: 0
+    },
+    {
+      &quot;id&quot;: &quot;draft&quot;,
+      &quot;label&quot;: &quot;Draft&quot;,
+      &quot;shape&quot;: &quot;state&quot;,
+      &quot;row&quot;: 0,
+      &quot;col&quot;: 1
+    },
+    {
+      &quot;id&quot;: &quot;placed&quot;,
+      &quot;label&quot;: &quot;Placed&quot;,
+      &quot;shape&quot;: &quot;state&quot;,
+      &quot;row&quot;: 0,
+      &quot;col&quot;: 2
+    },
+    {
+      &quot;id&quot;: &quot;paid&quot;,
+      &quot;label&quot;: &quot;Paid&quot;,
+      &quot;shape&quot;: &quot;state&quot;,
+      &quot;row&quot;: 0,
+      &quot;col&quot;: 3,
+      &quot;key&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;shipped&quot;,
+      &quot;label&quot;: &quot;Shipped&quot;,
+      &quot;shape&quot;: &quot;state&quot;,
+      &quot;row&quot;: 0,
+      &quot;col&quot;: 4
+    },
+    {
+      &quot;id&quot;: &quot;cancel&quot;,
+      &quot;label&quot;: &quot;Cancelled&quot;,
+      &quot;shape&quot;: &quot;state&quot;,
+      &quot;row&quot;: 1,
+      &quot;col&quot;: 2,
+      &quot;muted&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;refund&quot;,
+      &quot;label&quot;: &quot;Refunded&quot;,
+      &quot;shape&quot;: &quot;state&quot;,
+      &quot;row&quot;: 1,
+      &quot;col&quot;: 3,
+      &quot;muted&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;e&quot;,
+      &quot;shape&quot;: &quot;end&quot;,
+      &quot;row&quot;: 1,
+      &quot;col&quot;: 4
+    }
+  ],
+  &quot;edges&quot;: [
+    {
+      &quot;from&quot;: &quot;s&quot;,
+      &quot;to&quot;: &quot;draft&quot;
+    },
+    {
+      &quot;from&quot;: &quot;draft&quot;,
+      &quot;to&quot;: &quot;placed&quot;,
+      &quot;label&quot;: &quot;submit&quot;
+    },
+    {
+      &quot;from&quot;: &quot;placed&quot;,
+      &quot;to&quot;: &quot;paid&quot;,
+      &quot;label&quot;: &quot;charge&quot;,
+      &quot;active&quot;: true
+    },
+    {
+      &quot;from&quot;: &quot;paid&quot;,
+      &quot;to&quot;: &quot;shipped&quot;,
+      &quot;label&quot;: &quot;ship&quot;
+    },
+    {
+      &quot;from&quot;: &quot;placed&quot;,
+      &quot;to&quot;: &quot;cancel&quot;,
+      &quot;label&quot;: &quot;cancel&quot;,
+      &quot;dashed&quot;: true
+    },
+    {
+      &quot;from&quot;: &quot;paid&quot;,
+      &quot;to&quot;: &quot;refund&quot;,
+      &quot;label&quot;: &quot;refund&quot;,
+      &quot;dashed&quot;: true
+    },
+    {
+      &quot;from&quot;: &quot;shipped&quot;,
+      &quot;to&quot;: &quot;e&quot;
+    }
+  ]
+}</code></pre></div></div></details></article></div></section><section class="sec" id="systems" data-reveal><header class="sec-head"><span class="sec-num">02</span><h2>Systems</h2></header><div class="vgrid"><article class="vcard" id="ex-arch"><header class="vhead"><span class="vtype">architecture</span><h3>Search architecture</h3><p class="vbest">Architects, engineering, CTO: what talks to what</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-flow" viewBox="0 0 856 318" role="img" aria-labelledby="ex-arch-t ex-arch-d" style="--vw:856px"><title id="ex-arch-t">Search architecture</title><desc id="ex-arch-d">The web app and mobile app call the API. The API writes to Postgres and reads search results from the search index. A change stream from Postgres keeps the index current. Stripe is an external service.</desc><defs><marker id="ex-arch-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0 0L10 5L0 10z"/></marker><marker id="ex-arch-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow on" d="M0 0L10 5L0 10z"/></marker><marker id="ex-arch-mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow mu" d="M0 0L10 5L0 10z"/></marker></defs><g class="group"><rect x="44.0" y="47.0" width="180.0" height="232.0" rx="12"/><text x="58.0" y="65.0">Clients</text></g><g class="group"><rect x="238.7" y="43.0" width="377.3" height="240.0" rx="12"/><text x="252.7" y="61.0">Our cloud · eu-west-1</text></g><g class="edges pop" style="--i:8"><path class="edge" d="M202.0 120.0 L262.0 120.0" marker-end="url(#ex-arch-a)"/><path class="edge" d="M202.0 228.0 L222.0 228.0 Q232.0 228.0 232.0 218.0 L232.0 130.0 Q232.0 120.0 242.0 120.0 L262.0 120.0" marker-end="url(#ex-arch-a)"/><path class="edge" d="M330.0 149.0 L330.0 195.0" marker-end="url(#ex-arch-a)"/><path class="edge active" d="M398.0 120.0 L461.0 120.0" marker-end="url(#ex-arch-on)"/><path class="edge active" d="M399.3 228.0 L458.0 228.0" marker-end="url(#ex-arch-on)"/><path class="edge active" d="M526.0 199.0 L526.0 153.0" marker-end="url(#ex-arch-on)"/><path class="edge dashed muted" d="M594.0 228.0 L647.0 228.0" marker-end="url(#ex-arch-mu)"/></g><g class="node process pop" style="--i:0"><rect x="66.0" y="91.0" width="136.0" height="58.0" rx="8"/><text x="134.0" y="112.0" text-anchor="middle" dominant-baseline="middle"><tspan>Web app</tspan></text><text class="sub" x="134.0" y="130.0" text-anchor="middle" dominant-baseline="middle">Next.js</text></g><g class="node process pop" style="--i:1"><rect x="66.0" y="199.0" width="136.0" height="58.0" rx="8"/><text x="134.0" y="220.0" text-anchor="middle" dominant-baseline="middle"><tspan>Mobile app</tspan></text><text class="sub" x="134.0" y="238.0" text-anchor="middle" dominant-baseline="middle">Expo</text></g><g class="node process pop" style="--i:2"><rect x="262.0" y="91.0" width="136.0" height="58.0" rx="8"/><text x="330.0" y="112.0" text-anchor="middle" dominant-baseline="middle"><tspan>API</tspan></text><text class="sub" x="330.0" y="130.0" text-anchor="middle" dominant-baseline="middle">api/search</text></g><g class="node data pop" style="--i:3"><path d="M260.7 204.0 A69.3 9 0 0 1 399.3 204.0 V252.0 A69.3 9 0 0 1 260.7 252.0 Z"/><path class="lid" d="M260.7 204.0 A69.3 9 0 0 0 399.3 204.0"/><text x="330.0" y="220.0" text-anchor="middle" dominant-baseline="middle"><tspan>Postgres</tspan></text><text class="sub" x="330.0" y="238.0" text-anchor="middle" dominant-baseline="middle">orders, catalogue</text></g><g class="node data key pop" style="--i:4"><path d="M461.0 96.0 A65.0 9 0 0 1 591.0 96.0 V144.0 A65.0 9 0 0 1 461.0 144.0 Z"/><path class="lid" d="M461.0 96.0 A65.0 9 0 0 0 591.0 96.0"/><text x="526.0" y="112.0" text-anchor="middle" dominant-baseline="middle"><tspan>Search index</tspan></text><text class="sub" x="526.0" y="130.0" text-anchor="middle" dominant-baseline="middle">new</text></g><g class="node process key pop" style="--i:5"><rect x="458.0" y="199.0" width="136.0" height="58.0" rx="8"/><text x="526.0" y="220.0" text-anchor="middle" dominant-baseline="middle"><tspan>Sync worker</tspan></text><text class="sub" x="526.0" y="238.0" text-anchor="middle" dominant-baseline="middle">change stream</text></g><g class="node ext pop" style="--i:6"><rect x="647.0" y="199.0" width="150.0" height="58.0" rx="8"/><text x="722.0" y="220.0" text-anchor="middle" dominant-baseline="middle"><tspan>Stripe</tspan></text><text class="sub" x="722.0" y="238.0" text-anchor="middle" dominant-baseline="middle">external</text></g><g class="pop" style="--i:9"><g class="edge-label"><rect x="304.5" y="163.0" width="51.1" height="18" rx="9"/><text x="330.0" y="172.0" text-anchor="middle" dominant-baseline="central">writes</text></g><g class="edge-label"><rect x="407.2" y="111.0" width="44.5" height="18" rx="9"/><text x="429.5" y="120.0" text-anchor="middle" dominant-baseline="central">reads</text></g><g class="edge-label"><rect x="399.9" y="219.0" width="57.6" height="18" rx="9"/><text x="428.7" y="228.0" text-anchor="middle" dominant-baseline="central">changes</text></g></g></svg><figcaption><b>Only the highlighted path is new.</b> Writes are unchanged, so rollback means switching reads back.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-arch.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;architecture&quot;,
+  &quot;id&quot;: &quot;ex-arch&quot;,
+  &quot;title&quot;: &quot;Search architecture&quot;,
+  &quot;desc&quot;: &quot;The web app and mobile app call the API. The API writes to Postgres and reads search results from the search index. A change stream from Postgres keeps the index current. Stripe is an external service.&quot;,
+  &quot;caption&quot;: &quot;**Only the highlighted path is new.** Writes are unchanged, so rollback means switching reads back.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;cell&quot;: [
+    196,
+    108
+  ],
+  &quot;groups&quot;: [
+    {
+      &quot;label&quot;: &quot;Clients&quot;,
+      &quot;nodes&quot;: [
+        &quot;web&quot;,
+        &quot;mobile&quot;
+      ]
+    },
+    {
+      &quot;label&quot;: &quot;Our cloud · eu-west-1&quot;,
+      &quot;nodes&quot;: [
+        &quot;api&quot;,
+        &quot;pg&quot;,
+        &quot;idx&quot;,
+        &quot;worker&quot;
+      ]
+    }
+  ],
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;web&quot;,
+      &quot;label&quot;: &quot;Web app&quot;,
+      &quot;sub&quot;: &quot;Next.js&quot;,
+      &quot;row&quot;: 0,
+      &quot;col&quot;: 0
+    },
+    {
+      &quot;id&quot;: &quot;mobile&quot;,
+      &quot;label&quot;: &quot;Mobile app&quot;,
+      &quot;sub&quot;: &quot;Expo&quot;,
+      &quot;row&quot;: 1,
+      &quot;col&quot;: 0
+    },
+    {
+      &quot;id&quot;: &quot;api&quot;,
+      &quot;label&quot;: &quot;API&quot;,
+      &quot;sub&quot;: &quot;api/search&quot;,
+      &quot;row&quot;: 0,
+      &quot;col&quot;: 1
+    },
+    {
+      &quot;id&quot;: &quot;pg&quot;,
+      &quot;label&quot;: &quot;Postgres&quot;,
+      &quot;sub&quot;: &quot;orders, catalogue&quot;,
+      &quot;shape&quot;: &quot;data&quot;,
+      &quot;row&quot;: 1,
+      &quot;col&quot;: 1
+    },
+    {
+      &quot;id&quot;: &quot;idx&quot;,
+      &quot;label&quot;: &quot;Search index&quot;,
+      &quot;sub&quot;: &quot;new&quot;,
+      &quot;shape&quot;: &quot;data&quot;,
+      &quot;row&quot;: 0,
+      &quot;col&quot;: 2,
+      &quot;key&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;worker&quot;,
+      &quot;label&quot;: &quot;Sync worker&quot;,
+      &quot;sub&quot;: &quot;change stream&quot;,
+      &quot;row&quot;: 1,
+      &quot;col&quot;: 2,
+      &quot;key&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;stripe&quot;,
+      &quot;label&quot;: &quot;Stripe&quot;,
+      &quot;sub&quot;: &quot;external&quot;,
+      &quot;shape&quot;: &quot;ext&quot;,
+      &quot;row&quot;: 1,
+      &quot;col&quot;: 3
+    }
+  ],
+  &quot;edges&quot;: [
+    {
+      &quot;from&quot;: &quot;web&quot;,
+      &quot;to&quot;: &quot;api&quot;
+    },
+    {
+      &quot;from&quot;: &quot;mobile&quot;,
+      &quot;to&quot;: &quot;api&quot;,
+      &quot;fromSide&quot;: &quot;right&quot;,
+      &quot;toSide&quot;: &quot;left&quot;
+    },
+    {
+      &quot;from&quot;: &quot;api&quot;,
+      &quot;to&quot;: &quot;pg&quot;,
+      &quot;label&quot;: &quot;writes&quot;
+    },
+    {
+      &quot;from&quot;: &quot;api&quot;,
+      &quot;to&quot;: &quot;idx&quot;,
+      &quot;label&quot;: &quot;reads&quot;,
+      &quot;active&quot;: true
+    },
+    {
+      &quot;from&quot;: &quot;pg&quot;,
+      &quot;to&quot;: &quot;worker&quot;,
+      &quot;label&quot;: &quot;changes&quot;,
+      &quot;active&quot;: true
+    },
+    {
+      &quot;from&quot;: &quot;worker&quot;,
+      &quot;to&quot;: &quot;idx&quot;,
+      &quot;active&quot;: true,
+      &quot;fromSide&quot;: &quot;top&quot;,
+      &quot;toSide&quot;: &quot;bottom&quot;
+    },
+    {
+      &quot;from&quot;: &quot;worker&quot;,
+      &quot;to&quot;: &quot;stripe&quot;,
+      &quot;dashed&quot;: true,
+      &quot;muted&quot;: true
+    }
+  ]
+}</code></pre></div></div></details></article><article class="vcard" id="ex-trust"><header class="vhead"><span class="vtype">architecture</span><h3>Customer data flow and trust boundaries</h3><p class="vbest">Security, compliance, legal: where data goes and who can see it</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-flow" viewBox="0 0 962 314" role="img" aria-labelledby="ex-trust-t ex-trust-d" style="--vw:962px"><title id="ex-trust-t">Customer data flow and trust boundaries</title><desc id="ex-trust-d">Customer personal data enters through the browser, passes the API gateway into the private network, and is stored encrypted in Postgres. Analytics only receives pseudonymised events.</desc><defs><marker id="ex-trust-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0 0L10 5L0 10z"/></marker><marker id="ex-trust-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow on" d="M0 0L10 5L0 10z"/></marker><marker id="ex-trust-mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow mu" d="M0 0L10 5L0 10z"/></marker></defs><g class="boundary"><rect x="386.0" y="46.0" width="363.0" height="234.0" rx="12"/><text x="400.0" y="64.0">Private network · PII allowed</text></g><g class="edges pop" style="--i:7"><path class="edge" d="M201.8 119.0 L235.0 119.0" marker-end="url(#ex-trust-a)"/><path class="edge active" d="M371.0 119.0 L408.0 119.0" marker-end="url(#ex-trust-on)"/><path class="edge" d="M481.0 148.0 L481.0 192.0" marker-end="url(#ex-trust-a)"/><path class="edge dashed" d="M546.0 225.0 L591.0 225.0" marker-end="url(#ex-trust-a)"/><path class="edge dashed" d="M554.0 119.0 L762.0 119.0" marker-end="url(#ex-trust-a)"/></g><g class="node ext pop" style="--i:0"><rect x="48.2" y="90.0" width="153.6" height="58.0" rx="8"/><text x="125.0" y="111.0" text-anchor="middle" dominant-baseline="middle"><tspan>Customer browser</tspan></text><text class="sub" x="125.0" y="129.0" text-anchor="middle" dominant-baseline="middle">untrusted</text></g><g class="node process pop" style="--i:1"><rect x="235.0" y="90.0" width="136.0" height="58.0" rx="8"/><text x="303.0" y="111.0" text-anchor="middle" dominant-baseline="middle"><tspan>API gateway</tspan></text><text class="sub" x="303.0" y="129.0" text-anchor="middle" dominant-baseline="middle">TLS 1.3, WAF</text></g><g class="node process key pop" style="--i:2"><rect x="408.0" y="90.0" width="146.0" height="58.0" rx="8"/><text x="481.0" y="111.0" text-anchor="middle" dominant-baseline="middle"><tspan>Account service</tspan></text><text class="sub" x="481.0" y="129.0" text-anchor="middle" dominant-baseline="middle">PII: name, email</text></g><g class="node data pop" style="--i:3"><path d="M416.0 201.0 A65.0 9 0 0 1 546.0 201.0 V249.0 A65.0 9 0 0 1 416.0 249.0 Z"/><path class="lid" d="M416.0 201.0 A65.0 9 0 0 0 546.0 201.0"/><text x="481.0" y="217.0" text-anchor="middle" dominant-baseline="middle"><tspan>Postgres</tspan></text><text class="sub" x="481.0" y="235.0" text-anchor="middle" dominant-baseline="middle">AES-256 at rest</text></g><g class="node process pop" style="--i:4"><rect x="591.0" y="196.0" width="136.0" height="58.0" rx="8"/><text x="659.0" y="217.0" text-anchor="middle" dominant-baseline="middle"><tspan>KMS</tspan></text><text class="sub" x="659.0" y="235.0" text-anchor="middle" dominant-baseline="middle">keys</text></g><g class="node ext pop" style="--i:5"><rect x="762.0" y="90.0" width="150.0" height="58.0" rx="8"/><text x="837.0" y="111.0" text-anchor="middle" dominant-baseline="middle"><tspan>Analytics</tspan></text><text class="sub" x="837.0" y="129.0" text-anchor="middle" dominant-baseline="middle">pseudonymised</text></g><g class="pop" style="--i:8"><g class="edge-label"><rect x="196.1" y="110.0" width="44.5" height="18" rx="9"/><text x="218.4" y="119.0" text-anchor="middle" dominant-baseline="central">HTTPS</text></g><g class="edge-label"><rect x="370.5" y="110.0" width="38.0" height="18" rx="9"/><text x="389.5" y="119.0" text-anchor="middle" dominant-baseline="central">mTLS</text></g><g class="edge-label"><rect x="606.4" y="110.0" width="103.1" height="18" rx="9"/><text x="658.0" y="119.0" text-anchor="middle" dominant-baseline="central">hashed id only</text></g></g></svg><figcaption><b>Personal data never leaves the private boundary.</b> Analytics receives only pseudonymised IDs.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-trust.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;architecture&quot;,
+  &quot;id&quot;: &quot;ex-trust&quot;,
+  &quot;title&quot;: &quot;Customer data flow and trust boundaries&quot;,
+  &quot;desc&quot;: &quot;Customer personal data enters through the browser, passes the API gateway into the private network, and is stored encrypted in Postgres. Analytics only receives pseudonymised events.&quot;,
+  &quot;caption&quot;: &quot;**Personal data never leaves the private boundary.** Analytics receives only pseudonymised IDs.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;cell&quot;: [
+    178,
+    106
+  ],
+  &quot;groups&quot;: [
+    {
+      &quot;label&quot;: &quot;Private network · PII allowed&quot;,
+      &quot;kind&quot;: &quot;boundary&quot;,
+      &quot;nodes&quot;: [
+        &quot;svc&quot;,
+        &quot;db&quot;,
+        &quot;kms&quot;
+      ]
+    }
+  ],
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;user&quot;,
+      &quot;label&quot;: &quot;Customer browser&quot;,
+      &quot;sub&quot;: &quot;untrusted&quot;,
+      &quot;shape&quot;: &quot;ext&quot;,
+      &quot;row&quot;: 0,
+      &quot;col&quot;: 0
+    },
+    {
+      &quot;id&quot;: &quot;gw&quot;,
+      &quot;label&quot;: &quot;API gateway&quot;,
+      &quot;sub&quot;: &quot;TLS 1.3, WAF&quot;,
+      &quot;row&quot;: 0,
+      &quot;col&quot;: 1
+    },
+    {
+      &quot;id&quot;: &quot;svc&quot;,
+      &quot;label&quot;: &quot;Account service&quot;,
+      &quot;sub&quot;: &quot;PII: name, email&quot;,
+      &quot;row&quot;: 0,
+      &quot;col&quot;: 2,
+      &quot;key&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;db&quot;,
+      &quot;label&quot;: &quot;Postgres&quot;,
+      &quot;sub&quot;: &quot;AES-256 at rest&quot;,
+      &quot;shape&quot;: &quot;data&quot;,
+      &quot;row&quot;: 1,
+      &quot;col&quot;: 2
+    },
+    {
+      &quot;id&quot;: &quot;kms&quot;,
+      &quot;label&quot;: &quot;KMS&quot;,
+      &quot;sub&quot;: &quot;keys&quot;,
+      &quot;row&quot;: 1,
+      &quot;col&quot;: 3
+    },
+    {
+      &quot;id&quot;: &quot;ana&quot;,
+      &quot;label&quot;: &quot;Analytics&quot;,
+      &quot;sub&quot;: &quot;pseudonymised&quot;,
+      &quot;shape&quot;: &quot;ext&quot;,
+      &quot;row&quot;: 0,
+      &quot;col&quot;: 4
+    }
+  ],
+  &quot;edges&quot;: [
+    {
+      &quot;from&quot;: &quot;user&quot;,
+      &quot;to&quot;: &quot;gw&quot;,
+      &quot;label&quot;: &quot;HTTPS&quot;
+    },
+    {
+      &quot;from&quot;: &quot;gw&quot;,
+      &quot;to&quot;: &quot;svc&quot;,
+      &quot;label&quot;: &quot;mTLS&quot;,
+      &quot;active&quot;: true
+    },
+    {
+      &quot;from&quot;: &quot;svc&quot;,
+      &quot;to&quot;: &quot;db&quot;
+    },
+    {
+      &quot;from&quot;: &quot;db&quot;,
+      &quot;to&quot;: &quot;kms&quot;,
+      &quot;dashed&quot;: true
+    },
+    {
+      &quot;from&quot;: &quot;svc&quot;,
+      &quot;to&quot;: &quot;ana&quot;,
+      &quot;label&quot;: &quot;hashed id only&quot;,
+      &quot;fromSide&quot;: &quot;right&quot;,
+      &quot;toSide&quot;: &quot;left&quot;,
+      &quot;dashed&quot;: true
+    }
+  ]
+}</code></pre></div></div></details></article><article class="vcard" id="ex-seq"><header class="vhead"><span class="vtype">sequence</span><h3>Checkout sequence</h3><p class="vbest">Engineering, architects, security: the order of calls in one flow</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-seq" viewBox="0 0 820 560" role="img" aria-labelledby="ex-seq-t ex-seq-d" style="--vw:820px"><title id="ex-seq-t">Checkout sequence</title><desc id="ex-seq-d">The browser posts checkout to the API, which creates a payment intent with Stripe, stores the order, and returns a client secret. Stripe later sends a webhook that marks the order paid.</desc><defs><marker id="ex-seq-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0 0L10 5L0 10z"/></marker><marker id="ex-seq-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow on" d="M0 0L10 5L0 10z"/></marker><marker id="ex-seq-mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow mu" d="M0 0L10 5L0 10z"/></marker></defs><line class="lifeline" x1="125.0" x2="125.0" y1="82.0" y2="546.0"/><line class="lifeline" x1="315.0" x2="315.0" y1="82.0" y2="546.0"/><line class="lifeline" x1="505.0" x2="505.0" y1="82.0" y2="546.0"/><line class="lifeline" x1="695.0" x2="695.0" y1="82.0" y2="546.0"/><g class="node actor pop" style="--i:0"><rect x="70.0" y="30" width="110.0" height="52" rx="8"/><text x="125.0" y="56.0" text-anchor="middle" dominant-baseline="middle"><tspan>Browser</tspan></text></g><g class="node actor key pop" style="--i:1"><rect x="260.0" y="30" width="110.0" height="52" rx="8"/><text x="315.0" y="49.0" text-anchor="middle" dominant-baseline="middle"><tspan>API</tspan></text><text class="sub" x="315.0" y="67.0" text-anchor="middle" dominant-baseline="middle">checkout.ts</text></g><g class="node actor pop" style="--i:2"><rect x="450.0" y="30" width="110.0" height="52" rx="8"/><text x="505.0" y="56.0" text-anchor="middle" dominant-baseline="middle"><tspan>Postgres</tspan></text></g><g class="node actor pop" style="--i:3"><rect x="640.0" y="30" width="110.0" height="52" rx="8"/><text x="695.0" y="49.0" text-anchor="middle" dominant-baseline="middle"><tspan>Stripe</tspan></text><text class="sub" x="695.0" y="67.0" text-anchor="middle" dominant-baseline="middle">external</text></g><g class="msg-g pop" style="--i:4"><path class="msg" d="M129.0 116.0 H311.0" marker-end="url(#ex-seq-a)"/><text class="msg-label" x="220.0" y="107.0" text-anchor="middle">1. POST /checkout</text></g><g class="msg-g pop" style="--i:5"><path class="msg key" d="M319.0 162.0 H691.0" marker-end="url(#ex-seq-on)"/><text class="msg-label" x="505.0" y="153.0" text-anchor="middle">2. create PaymentIntent</text></g><g class="msg-g pop" style="--i:6"><path class="msg return" d="M691.0 208.0 H319.0" marker-end="url(#ex-seq-mu)"/><text class="msg-label" x="505.0" y="199.0" text-anchor="middle">3. client_secret</text></g><g class="msg-g pop" style="--i:7"><path class="msg" d="M319.0 254.0 H501.0" marker-end="url(#ex-seq-a)"/><text class="msg-label" x="410.0" y="245.0" text-anchor="middle">4. insert order (pending)</text></g><g class="msg-g pop" style="--i:8"><path class="msg return" d="M311.0 300.0 H129.0" marker-end="url(#ex-seq-mu)"/><text class="msg-label" x="220.0" y="291.0" text-anchor="middle">5. 200 + client_secret</text></g><g class="msg-g pop" style="--i:9"><g class="note"><rect x="65.0" y="331.0" width="690.0" height="30" rx="6"/><text x="410.0" y="346.0" text-anchor="middle" dominant-baseline="central">Customer confirms the card in Stripe&#x27;s form</text></g></g><g class="msg-g pop" style="--i:10"><path class="msg key async" d="M691.0 392.0 H319.0" marker-end="url(#ex-seq-on)"/><text class="msg-label" x="505.0" y="383.0" text-anchor="middle">6. webhook: payment_succeeded</text></g><g class="msg-g pop" style="--i:11"><path class="msg" d="M315.0 428.0 H349.0 V450.0 H318.0" marker-end="url(#ex-seq-a)"/><text class="msg-label" x="357.0" y="439.0" dominant-baseline="middle">7. verify signature</text></g><g class="msg-g pop" style="--i:12"><path class="msg" d="M319.0 484.0 H501.0" marker-end="url(#ex-seq-a)"/><text class="msg-label" x="410.0" y="475.0" text-anchor="middle">8. update order (paid)</text></g></svg><figcaption><b>The order is only marked paid by the webhook</b>, never by the browser.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-seq.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;sequence&quot;,
+  &quot;id&quot;: &quot;ex-seq&quot;,
+  &quot;title&quot;: &quot;Checkout sequence&quot;,
+  &quot;desc&quot;: &quot;The browser posts checkout to the API, which creates a payment intent with Stripe, stores the order, and returns a client secret. Stripe later sends a webhook that marks the order paid.&quot;,
+  &quot;caption&quot;: &quot;**The order is only marked paid by the webhook**, never by the browser.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;numbered&quot;: true,
+  &quot;actors&quot;: [
+    {
+      &quot;id&quot;: &quot;b&quot;,
+      &quot;label&quot;: &quot;Browser&quot;
+    },
+    {
+      &quot;id&quot;: &quot;api&quot;,
+      &quot;label&quot;: &quot;API&quot;,
+      &quot;sub&quot;: &quot;checkout.ts&quot;,
+      &quot;key&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;db&quot;,
+      &quot;label&quot;: &quot;Postgres&quot;
+    },
+    {
+      &quot;id&quot;: &quot;st&quot;,
+      &quot;label&quot;: &quot;Stripe&quot;,
+      &quot;sub&quot;: &quot;external&quot;
+    }
+  ],
+  &quot;messages&quot;: [
+    {
+      &quot;from&quot;: &quot;b&quot;,
+      &quot;to&quot;: &quot;api&quot;,
+      &quot;label&quot;: &quot;POST /checkout&quot;
+    },
+    {
+      &quot;from&quot;: &quot;api&quot;,
+      &quot;to&quot;: &quot;st&quot;,
+      &quot;label&quot;: &quot;create PaymentIntent&quot;,
+      &quot;key&quot;: true
+    },
+    {
+      &quot;from&quot;: &quot;st&quot;,
+      &quot;to&quot;: &quot;api&quot;,
+      &quot;label&quot;: &quot;client_secret&quot;,
+      &quot;kind&quot;: &quot;return&quot;
+    },
+    {
+      &quot;from&quot;: &quot;api&quot;,
+      &quot;to&quot;: &quot;db&quot;,
+      &quot;label&quot;: &quot;insert order (pending)&quot;
+    },
+    {
+      &quot;from&quot;: &quot;api&quot;,
+      &quot;to&quot;: &quot;b&quot;,
+      &quot;label&quot;: &quot;200 + client_secret&quot;,
+      &quot;kind&quot;: &quot;return&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;note&quot;,
+      &quot;over&quot;: [
+        &quot;b&quot;,
+        &quot;st&quot;
+      ],
+      &quot;label&quot;: &quot;Customer confirms the card in Stripe&#x27;s form&quot;
+    },
+    {
+      &quot;from&quot;: &quot;st&quot;,
+      &quot;to&quot;: &quot;api&quot;,
+      &quot;label&quot;: &quot;webhook: payment_succeeded&quot;,
+      &quot;kind&quot;: &quot;async&quot;,
+      &quot;key&quot;: true
+    },
+    {
+      &quot;from&quot;: &quot;api&quot;,
+      &quot;to&quot;: &quot;api&quot;,
+      &quot;label&quot;: &quot;verify signature&quot;
+    },
+    {
+      &quot;from&quot;: &quot;api&quot;,
+      &quot;to&quot;: &quot;db&quot;,
+      &quot;label&quot;: &quot;update order (paid)&quot;
+    }
+  ]
+}</code></pre></div></div></details></article><article class="vcard" id="ex-arcs"><header class="vhead"><span class="vtype">arcs</span><h3>Agents messaging across machines</h3><p class="vbest">Exec, product, customers: who talks to whom, at a glance</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-arcs" viewBox="0 0 860 250" role="img" aria-labelledby="ex-arcs-t ex-arcs-d" style="--vw:860px"><title id="ex-arcs-t">Agents messaging across machines</title><desc id="ex-arcs-d">Three agents on a laptop and two on a cloud server send messages to each other directly. The planner sends work to the builder on the cloud server.</desc><g class="panel"><rect x="68.0" y="14" width="428.0" height="222" rx="14"/><text x="84.0" y="38">Laptop</text></g><g class="panel"><rect x="512.0" y="14" width="280.0" height="222" rx="14"/><text x="528.0" y="38">Cloud server</text></g><path class="sea" d="M10 214 Q35 218 50 214 Q95 210 110 214 Q155 218 170 214 Q215 210 230 214 Q275 218 290 214 Q335 210 350 214 Q395 218 410 214 Q455 210 470 214 Q515 218 530 214 Q575 210 590 214 Q635 218 650 214 Q695 210 710 214 Q755 218 770 214 Q815 210 830 214 Q875 218 890 214"/><path class="arc key" d="M134.0 154.0 Q356.0 -86.0 578.0 154.0"/><g class="edge-label"><rect x="337.0" y="25.0" width="38.0" height="18" rx="9"/><text x="356.0" y="34.0" text-anchor="middle" dominant-baseline="central">task</text></g><circle class="traveller key" r="4.5" style="offset-path:path('M134.0 154.0 Q356.0 -86.0 578.0 154.0');animation-delay:0.0s"/><path class="arc" d="M578.0 154.0 Q430.0 -86.0 282.0 154.0"/><g class="edge-label"><rect x="411.0" y="25.0" width="38.0" height="18" rx="9"/><text x="430.0" y="34.0" text-anchor="middle" dominant-baseline="central">diff</text></g><circle class="traveller" r="4.5" style="offset-path:path('M578.0 154.0 Q430.0 -86.0 282.0 154.0');animation-delay:0.7s"/><path class="arc" d="M282.0 154.0 Q208.0 -8.9 134.0 154.0"/><circle class="traveller" r="4.5" style="offset-path:path('M282.0 154.0 Q208.0 -8.9 134.0 154.0');animation-delay:1.4s"/><path class="arc" d="M578.0 154.0 Q652.0 -8.9 726.0 154.0"/><circle class="traveller" r="4.5" style="offset-path:path('M578.0 154.0 Q652.0 -8.9 726.0 154.0');animation-delay:2.1s"/><g class="node key pop" style="--i:0"><rect x="86.0" y="154.0" width="96.0" height="44" rx="22"/><text x="134.0" y="176.0" text-anchor="middle" dominant-baseline="central">Planner</text></g><g class="node pop" style="--i:1"><rect x="234.0" y="154.0" width="96.0" height="44" rx="22"/><text x="282.0" y="176.0" text-anchor="middle" dominant-baseline="central">Reviewer</text></g><g class="node pop" style="--i:2"><rect x="382.0" y="154.0" width="96.0" height="44" rx="22"/><text x="430.0" y="176.0" text-anchor="middle" dominant-baseline="central">Writer</text></g><g class="node pop" style="--i:3"><rect x="530.0" y="154.0" width="96.0" height="44" rx="22"/><text x="578.0" y="176.0" text-anchor="middle" dominant-baseline="central">Builder</text><text class="sub" x="578.0" y="212.0" text-anchor="middle">gpu box</text></g><g class="node pop" style="--i:4"><rect x="678.0" y="154.0" width="96.0" height="44" rx="22"/><text x="726.0" y="176.0" text-anchor="middle" dominant-baseline="central">Tester</text></g></svg><figcaption><b>Agents talk directly, across machines.</b> No copy-pasting between chats.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-arcs.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;arcs&quot;,
+  &quot;id&quot;: &quot;ex-arcs&quot;,
+  &quot;title&quot;: &quot;Agents messaging across machines&quot;,
+  &quot;desc&quot;: &quot;Three agents on a laptop and two on a cloud server send messages to each other directly. The planner sends work to the builder on the cloud server.&quot;,
+  &quot;caption&quot;: &quot;**Agents talk directly, across machines.** No copy-pasting between chats.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;panels&quot;: [
+    {
+      &quot;label&quot;: &quot;Laptop&quot;,
+      &quot;nodes&quot;: [
+        &quot;plan&quot;,
+        &quot;rev&quot;,
+        &quot;doc&quot;
+      ]
+    },
+    {
+      &quot;label&quot;: &quot;Cloud server&quot;,
+      &quot;nodes&quot;: [
+        &quot;build&quot;,
+        &quot;test&quot;
+      ]
+    }
+  ],
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;plan&quot;,
+      &quot;label&quot;: &quot;Planner&quot;,
+      &quot;key&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;rev&quot;,
+      &quot;label&quot;: &quot;Reviewer&quot;
+    },
+    {
+      &quot;id&quot;: &quot;doc&quot;,
+      &quot;label&quot;: &quot;Writer&quot;
+    },
+    {
+      &quot;id&quot;: &quot;build&quot;,
+      &quot;label&quot;: &quot;Builder&quot;,
+      &quot;sub&quot;: &quot;gpu box&quot;
+    },
+    {
+      &quot;id&quot;: &quot;test&quot;,
+      &quot;label&quot;: &quot;Tester&quot;
+    }
+  ],
+  &quot;arcs&quot;: [
+    {
+      &quot;from&quot;: &quot;plan&quot;,
+      &quot;to&quot;: &quot;build&quot;,
+      &quot;label&quot;: &quot;task&quot;,
+      &quot;key&quot;: true
+    },
+    {
+      &quot;from&quot;: &quot;build&quot;,
+      &quot;to&quot;: &quot;rev&quot;,
+      &quot;label&quot;: &quot;diff&quot;
+    },
+    {
+      &quot;from&quot;: &quot;rev&quot;,
+      &quot;to&quot;: &quot;plan&quot;
+    },
+    {
+      &quot;from&quot;: &quot;build&quot;,
+      &quot;to&quot;: &quot;test&quot;
+    }
+  ]
+}</code></pre></div></div></details></article></div></section><section class="sec" id="plans-journeys" data-reveal><header class="sec-head"><span class="sec-num">03</span><h2>Plans &amp; journeys</h2></header><div class="vgrid"><article class="vcard" id="ex-route"><header class="vhead"><span class="vtype">route</span><h3>Migration route</h3><p class="vbest">Exec, product, onboarding: steps of a plan and where we are now</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-route" viewBox="0 0 860 232" role="img" aria-labelledby="ex-route-t ex-route-d" style="--vw:860px"><title id="ex-route-t">Migration route</title><desc id="ex-route-d">Five stages: shadow index done, five percent of traffic done, half of traffic in progress, all traffic next, and downsizing the database last.</desc><path class="route" d="M20.0 79.3 C45.0 79.3 45.0 71.3 70.0 71.3 C160.0 71.3 160.0 61.1 250.0 61.1 C340.0 61.1 340.0 85.3 430.0 85.3 C520.0 85.3 520.0 110.5 610.0 110.5 C700.0 110.5 700.0 101.9 790.0 101.9 C815.0 101.9 815.0 93.9 840.0 93.9"/><path class="route done draw" pathLength="1" d="M20.0 79.3 C45.0 79.3 45.0 71.3 70.0 71.3 C160.0 71.3 160.0 61.1 250.0 61.1"/><circle class="traveller" r="5" style="offset-path:path('M20.0 79.3 C45.0 79.3 45.0 71.3 70.0 71.3 C160.0 71.3 160.0 61.1 250.0 61.1 C340.0 61.1 340.0 85.3 430.0 85.3 C520.0 85.3 520.0 110.5 610.0 110.5 C700.0 110.5 700.0 101.9 790.0 101.9 C815.0 101.9 815.0 93.9 840.0 93.9')"/><g class="stop done pop" style="--i:0"><circle cx="70.0" cy="71.3" r="13"/><text class="stop-n" x="70.0" y="71.3" text-anchor="middle" dominant-baseline="central">1</text><text class="stop-label" x="70.0" y="107.3" text-anchor="middle">Shadow index</text><text class="stop-sub" x="70.0" y="125.3" text-anchor="middle">week 1</text></g><g class="stop done pop" style="--i:1"><circle cx="250.0" cy="61.1" r="13"/><text class="stop-n" x="250.0" y="61.1" text-anchor="middle" dominant-baseline="central">2</text><text class="stop-label" x="250.0" y="97.1" text-anchor="middle">5% of searches</text><text class="stop-sub" x="250.0" y="115.1" text-anchor="middle">week 3</text></g><g class="stop now pop" style="--i:2"><circle cx="430.0" cy="85.3" r="13"/><text class="stop-n" x="430.0" y="85.3" text-anchor="middle" dominant-baseline="central">3</text><text class="stop-label" x="430.0" y="121.3" text-anchor="middle">50% of searches</text><text class="stop-sub" x="430.0" y="139.3" text-anchor="middle">week 4</text></g><g class="stop next pop" style="--i:3"><circle cx="610.0" cy="110.5" r="13"/><text class="stop-n" x="610.0" y="110.5" text-anchor="middle" dominant-baseline="central">4</text><text class="stop-label" x="610.0" y="146.5" text-anchor="middle">All searches</text><text class="stop-sub" x="610.0" y="164.5" text-anchor="middle">week 5</text></g><g class="stop next pop" style="--i:4"><circle cx="790.0" cy="101.9" r="13"/><text class="stop-n" x="790.0" y="101.9" text-anchor="middle" dominant-baseline="central">5</text><text class="stop-label" x="790.0" y="137.9" text-anchor="middle">Downsize DB</text><text class="stop-sub" x="790.0" y="155.9" text-anchor="middle">week 6</text></g></svg><figcaption><b>Two stages done, the third in progress.</b> Every stage can be reversed.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-route.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;route&quot;,
+  &quot;id&quot;: &quot;ex-route&quot;,
+  &quot;title&quot;: &quot;Migration route&quot;,
+  &quot;desc&quot;: &quot;Five stages: shadow index done, five percent of traffic done, half of traffic in progress, all traffic next, and downsizing the database last.&quot;,
+  &quot;caption&quot;: &quot;**Two stages done, the third in progress.** Every stage can be reversed.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;stops&quot;: [
+    {
+      &quot;label&quot;: &quot;Shadow index&quot;,
+      &quot;sub&quot;: &quot;week 1&quot;,
+      &quot;status&quot;: &quot;done&quot;
+    },
+    {
+      &quot;label&quot;: &quot;5% of searches&quot;,
+      &quot;sub&quot;: &quot;week 3&quot;,
+      &quot;status&quot;: &quot;done&quot;
+    },
+    {
+      &quot;label&quot;: &quot;50% of searches&quot;,
+      &quot;sub&quot;: &quot;week 4&quot;,
+      &quot;status&quot;: &quot;now&quot;
+    },
+    {
+      &quot;label&quot;: &quot;All searches&quot;,
+      &quot;sub&quot;: &quot;week 5&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Downsize DB&quot;,
+      &quot;sub&quot;: &quot;week 6&quot;
+    }
+  ]
+}</code></pre></div></div></details></article><article class="vcard" id="ex-gantt"><header class="vhead"><span class="vtype">gantt</span><h3>Q1 roadmap</h3><p class="vbest">Product, exec, board: what happens when, and what is late</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-gantt" viewBox="0 0 860 274" role="img" aria-labelledby="ex-gantt-t ex-gantt-d" style="--vw:860px"><title id="ex-gantt-t">Q1 roadmap</title><desc id="ex-gantt-d">Search index work runs weeks 1 to 4, mobile offline mode weeks 2 to 7, SSO weeks 5 to 8, with a launch milestone in week 6. Today is in week 4.</desc><line class="gridline" x1="200.0" x2="200.0" y1="34" y2="260"/><text class="t-mono" x="239.8" y="24" text-anchor="middle">W1</text><line class="gridline" x1="279.5" x2="279.5" y1="34" y2="260"/><text class="t-mono" x="319.2" y="24" text-anchor="middle">W2</text><line class="gridline" x1="359.0" x2="359.0" y1="34" y2="260"/><text class="t-mono" x="398.8" y="24" text-anchor="middle">W3</text><line class="gridline" x1="438.5" x2="438.5" y1="34" y2="260"/><text class="t-mono" x="478.2" y="24" text-anchor="middle">W4</text><line class="gridline" x1="518.0" x2="518.0" y1="34" y2="260"/><text class="t-mono" x="557.8" y="24" text-anchor="middle">W5</text><line class="gridline" x1="597.5" x2="597.5" y1="34" y2="260"/><text class="t-mono" x="637.2" y="24" text-anchor="middle">W6</text><line class="gridline" x1="677.0" x2="677.0" y1="34" y2="260"/><text class="t-mono" x="716.8" y="24" text-anchor="middle">W7</text><line class="gridline" x1="756.5" x2="756.5" y1="34" y2="260"/><text class="t-mono" x="796.2" y="24" text-anchor="middle">W8</text><line class="gridline" x1="836.0" x2="836.0" y1="34" y2="260"/><text class="t-group" x="0" y="61.0" dominant-baseline="middle">Platform</text><text class="t-label" x="186" y="95.0" text-anchor="end" dominant-baseline="middle">Search index</text><rect class="task now grow-x" style="--i:1" x="202.0" y="85.0" width="314.0" height="20" rx="5"/><text class="t-label" x="186" y="129.0" text-anchor="end" dominant-baseline="middle">SSO (SAML)</text><rect class="task next grow-x" style="--i:2" x="520.0" y="119.0" width="314.0" height="20" rx="5"/><text class="t-group" x="0" y="163.0" dominant-baseline="middle">Mobile</text><text class="t-label" x="186" y="197.0" text-anchor="end" dominant-baseline="middle">Offline mode</text><rect class="task risk grow-x" style="--i:4" x="281.5" y="187.0" width="473.0" height="20" rx="5"/><text class="t-label" x="764.5" y="197.0" dominant-baseline="middle">2 weeks late</text><text class="t-label" x="186" y="231.0" text-anchor="end" dominant-baseline="middle">Public launch</text><g class="pop" style="--i:5"><path class="milestone" d="M677.0 222.0 L686.0 231.0 L677.0 240.0 L668.0 231.0Z"/><text class="t-label" x="691.0" y="231.0" dominant-baseline="middle">Launch</text></g><line class="today" x1="478.2" x2="478.2" y1="36" y2="260"/><text class="today-label" x="484.2" y="258">Today</text></svg><figcaption><b>SSO starts after search finishes</b>, so the two never compete for the platform team.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-gantt.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;gantt&quot;,
+  &quot;id&quot;: &quot;ex-gantt&quot;,
+  &quot;title&quot;: &quot;Q1 roadmap&quot;,
+  &quot;desc&quot;: &quot;Search index work runs weeks 1 to 4, mobile offline mode weeks 2 to 7, SSO weeks 5 to 8, with a launch milestone in week 6. Today is in week 4.&quot;,
+  &quot;caption&quot;: &quot;**SSO starts after search finishes**, so the two never compete for the platform team.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;scale&quot;: [
+    &quot;W1&quot;,
+    &quot;W2&quot;,
+    &quot;W3&quot;,
+    &quot;W4&quot;,
+    &quot;W5&quot;,
+    &quot;W6&quot;,
+    &quot;W7&quot;,
+    &quot;W8&quot;
+  ],
+  &quot;today&quot;: 3.5,
+  &quot;tasks&quot;: [
+    {
+      &quot;group&quot;: &quot;Platform&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Search index&quot;,
+      &quot;start&quot;: 0,
+      &quot;end&quot;: 4,
+      &quot;status&quot;: &quot;now&quot;
+    },
+    {
+      &quot;label&quot;: &quot;SSO (SAML)&quot;,
+      &quot;start&quot;: 4,
+      &quot;end&quot;: 8,
+      &quot;status&quot;: &quot;next&quot;
+    },
+    {
+      &quot;group&quot;: &quot;Mobile&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Offline mode&quot;,
+      &quot;start&quot;: 1,
+      &quot;end&quot;: 7,
+      &quot;status&quot;: &quot;risk&quot;,
+      &quot;note&quot;: &quot;2 weeks late&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Public launch&quot;,
+      &quot;at&quot;: 6,
+      &quot;note&quot;: &quot;Launch&quot;
+    }
+  ]
+}</code></pre></div></div></details></article><article class="vcard" id="ex-tree"><header class="vhead"><span class="vtype">tree</span><h3>Goal breakdown</h3><p class="vbest">Onboarding, product, architects: how a system or goal breaks down</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-tree" viewBox="0 0 678 300" role="img" aria-labelledby="ex-tree-t ex-tree-d" style="--vw:678px"><title id="ex-tree-t">Goal breakdown</title><desc id="ex-tree-d">The goal of activation at 55 percent breaks into faster setup, team invites and first report, each with two initiatives.</desc><g class="pop" style="--i:10"><path class="link" d="M190.0 150.0 C212.0 150.0 212.0 66.0 234.0 66.0"/><path class="link" d="M190.0 150.0 C212.0 150.0 212.0 150.0 234.0 150.0"/><path class="link" d="M190.0 150.0 C212.0 150.0 212.0 234.0 234.0 234.0"/><path class="link" d="M344.0 66.0 C394.0 66.0 394.0 45.0 444.0 45.0"/><path class="link" d="M344.0 66.0 C394.0 66.0 394.0 87.0 444.0 87.0"/><path class="link" d="M344.0 150.0 C394.0 150.0 394.0 129.0 444.0 129.0"/><path class="link" d="M344.0 150.0 C394.0 150.0 394.0 171.0 444.0 171.0"/><path class="link" d="M344.0 234.0 C394.0 234.0 394.0 213.0 444.0 213.0"/><path class="link" d="M344.0 234.0 C394.0 234.0 394.0 255.0 444.0 255.0"/></g><g class="node key pop" style="--i:0"><rect x="24.0" y="135.0" width="166.0" height="30" rx="15"/><text x="107.0" y="150.0" text-anchor="middle" dominant-baseline="central" style="font-size:12.5px">Activation 41% → 55%</text></g><g class="node pop" style="--i:1"><rect x="234.0" y="51.0" width="110.0" height="30" rx="15"/><text x="289.0" y="66.0" text-anchor="middle" dominant-baseline="central" style="font-size:12.5px">Faster setup</text></g><g class="node pop" style="--i:2"><rect x="444.0" y="30.0" width="131.0" height="30" rx="15"/><text x="509.5" y="45.0" text-anchor="middle" dominant-baseline="central" style="font-size:12.5px">Import from CSV</text></g><g class="node pop" style="--i:3"><rect x="444.0" y="72.0" width="138.0" height="30" rx="15"/><text x="513.0" y="87.0" text-anchor="middle" dominant-baseline="central" style="font-size:12.5px">Sample workspace</text></g><g class="node key pop" style="--i:4"><rect x="234.0" y="135.0" width="110.0" height="30" rx="15"/><text x="289.0" y="150.0" text-anchor="middle" dominant-baseline="central" style="font-size:12.5px">Team invites</text></g><g class="node pop" style="--i:5"><rect x="444.0" y="114.0" width="138.0" height="30" rx="15"/><text x="513.0" y="129.0" text-anchor="middle" dominant-baseline="central" style="font-size:12.5px">One-click invite</text></g><g class="node pop" style="--i:6"><rect x="444.0" y="156.0" width="138.0" height="30" rx="15"/><text x="513.0" y="171.0" text-anchor="middle" dominant-baseline="central" style="font-size:12.5px">Slack invite bot</text></g><g class="node pop" style="--i:7"><rect x="234.0" y="219.0" width="110.0" height="30" rx="15"/><text x="289.0" y="234.0" text-anchor="middle" dominant-baseline="central" style="font-size:12.5px">First report</text></g><g class="node pop" style="--i:8"><rect x="444.0" y="198.0" width="138.0" height="30" rx="15"/><text x="513.0" y="213.0" text-anchor="middle" dominant-baseline="central" style="font-size:12.5px">Report templates</text></g><g class="node muted pop" style="--i:9"><rect x="444.0" y="240.0" width="110.0" height="30" rx="15"/><text x="499.0" y="255.0" text-anchor="middle" dominant-baseline="central" style="font-size:12.5px">Weekly email</text></g></svg><figcaption><b>Invites carry the most weight</b>: two of the six initiatives sit under them.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-tree.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;tree&quot;,
+  &quot;id&quot;: &quot;ex-tree&quot;,
+  &quot;title&quot;: &quot;Goal breakdown&quot;,
+  &quot;desc&quot;: &quot;The goal of activation at 55 percent breaks into faster setup, team invites and first report, each with two initiatives.&quot;,
+  &quot;caption&quot;: &quot;**Invites carry the most weight**: two of the six initiatives sit under them.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;root&quot;: {
+    &quot;label&quot;: &quot;Activation 41% → 55%&quot;,
+    &quot;children&quot;: [
+      {
+        &quot;label&quot;: &quot;Faster setup&quot;,
+        &quot;children&quot;: [
+          {
+            &quot;label&quot;: &quot;Import from CSV&quot;
+          },
+          {
+            &quot;label&quot;: &quot;Sample workspace&quot;
+          }
+        ]
+      },
+      {
+        &quot;label&quot;: &quot;Team invites&quot;,
+        &quot;key&quot;: true,
+        &quot;children&quot;: [
+          {
+            &quot;label&quot;: &quot;One-click invite&quot;
+          },
+          {
+            &quot;label&quot;: &quot;Slack invite bot&quot;
+          }
+        ]
+      },
+      {
+        &quot;label&quot;: &quot;First report&quot;,
+        &quot;children&quot;: [
+          {
+            &quot;label&quot;: &quot;Report templates&quot;
+          },
+          {
+            &quot;label&quot;: &quot;Weekly email&quot;,
+            &quot;muted&quot;: true
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre></div></div></details></article></div></section><section class="sec" id="charts" data-reveal><header class="sec-head"><span class="sec-num">04</span><h2>Charts</h2></header><div class="vgrid"><article class="vcard" id="ex-line"><header class="vhead"><span class="vtype">line</span><h3>Monthly churn</h3><p class="vbest">Board, exec, data: a trend against a target, with the cause marked</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-line" viewBox="0 0 760 340" role="img" aria-labelledby="ex-line-t ex-line-d" style="--vw:760px"><title id="ex-line-t">Monthly churn</title><desc id="ex-line-d">Monthly churn rose from 1.6 percent in May to 3.1 percent in November after the pricing change in August, while the benchmark stayed near 1.8 percent.</desc><line class="gridline" x1="52" x2="630.0" y1="306.0" y2="306.0"/><text class="t-label" x="44" y="306.0" text-anchor="end" dominant-baseline="middle">0.0%</text><line class="gridline" x1="52" x2="630.0" y1="238.0" y2="238.0"/><text class="t-label" x="44" y="238.0" text-anchor="end" dominant-baseline="middle">1.0%</text><line class="gridline" x1="52" x2="630.0" y1="170.0" y2="170.0"/><text class="t-label" x="44" y="170.0" text-anchor="end" dominant-baseline="middle">2.0%</text><line class="gridline" x1="52" x2="630.0" y1="102.0" y2="102.0"/><text class="t-label" x="44" y="102.0" text-anchor="end" dominant-baseline="middle">3.0%</text><line class="gridline" x1="52" x2="630.0" y1="34.0" y2="34.0"/><text class="t-label" x="44" y="34.0" text-anchor="end" dominant-baseline="middle">4.0%</text><text class="t-label" x="52.0" y="330" text-anchor="middle">May</text><text class="t-label" x="148.3" y="330" text-anchor="middle">Jun</text><text class="t-label" x="244.7" y="330" text-anchor="middle">Jul</text><text class="t-label" x="341.0" y="330" text-anchor="middle">Aug</text><text class="t-label" x="437.3" y="330" text-anchor="middle">Sep</text><text class="t-label" x="533.7" y="330" text-anchor="middle">Oct</text><text class="t-label" x="630.0" y="330" text-anchor="middle">Nov</text><g class="pop" style="--i:8"><line class="annot" x1="341.0" x2="341.0" y1="30" y2="306.0"/><text class="t-annot" x="347.0" y="40">Pricing change</text></g><line class="ref" x1="52" x2="630.0" y1="204.0" y2="204.0"/><text class="t-label" x="638.0" y="204.0" dominant-baseline="middle">Target 1.5%</text><path class="area pop" style="--i:6" d="M52.0 197.2 L148.3 204.0 L244.7 190.4 L341.0 156.4 L437.3 129.2 L533.7 108.8 L630.0 95.2 L630.0 306.0 L52.0 306.0Z"/><path class="series key draw" pathLength="1" style="--i:0" d="M52.0 197.2 L148.3 204.0 L244.7 190.4 L341.0 156.4 L437.3 129.2 L533.7 108.8 L630.0 95.2"/><circle class="dot key pop" style="--i:6" cx="630.0" cy="95.2" r="4"/><path class="series  draw" pathLength="1" style="--i:1" d="M52.0 176.8 L148.3 183.6 L244.7 183.6 L341.0 176.8 L437.3 183.6 L533.7 190.4 L630.0 183.6"/><circle class="dot  pop" style="--i:7" cx="630.0" cy="183.6" r="4"/><g class="pop" style="--i:9"><text class="t-end key" x="640.0" y="89.2">Our churn</text><text class="t-endv" x="640.0" y="105.2">3.1%</text></g><g class="pop" style="--i:9"><text class="t-end " x="640.0" y="177.6">Benchmark</text><text class="t-endv" x="640.0" y="193.6">1.8%</text></g><line class="baseline" x1="52" x2="630.0" y1="306.0" y2="306.0"/></svg><figcaption><b>Churn doubled after the August pricing change</b> and is now 1.5 points above target.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-line.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;line&quot;,
+  &quot;id&quot;: &quot;ex-line&quot;,
+  &quot;title&quot;: &quot;Monthly churn&quot;,
+  &quot;desc&quot;: &quot;Monthly churn rose from 1.6 percent in May to 3.1 percent in November after the pricing change in August, while the benchmark stayed near 1.8 percent.&quot;,
+  &quot;caption&quot;: &quot;**Churn doubled after the August pricing change** and is now 1.5 points above target.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;format&quot;: {
+    &quot;suffix&quot;: &quot;%&quot;,
+    &quot;decimals&quot;: 1
+  },
+  &quot;x&quot;: [
+    &quot;May&quot;,
+    &quot;Jun&quot;,
+    &quot;Jul&quot;,
+    &quot;Aug&quot;,
+    &quot;Sep&quot;,
+    &quot;Oct&quot;,
+    &quot;Nov&quot;
+  ],
+  &quot;series&quot;: [
+    {
+      &quot;name&quot;: &quot;Our churn&quot;,
+      &quot;values&quot;: [
+        1.6,
+        1.5,
+        1.7,
+        2.2,
+        2.6,
+        2.9,
+        3.1
+      ],
+      &quot;key&quot;: true,
+      &quot;area&quot;: true
+    },
+    {
+      &quot;name&quot;: &quot;Benchmark&quot;,
+      &quot;values&quot;: [
+        1.9,
+        1.8,
+        1.8,
+        1.9,
+        1.8,
+        1.7,
+        1.8
+      ]
+    }
+  ],
+  &quot;target&quot;: {
+    &quot;value&quot;: 1.5,
+    &quot;label&quot;: &quot;Target 1.5%&quot;
+  },
+  &quot;annotations&quot;: [
+    {
+      &quot;x&quot;: &quot;Aug&quot;,
+      &quot;text&quot;: &quot;Pricing change&quot;
+    }
+  ]
+}</code></pre></div></div></details></article><article class="vcard" id="ex-bar"><header class="vhead"><span class="vtype">bar</span><h3>Search time by month</h3><p class="vbest">Everyone: compare a few values, highlight the one that matters</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-bar" viewBox="0 0 760 320" role="img" aria-labelledby="ex-bar-t ex-bar-d" style="--vw:760px"><title id="ex-bar-t">Search time by month</title><desc id="ex-bar-d">95th percentile search time rose every month from 0.9 seconds in July to 2.4 seconds in November, above the 1 second target.</desc><line class="gridline" x1="52" x2="668.0" y1="286.0" y2="286.0"/><text class="t-label" x="44" y="286.0" text-anchor="end" dominant-baseline="middle">0.0 s</text><line class="gridline" x1="52" x2="668.0" y1="234.8" y2="234.8"/><text class="t-label" x="44" y="234.8" text-anchor="end" dominant-baseline="middle">0.5 s</text><line class="gridline" x1="52" x2="668.0" y1="183.6" y2="183.6"/><text class="t-label" x="44" y="183.6" text-anchor="end" dominant-baseline="middle">1.0 s</text><line class="gridline" x1="52" x2="668.0" y1="132.4" y2="132.4"/><text class="t-label" x="44" y="132.4" text-anchor="end" dominant-baseline="middle">1.5 s</text><line class="gridline" x1="52" x2="668.0" y1="81.2" y2="81.2"/><text class="t-label" x="44" y="81.2" text-anchor="end" dominant-baseline="middle">2.0 s</text><line class="gridline" x1="52" x2="668.0" y1="30.0" y2="30.0"/><text class="t-label" x="44" y="30.0" text-anchor="end" dominant-baseline="middle">2.5 s</text><rect class="bar grow" style="--i:0" x="77.9" y="193.8" width="71.5" height="92.2" rx="2"/><text class="t-value pop" style="--i:4" x="113.6" y="186.8" text-anchor="middle">0.9 s</text><text class="t-label" x="113.6" y="310" text-anchor="middle">Jul</text><rect class="bar grow" style="--i:1" x="201.1" y="163.1" width="71.5" height="122.9" rx="2"/><text class="t-value pop" style="--i:5" x="236.8" y="156.1" text-anchor="middle">1.2 s</text><text class="t-label" x="236.8" y="310" text-anchor="middle">Aug</text><rect class="bar grow" style="--i:2" x="324.3" y="122.2" width="71.5" height="163.8" rx="2"/><text class="t-value pop" style="--i:6" x="360.0" y="115.2" text-anchor="middle">1.6 s</text><text class="t-label" x="360.0" y="310" text-anchor="middle">Sep</text><rect class="bar grow" style="--i:3" x="447.5" y="71.0" width="71.5" height="215.0" rx="2"/><text class="t-value pop" style="--i:7" x="483.2" y="64.0" text-anchor="middle">2.1 s</text><text class="t-label" x="483.2" y="310" text-anchor="middle">Oct</text><rect class="bar key grow" style="--i:4" x="570.7" y="40.2" width="71.5" height="245.8" rx="2"/><text class="t-value pop key" style="--i:8" x="606.4" y="33.2" text-anchor="middle">2.4 s</text><text class="t-label" x="606.4" y="310" text-anchor="middle">Nov</text><line class="ref" x1="52" x2="668.0" y1="183.6" y2="183.6"/><text class="t-label ref-label" x="676.0" y="183.6" dominant-baseline="middle">Target 1 s</text><line class="baseline" x1="52" x2="668.0" y1="286.0" y2="286.0"/></svg><figcaption><b>Search has missed its target every month since August.</b><span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-bar.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;bar&quot;,
+  &quot;id&quot;: &quot;ex-bar&quot;,
+  &quot;title&quot;: &quot;Search time by month&quot;,
+  &quot;desc&quot;: &quot;95th percentile search time rose every month from 0.9 seconds in July to 2.4 seconds in November, above the 1 second target.&quot;,
+  &quot;caption&quot;: &quot;**Search has missed its target every month since August.**&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;format&quot;: {
+    &quot;suffix&quot;: &quot; s&quot;,
+    &quot;decimals&quot;: 1
+  },
+  &quot;x&quot;: [
+    &quot;Jul&quot;,
+    &quot;Aug&quot;,
+    &quot;Sep&quot;,
+    &quot;Oct&quot;,
+    &quot;Nov&quot;
+  ],
+  &quot;values&quot;: [
+    0.9,
+    1.2,
+    1.6,
+    2.1,
+    2.4
+  ],
+  &quot;highlight&quot;: [
+    4
+  ],
+  &quot;target&quot;: {
+    &quot;value&quot;: 1,
+    &quot;label&quot;: &quot;Target 1 s&quot;
+  }
+}</code></pre></div></div></details></article><article class="vcard" id="ex-hbar"><header class="vhead"><span class="vtype">hbar</span><h3>Top support ticket reasons</h3><p class="vbest">Product, support, sales: ranked reasons or segments</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-hbar" viewBox="0 0 760 200" role="img" aria-labelledby="ex-hbar-t ex-hbar-d" style="--vw:760px"><title id="ex-hbar-t">Top support ticket reasons</title><desc id="ex-hbar-d">Double charges are the top reason with 412 tickets, followed by login problems, export errors, slow search and invoice questions.</desc><text class="t-label strong-if key" x="168" y="28.0" text-anchor="end" dominant-baseline="middle">Double charge</text><rect class="bar key grow-x" style="--i:0" x="180" y="17.0" width="500.0" height="22" rx="3"/><text class="t-value pop" style="--i:3" x="688.0" y="28.0" dominant-baseline="middle">412</text><text class="t-label strong-if" x="168" y="64.0" text-anchor="end" dominant-baseline="middle">Can&#x27;t log in</text><rect class="bar grow-x" style="--i:1" x="180" y="53.0" width="325.2" height="22" rx="3"/><text class="t-value pop" style="--i:4" x="513.2" y="64.0" dominant-baseline="middle">268</text><text class="t-label strong-if" x="168" y="100.0" text-anchor="end" dominant-baseline="middle">Export fails</text><rect class="bar grow-x" style="--i:2" x="180" y="89.0" width="230.6" height="22" rx="3"/><text class="t-value pop" style="--i:5" x="418.6" y="100.0" dominant-baseline="middle">190</text><text class="t-label strong-if" x="168" y="136.0" text-anchor="end" dominant-baseline="middle">Search is slow</text><rect class="bar grow-x" style="--i:3" x="180" y="125.0" width="188.1" height="22" rx="3"/><text class="t-value pop" style="--i:6" x="376.1" y="136.0" dominant-baseline="middle">155</text><text class="t-label strong-if" x="168" y="172.0" text-anchor="end" dominant-baseline="middle">Invoice question</text><rect class="bar grow-x" style="--i:4" x="180" y="161.0" width="116.5" height="22" rx="3"/><text class="t-value pop" style="--i:7" x="304.5" y="172.0" dominant-baseline="middle">96</text><line class="baseline" x1="180" x2="180" y1="10" y2="190"/></svg><figcaption><b>One bug causes a third of all tickets.</b> Fixing double charges removes 412 a month.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-hbar.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;hbar&quot;,
+  &quot;id&quot;: &quot;ex-hbar&quot;,
+  &quot;title&quot;: &quot;Top support ticket reasons&quot;,
+  &quot;desc&quot;: &quot;Double charges are the top reason with 412 tickets, followed by login problems, export errors, slow search and invoice questions.&quot;,
+  &quot;caption&quot;: &quot;**One bug causes a third of all tickets.** Fixing double charges removes 412 a month.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;label&quot;: &quot;Double charge&quot;,
+      &quot;value&quot;: 412,
+      &quot;key&quot;: true
+    },
+    {
+      &quot;label&quot;: &quot;Can&#x27;t log in&quot;,
+      &quot;value&quot;: 268
+    },
+    {
+      &quot;label&quot;: &quot;Export fails&quot;,
+      &quot;value&quot;: 190
+    },
+    {
+      &quot;label&quot;: &quot;Search is slow&quot;,
+      &quot;value&quot;: 155
+    },
+    {
+      &quot;label&quot;: &quot;Invoice question&quot;,
+      &quot;value&quot;: 96
+    }
+  ]
+}</code></pre></div></div></details></article><article class="vcard" id="ex-stacked"><header class="vhead"><span class="vtype">stacked</span><h3>Revenue mix</h3><p class="vbest">Board, finance, product: how a total is made up, over time</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-stacked" viewBox="0 0 760 330" role="img" aria-labelledby="ex-stacked-t ex-stacked-d" style="--vw:760px"><title id="ex-stacked-t">Revenue mix</title><desc id="ex-stacked-d">Quarterly revenue by plan. Enterprise grew from 30 to 52 percent of revenue over four quarters.</desc><line class="gridline" x1="52" x2="630.0" y1="296.0" y2="296.0"/><text class="t-label" x="44" y="296.0" text-anchor="end" dominant-baseline="middle">0%</text><line class="gridline" x1="52" x2="630.0" y1="228.0" y2="228.0"/><text class="t-label" x="44" y="228.0" text-anchor="end" dominant-baseline="middle">25%</text><line class="gridline" x1="52" x2="630.0" y1="160.0" y2="160.0"/><text class="t-label" x="44" y="160.0" text-anchor="end" dominant-baseline="middle">50%</text><line class="gridline" x1="52" x2="630.0" y1="92.0" y2="92.0"/><text class="t-label" x="44" y="92.0" text-anchor="end" dominant-baseline="middle">75%</text><line class="gridline" x1="52" x2="630.0" y1="24.0" y2="24.0"/><text class="t-label" x="44" y="24.0" text-anchor="end" dominant-baseline="middle">100%</text><rect class="seg f1 grow" style="--i:0" x="80.9" y="214.4" width="86.7" height="80.6"/><text class="t-in f1-ink pop" style="--i:4" x="124.2" y="255.2" text-anchor="middle" dominant-baseline="central">30%</text><rect class="seg f2 grow" style="--i:0" x="80.9" y="92.0" width="86.7" height="121.4"/><text class="t-in f2-ink pop" style="--i:4" x="124.2" y="153.2" text-anchor="middle" dominant-baseline="central">45%</text><rect class="seg f3 grow" style="--i:0" x="80.9" y="24.0" width="86.7" height="67.0"/><text class="t-in f3-ink pop" style="--i:4" x="124.2" y="58.0" text-anchor="middle" dominant-baseline="central">25%</text><text class="t-label" x="124.2" y="320" text-anchor="middle">Q1</text><rect class="seg f1 grow" style="--i:1" x="225.4" y="192.6" width="86.7" height="102.4"/><text class="t-in f1-ink pop" style="--i:5" x="268.8" y="244.3" text-anchor="middle" dominant-baseline="central">38%</text><rect class="seg f2 grow" style="--i:1" x="225.4" y="78.4" width="86.7" height="113.2"/><text class="t-in f2-ink pop" style="--i:5" x="268.8" y="135.5" text-anchor="middle" dominant-baseline="central">42%</text><rect class="seg f3 grow" style="--i:1" x="225.4" y="24.0" width="86.7" height="53.4"/><text class="t-in f3-ink pop" style="--i:5" x="268.8" y="51.2" text-anchor="middle" dominant-baseline="central">20%</text><text class="t-label" x="268.8" y="320" text-anchor="middle">Q2</text><rect class="seg f1 grow" style="--i:2" x="369.9" y="173.6" width="86.7" height="121.4"/><text class="t-in f1-ink pop" style="--i:6" x="413.2" y="234.8" text-anchor="middle" dominant-baseline="central">45%</text><rect class="seg f2 grow" style="--i:2" x="369.9" y="70.2" width="86.7" height="102.4"/><text class="t-in f2-ink pop" style="--i:6" x="413.2" y="121.9" text-anchor="middle" dominant-baseline="central">38%</text><rect class="seg f3 grow" style="--i:2" x="369.9" y="24.0" width="86.7" height="45.2"/><text class="t-in f3-ink pop" style="--i:6" x="413.2" y="47.1" text-anchor="middle" dominant-baseline="central">17%</text><text class="t-label" x="413.2" y="320" text-anchor="middle">Q3</text><rect class="seg f1 grow" style="--i:3" x="514.4" y="154.6" width="86.7" height="140.4"/><text class="t-in f1-ink pop" style="--i:7" x="557.8" y="225.3" text-anchor="middle" dominant-baseline="central">52%</text><rect class="seg f2 grow" style="--i:3" x="514.4" y="62.1" width="86.7" height="91.5"/><text class="t-in f2-ink pop" style="--i:7" x="557.8" y="108.3" text-anchor="middle" dominant-baseline="central">34%</text><rect class="seg f3 grow" style="--i:3" x="514.4" y="24.0" width="86.7" height="37.1"/><text class="t-in f3-ink pop" style="--i:7" x="557.8" y="43.0" text-anchor="middle" dominant-baseline="central">14%</text><text class="t-label" x="557.8" y="320" text-anchor="middle">Q4</text><g class="pop" style="--i:9"><rect class="f3" x="642.0" y="38.0" width="10" height="10" rx="2"/><text class="t-label strong" x="658.0" y="43.0" dominant-baseline="middle">Starter</text></g><g class="pop" style="--i:9"><rect class="f2" x="642.0" y="103.3" width="10" height="10" rx="2"/><text class="t-label strong" x="658.0" y="108.3" dominant-baseline="middle">Team</text></g><g class="pop" style="--i:9"><rect class="f1" x="642.0" y="220.3" width="10" height="10" rx="2"/><text class="t-label strong" x="658.0" y="225.3" dominant-baseline="middle">Enterprise</text></g><line class="baseline" x1="52" x2="630.0" y1="296.0" y2="296.0"/></svg><figcaption><b>Enterprise is now half of revenue</b>, up from under a third a year ago.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-stacked.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;stacked&quot;,
+  &quot;id&quot;: &quot;ex-stacked&quot;,
+  &quot;title&quot;: &quot;Revenue mix&quot;,
+  &quot;desc&quot;: &quot;Quarterly revenue by plan. Enterprise grew from 30 to 52 percent of revenue over four quarters.&quot;,
+  &quot;caption&quot;: &quot;**Enterprise is now half of revenue**, up from under a third a year ago.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;percent&quot;: true,
+  &quot;x&quot;: [
+    &quot;Q1&quot;,
+    &quot;Q2&quot;,
+    &quot;Q3&quot;,
+    &quot;Q4&quot;
+  ],
+  &quot;series&quot;: [
+    {
+      &quot;name&quot;: &quot;Enterprise&quot;,
+      &quot;values&quot;: [
+        30,
+        38,
+        45,
+        52
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Team&quot;,
+      &quot;values&quot;: [
+        45,
+        42,
+        38,
+        34
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Starter&quot;,
+      &quot;values&quot;: [
+        25,
+        20,
+        17,
+        14
+      ]
+    }
+  ]
+}</code></pre></div></div></details></article><article class="vcard" id="ex-waterfall"><header class="vhead"><span class="vtype">waterfall</span><h3>Monthly infrastructure cost bridge</h3><p class="vbest">Finance, exec: how we get from one number to another</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-waterfall" viewBox="0 0 760 340" role="img" aria-labelledby="ex-waterfall-t ex-waterfall-d" style="--vw:760px"><title id="ex-waterfall-t">Monthly infrastructure cost bridge</title><desc id="ex-waterfall-d">Monthly cost falls from 41 thousand dollars to 17 thousand: minus 25 for downsizing the database, plus 8 for the search index, minus 7 for caching.</desc><line class="gridline" x1="52" x2="740.0" y1="294.0" y2="294.0"/><text class="t-label" x="44" y="294.0" text-anchor="end" dominant-baseline="middle">$0k</text><line class="gridline" x1="52" x2="740.0" y1="241.2" y2="241.2"/><text class="t-label" x="44" y="241.2" text-anchor="end" dominant-baseline="middle">$10k</text><line class="gridline" x1="52" x2="740.0" y1="188.4" y2="188.4"/><text class="t-label" x="44" y="188.4" text-anchor="end" dominant-baseline="middle">$20k</text><line class="gridline" x1="52" x2="740.0" y1="135.6" y2="135.6"/><text class="t-label" x="44" y="135.6" text-anchor="end" dominant-baseline="middle">$30k</text><line class="gridline" x1="52" x2="740.0" y1="82.8" y2="82.8"/><text class="t-label" x="44" y="82.8" text-anchor="end" dominant-baseline="middle">$40k</text><line class="gridline" x1="52" x2="740.0" y1="30.0" y2="30.0"/><text class="t-label" x="44" y="30.0" text-anchor="end" dominant-baseline="middle">$50k</text><rect class="wf neutral grow" style="--i:0" x="79.5" y="77.5" width="82.6" height="216.5" rx="2"/><text class="t-value pop" style="--i:3" x="120.8" y="70.5" text-anchor="middle">$41k</text><text x="120.8" y="314.0" text-anchor="middle" dominant-baseline="middle" class="t-label"><tspan>Today</tspan></text><line class="connector" x1="162.1" x2="217.1" y1="77.5" y2="77.5"/><rect class="wf good grow" style="--i:1" x="217.1" y="77.5" width="82.6" height="132.0" rx="2"/><text class="t-value pop" style="--i:4" x="258.4" y="70.5" text-anchor="middle">−$25k</text><text x="258.4" y="307.0" text-anchor="middle" dominant-baseline="middle" class="t-label"><tspan>Smaller</tspan><tspan x="258.4" dy="14.0">database</tspan></text><line class="connector" x1="299.7" x2="354.7" y1="209.5" y2="209.5"/><rect class="wf bad grow" style="--i:2" x="354.7" y="167.3" width="82.6" height="42.2" rx="2"/><text class="t-value pop" style="--i:5" x="396.0" y="160.3" text-anchor="middle">+$8k</text><text x="396.0" y="307.0" text-anchor="middle" dominant-baseline="middle" class="t-label"><tspan>Search</tspan><tspan x="396.0" dy="14.0">index</tspan></text><line class="connector" x1="437.3" x2="492.3" y1="167.3" y2="167.3"/><rect class="wf good grow" style="--i:3" x="492.3" y="167.3" width="82.6" height="37.0" rx="2"/><text class="t-value pop" style="--i:6" x="533.6" y="160.3" text-anchor="middle">−$7k</text><text x="533.6" y="314.0" text-anchor="middle" dominant-baseline="middle" class="t-label"><tspan>Caching</tspan></text><line class="connector" x1="574.9" x2="629.9" y1="204.2" y2="204.2"/><rect class="wf neutral grow" style="--i:4" x="629.9" y="204.2" width="82.6" height="89.8" rx="2"/><text class="t-value pop" style="--i:7" x="671.2" y="197.2" text-anchor="middle">$17k</text><text x="671.2" y="314.0" text-anchor="middle" dominant-baseline="middle" class="t-label"><tspan>After</tspan></text><line class="baseline" x1="52" x2="740.0" y1="294.0" y2="294.0"/></svg><figcaption><b>Net saving of $24k a month</b>, even after paying for the new search index.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-waterfall.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;waterfall&quot;,
+  &quot;id&quot;: &quot;ex-waterfall&quot;,
+  &quot;title&quot;: &quot;Monthly infrastructure cost bridge&quot;,
+  &quot;desc&quot;: &quot;Monthly cost falls from 41 thousand dollars to 17 thousand: minus 25 for downsizing the database, plus 8 for the search index, minus 7 for caching.&quot;,
+  &quot;caption&quot;: &quot;**Net saving of $24k a month**, even after paying for the new search index.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;good&quot;: &quot;down&quot;,
+  &quot;format&quot;: {
+    &quot;prefix&quot;: &quot;$&quot;,
+    &quot;suffix&quot;: &quot;k&quot;
+  },
+  &quot;steps&quot;: [
+    {
+      &quot;label&quot;: &quot;Today&quot;,
+      &quot;value&quot;: 41,
+      &quot;type&quot;: &quot;total&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Smaller\ndatabase&quot;,
+      &quot;value&quot;: -25
+    },
+    {
+      &quot;label&quot;: &quot;Search\nindex&quot;,
+      &quot;value&quot;: 8
+    },
+    {
+      &quot;label&quot;: &quot;Caching&quot;,
+      &quot;value&quot;: -7
+    },
+    {
+      &quot;label&quot;: &quot;After&quot;,
+      &quot;type&quot;: &quot;total&quot;
+    }
+  ]
+}</code></pre></div></div></details></article><article class="vcard" id="ex-funnel"><header class="vhead"><span class="vtype">funnel</span><h3>Activation funnel</h3><p class="vbest">Product, growth, sales: where people drop off</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-funnel" viewBox="0 0 760 216" role="img" aria-labelledby="ex-funnel-t ex-funnel-d" style="--vw:760px"><title id="ex-funnel-t">Activation funnel</title><desc id="ex-funnel-d">Of 10,000 sign-ups, 7,400 finish setup, 3,100 invite a teammate, and 2,600 create a first report.</desc><text class="t-label strong" x="156" y="33.0" text-anchor="end" dominant-baseline="middle">Signed up</text><rect class="funnel grow-c" style="--i:0;fill-opacity:1.00" x="170.0" y="16.0" width="480.0" height="34" rx="4"/><text class="t-value pop" style="--i:2" x="410.0" y="33.0" text-anchor="middle" dominant-baseline="central">10,000</text><text class="t-label strong" x="156" y="83.0" text-anchor="end" dominant-baseline="middle">Finished setup</text><rect class="funnel grow-c" style="--i:1;fill-opacity:0.82" x="232.4" y="66.0" width="355.2" height="34" rx="4"/><text class="t-value pop" style="--i:3" x="410.0" y="83.0" text-anchor="middle" dominant-baseline="central">7,400</text><text class="t-conv pop" style="--i:3" x="664.0" y="83.0" dominant-baseline="middle">74% of previous</text><text class="t-label strong" x="156" y="133.0" text-anchor="end" dominant-baseline="middle">Invited a teammate</text><rect class="funnel grow-c" style="--i:2;fill-opacity:0.63" x="335.6" y="116.0" width="148.8" height="34" rx="4"/><text class="t-value pop" style="--i:4" x="410.0" y="133.0" text-anchor="middle" dominant-baseline="central">3,100</text><text class="t-conv bad pop" style="--i:4" x="664.0" y="133.0" dominant-baseline="middle">42% of previous</text><text class="t-label strong" x="156" y="183.0" text-anchor="end" dominant-baseline="middle">First report</text><rect class="funnel grow-c" style="--i:3;fill-opacity:0.45" x="347.6" y="166.0" width="124.8" height="34" rx="4"/><text class="t-value pop" style="--i:5" x="410.0" y="183.0" text-anchor="middle" dominant-baseline="central">2,600</text><text class="t-conv pop" style="--i:5" x="664.0" y="183.0" dominant-baseline="middle">84% of previous</text></svg><figcaption><b>The invite step loses 58% of teams</b>: the biggest leak by far.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-funnel.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;funnel&quot;,
+  &quot;id&quot;: &quot;ex-funnel&quot;,
+  &quot;title&quot;: &quot;Activation funnel&quot;,
+  &quot;desc&quot;: &quot;Of 10,000 sign-ups, 7,400 finish setup, 3,100 invite a teammate, and 2,600 create a first report.&quot;,
+  &quot;caption&quot;: &quot;**The invite step loses 58% of teams**: the biggest leak by far.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;format&quot;: {
+    &quot;decimals&quot;: 0
+  },
+  &quot;stages&quot;: [
+    {
+      &quot;label&quot;: &quot;Signed up&quot;,
+      &quot;value&quot;: 10000
+    },
+    {
+      &quot;label&quot;: &quot;Finished setup&quot;,
+      &quot;value&quot;: 7400
+    },
+    {
+      &quot;label&quot;: &quot;Invited a teammate&quot;,
+      &quot;value&quot;: 3100,
+      &quot;leak&quot;: true
+    },
+    {
+      &quot;label&quot;: &quot;First report&quot;,
+      &quot;value&quot;: 2600
+    }
+  ]
+}</code></pre></div></div></details></article><article class="vcard" id="ex-rings"><header class="vhead"><span class="vtype">rings</span><h3>Quarter goals</h3><p class="vbest">Exec, board, product: progress toward goals</p></header><figure class="figure viz-fig compact " data-reveal><svg class="viz viz-rings" viewBox="0 0 570 210" role="img" aria-labelledby="ex-rings-t ex-rings-d" style="--vw:570px"><title id="ex-rings-t">Quarter goals</title><desc id="ex-rings-d">Revenue goal 82 percent complete, hiring 60 percent, uptime 99.95 percent of the 99.9 target.</desc><circle class="track" cx="95.0" cy="86" r="56" pathLength="100"/><circle class="ring key good" style="--i:0" cx="95.0" cy="86" r="56" pathLength="100" stroke-dasharray="82.0 100" transform="rotate(-90 95.0 86)"/><line class="ring-target" x1="50.0" y1="86.0" x2="28.0" y2="86.0"/><text class="t-ring" x="95.0" y="86.0" text-anchor="middle" dominant-baseline="central">82%</text><text x="95.0" y="172.0" text-anchor="middle" dominant-baseline="middle" class="t-label strong"><tspan>Revenue goal</tspan></text><circle class="track" cx="285.0" cy="86" r="56" pathLength="100"/><circle class="ring key bad" style="--i:1" cx="285.0" cy="86" r="56" pathLength="100" stroke-dasharray="60.0 100" transform="rotate(-90 285.0 86)"/><line class="ring-target" x1="240.0" y1="86.0" x2="218.0" y2="86.0"/><text class="t-ring" x="285.0" y="86.0" text-anchor="middle" dominant-baseline="central">60%</text><text x="285.0" y="172.0" text-anchor="middle" dominant-baseline="middle" class="t-label strong"><tspan>Hiring plan</tspan></text><circle class="track" cx="475.0" cy="86" r="56" pathLength="100"/><circle class="ring key good" style="--i:2" cx="475.0" cy="86" r="56" pathLength="100" stroke-dasharray="100.0 100" transform="rotate(-90 475.0 86)"/><text class="t-ring" x="475.0" y="86.0" text-anchor="middle" dominant-baseline="central">99.95%</text><text x="475.0" y="164.5" text-anchor="middle" dominant-baseline="middle" class="t-label strong"><tspan>Uptime</tspan><tspan x="475.0" dy="15.0">(99.9% target)</tspan></text></svg><figcaption><b>Two of three goals on track.</b> Hiring is behind the 75% mark expected at this point.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-rings.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;rings&quot;,
+  &quot;id&quot;: &quot;ex-rings&quot;,
+  &quot;title&quot;: &quot;Quarter goals&quot;,
+  &quot;desc&quot;: &quot;Revenue goal 82 percent complete, hiring 60 percent, uptime 99.95 percent of the 99.9 target.&quot;,
+  &quot;caption&quot;: &quot;**Two of three goals on track.** Hiring is behind the 75% mark expected at this point.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;label&quot;: &quot;Revenue goal&quot;,
+      &quot;value&quot;: 82,
+      &quot;target&quot;: 75,
+      &quot;status&quot;: &quot;good&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Hiring plan&quot;,
+      &quot;value&quot;: 60,
+      &quot;target&quot;: 75,
+      &quot;status&quot;: &quot;bad&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Uptime\n(99.9% target)&quot;,
+      &quot;value&quot;: 100,
+      &quot;display&quot;: &quot;99.95%&quot;,
+      &quot;status&quot;: &quot;good&quot;
+    }
+  ]
+}</code></pre></div></div></details></article><article class="vcard" id="ex-heat"><header class="vhead"><span class="vtype">heatmap</span><h3>Retention by signup cohort</h3><p class="vbest">Board, product, data: retention cohorts, usage by day and hour</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-heat" viewBox="0 0 760 236" role="img" aria-labelledby="ex-heat-t ex-heat-d" style="--vw:760px"><title id="ex-heat-t">Retention by signup cohort</title><desc id="ex-heat-d">Share of each monthly cohort still active after one to six months. The September cohort retains best, at 71 percent after three months.</desc><text class="t-mono" x="163.3" y="22" text-anchor="middle">M1</text><text class="t-mono" x="270.0" y="22" text-anchor="middle">M2</text><text class="t-mono" x="376.7" y="22" text-anchor="middle">M3</text><text class="t-mono" x="483.3" y="22" text-anchor="middle">M4</text><text class="t-mono" x="590.0" y="22" text-anchor="middle">M5</text><text class="t-mono" x="696.7" y="22" text-anchor="middle">M6</text><text class="t-label" x="98" y="50.0" text-anchor="end" dominant-baseline="middle">Jun</text><rect class="cell pop" style="--i:0;fill-opacity:0.82" x="111.0" y="35.0" width="104.7" height="30.0" rx="3"/><text class="t-cell inv" x="163.3" y="50.0" text-anchor="middle" dominant-baseline="central">88%</text><rect class="cell pop" style="--i:1;fill-opacity:0.54" x="217.7" y="35.0" width="104.7" height="30.0" rx="3"/><text class="t-cell" x="270.0" y="50.0" text-anchor="middle" dominant-baseline="central">70%</text><rect class="cell pop" style="--i:2;fill-opacity:0.40" x="324.3" y="35.0" width="104.7" height="30.0" rx="3"/><text class="t-cell" x="376.7" y="50.0" text-anchor="middle" dominant-baseline="central">61%</text><rect class="cell pop" style="--i:3;fill-opacity:0.34" x="431.0" y="35.0" width="104.7" height="30.0" rx="3"/><text class="t-cell" x="483.3" y="50.0" text-anchor="middle" dominant-baseline="central">57%</text><rect class="cell pop" style="--i:4;fill-opacity:0.29" x="537.7" y="35.0" width="104.7" height="30.0" rx="3"/><text class="t-cell" x="590.0" y="50.0" text-anchor="middle" dominant-baseline="central">54%</text><rect class="cell pop" style="--i:5;fill-opacity:0.26" x="644.3" y="35.0" width="104.7" height="30.0" rx="3"/><text class="t-cell" x="696.7" y="50.0" text-anchor="middle" dominant-baseline="central">52%</text><text class="t-label" x="98" y="82.0" text-anchor="end" dominant-baseline="middle">Jul</text><rect class="cell pop" style="--i:1;fill-opacity:0.79" x="111.0" y="67.0" width="104.7" height="30.0" rx="3"/><text class="t-cell inv" x="163.3" y="82.0" text-anchor="middle" dominant-baseline="central">86%</text><rect class="cell pop" style="--i:2;fill-opacity:0.52" x="217.7" y="67.0" width="104.7" height="30.0" rx="3"/><text class="t-cell" x="270.0" y="82.0" text-anchor="middle" dominant-baseline="central">69%</text><rect class="cell pop" style="--i:3;fill-opacity:0.39" x="324.3" y="67.0" width="104.7" height="30.0" rx="3"/><text class="t-cell" x="376.7" y="82.0" text-anchor="middle" dominant-baseline="central">60%</text><rect class="cell pop" style="--i:4;fill-opacity:0.31" x="431.0" y="67.0" width="104.7" height="30.0" rx="3"/><text class="t-cell" x="483.3" y="82.0" text-anchor="middle" dominant-baseline="central">55%</text><rect class="cell pop" style="--i:5;fill-opacity:0.28" x="537.7" y="67.0" width="104.7" height="30.0" rx="3"/><text class="t-cell" x="590.0" y="82.0" text-anchor="middle" dominant-baseline="central">53%</text><rect class="cell-empty" x="644.3" y="67.0" width="104.7" height="30.0" rx="3"/><text class="t-label" x="98" y="114.0" text-anchor="end" dominant-baseline="middle">Aug</text><rect class="cell pop" style="--i:2;fill-opacity:0.80" x="111.0" y="99.0" width="104.7" height="30.0" rx="3"/><text class="t-cell inv" x="163.3" y="114.0" text-anchor="middle" dominant-baseline="central">87%</text><rect class="cell pop" style="--i:3;fill-opacity:0.56" x="217.7" y="99.0" width="104.7" height="30.0" rx="3"/><text class="t-cell" x="270.0" y="114.0" text-anchor="middle" dominant-baseline="central">71%</text><rect class="cell pop" style="--i:4;fill-opacity:0.42" x="324.3" y="99.0" width="104.7" height="30.0" rx="3"/><text class="t-cell" x="376.7" y="114.0" text-anchor="middle" dominant-baseline="central">62%</text><rect class="cell pop" style="--i:5;fill-opacity:0.36" x="431.0" y="99.0" width="104.7" height="30.0" rx="3"/><text class="t-cell" x="483.3" y="114.0" text-anchor="middle" dominant-baseline="central">58%</text><rect class="cell-empty" x="537.7" y="99.0" width="104.7" height="30.0" rx="3"/><rect class="cell-empty" x="644.3" y="99.0" width="104.7" height="30.0" rx="3"/><text class="t-label" x="98" y="146.0" text-anchor="end" dominant-baseline="middle">Sep</text><rect class="cell pop" style="--i:3;fill-opacity:0.88" x="111.0" y="131.0" width="104.7" height="30.0" rx="3"/><text class="t-cell inv" x="163.3" y="146.0" text-anchor="middle" dominant-baseline="central">92%</text><rect class="cell pop" style="--i:4;fill-opacity:0.68" x="217.7" y="131.0" width="104.7" height="30.0" rx="3"/><text class="t-cell inv" x="270.0" y="146.0" text-anchor="middle" dominant-baseline="central">79%</text><rect class="cell pop" style="--i:5;fill-opacity:0.56" x="324.3" y="131.0" width="104.7" height="30.0" rx="3"/><text class="t-cell" x="376.7" y="146.0" text-anchor="middle" dominant-baseline="central">71%</text><rect class="cell-empty" x="431.0" y="131.0" width="104.7" height="30.0" rx="3"/><rect class="cell-empty" x="537.7" y="131.0" width="104.7" height="30.0" rx="3"/><rect class="cell-empty" x="644.3" y="131.0" width="104.7" height="30.0" rx="3"/><text class="t-label" x="98" y="178.0" text-anchor="end" dominant-baseline="middle">Oct</text><rect class="cell pop" style="--i:4;fill-opacity:0.89" x="111.0" y="163.0" width="104.7" height="30.0" rx="3"/><text class="t-cell inv" x="163.3" y="178.0" text-anchor="middle" dominant-baseline="central">93%</text><rect class="cell pop" style="--i:5;fill-opacity:0.69" x="217.7" y="163.0" width="104.7" height="30.0" rx="3"/><text class="t-cell inv" x="270.0" y="178.0" text-anchor="middle" dominant-baseline="central">80%</text><rect class="cell-empty" x="324.3" y="163.0" width="104.7" height="30.0" rx="3"/><rect class="cell-empty" x="431.0" y="163.0" width="104.7" height="30.0" rx="3"/><rect class="cell-empty" x="537.7" y="163.0" width="104.7" height="30.0" rx="3"/><rect class="cell-empty" x="644.3" y="163.0" width="104.7" height="30.0" rx="3"/><text class="t-label" x="98" y="210.0" text-anchor="end" dominant-baseline="middle">Nov</text><rect class="cell pop" style="--i:5;fill-opacity:0.91" x="111.0" y="195.0" width="104.7" height="30.0" rx="3"/><text class="t-cell inv" x="163.3" y="210.0" text-anchor="middle" dominant-baseline="central">94%</text><rect class="cell-empty" x="217.7" y="195.0" width="104.7" height="30.0" rx="3"/><rect class="cell-empty" x="324.3" y="195.0" width="104.7" height="30.0" rx="3"/><rect class="cell-empty" x="431.0" y="195.0" width="104.7" height="30.0" rx="3"/><rect class="cell-empty" x="537.7" y="195.0" width="104.7" height="30.0" rx="3"/><rect class="cell-empty" x="644.3" y="195.0" width="104.7" height="30.0" rx="3"/></svg><figcaption><b>Cohorts since September keep 10 points more users</b> at month three.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-heat.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;heatmap&quot;,
+  &quot;id&quot;: &quot;ex-heat&quot;,
+  &quot;title&quot;: &quot;Retention by signup cohort&quot;,
+  &quot;desc&quot;: &quot;Share of each monthly cohort still active after one to six months. The September cohort retains best, at 71 percent after three months.&quot;,
+  &quot;caption&quot;: &quot;**Cohorts since September keep 10 points more users** at month three.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;format&quot;: {
+    &quot;suffix&quot;: &quot;%&quot;
+  },
+  &quot;cols&quot;: [
+    &quot;M1&quot;,
+    &quot;M2&quot;,
+    &quot;M3&quot;,
+    &quot;M4&quot;,
+    &quot;M5&quot;,
+    &quot;M6&quot;
+  ],
+  &quot;rows&quot;: [
+    &quot;Jun&quot;,
+    &quot;Jul&quot;,
+    &quot;Aug&quot;,
+    &quot;Sep&quot;,
+    &quot;Oct&quot;,
+    &quot;Nov&quot;
+  ],
+  &quot;values&quot;: [
+    [
+      88,
+      70,
+      61,
+      57,
+      54,
+      52
+    ],
+    [
+      86,
+      69,
+      60,
+      55,
+      53,
+      null
+    ],
+    [
+      87,
+      71,
+      62,
+      58,
+      null,
+      null
+    ],
+    [
+      92,
+      79,
+      71,
+      null,
+      null,
+      null
+    ],
+    [
+      93,
+      80,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      94,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  ],
+  &quot;min&quot;: 40,
+  &quot;max&quot;: 100
+}</code></pre></div></div></details></article><article class="vcard" id="ex-quad"><header class="vhead"><span class="vtype">quadrant</span><h3>Impact versus effort</h3><p class="vbest">Exec, product, architects: prioritise options by two criteria</p></header><figure class="figure viz-fig " data-reveal><svg class="viz viz-quad" viewBox="0 0 760 460" role="img" aria-labelledby="ex-quad-t ex-quad-d" style="--vw:760px"><title id="ex-quad-t">Impact versus effort</title><desc id="ex-quad-d">Five initiatives placed by effort and impact. One-click invite is high impact and low effort.</desc><rect class="quad hot" x="62.0" y="22.0" width="331.0" height="191.0" rx="8"/><text class="t-quad hot" x="76.0" y="46.0" text-anchor="start">Quick wins</text><rect class="quad" x="397.0" y="22.0" width="331.0" height="191.0" rx="8"/><text class="t-quad" x="714.0" y="46.0" text-anchor="end">Big bets</text><rect class="quad" x="62.0" y="217.0" width="331.0" height="191.0" rx="8"/><text class="t-quad" x="76.0" y="241.0" text-anchor="start">Fill-ins</text><rect class="quad" x="397.0" y="217.0" width="331.0" height="191.0" rx="8"/><text class="t-quad" x="714.0" y="241.0" text-anchor="end">Avoid</text><text class="t-label strong" x="395.0" y="448" text-anchor="middle">Effort →</text><text class="t-label" x="60" y="430">Days</text><text class="t-label" x="730.0" y="430" text-anchor="end">Quarters</text><text class="t-label strong" transform="translate(22 215.0) rotate(-90)" text-anchor="middle">Impact →</text><g class="pop" style="--i:0"><circle class="pt key" cx="194.0" cy="78.5" r="7"/><text class="t-pt key" x="206.0" y="78.5" text-anchor="start" dominant-baseline="middle">One-click invite</text></g><g class="pop" style="--i:1"><circle class="pt" cx="562.5" cy="117.5" r="7"/><text class="t-pt" x="574.5" y="117.5" text-anchor="start" dominant-baseline="middle">SSO</text></g><g class="pop" style="--i:2"><circle class="pt" cx="227.5" cy="293.0" r="7"/><text class="t-pt" x="239.5" y="293.0" text-anchor="start" dominant-baseline="middle">Dark mode</text></g><g class="pop" style="--i:3"><circle class="pt" cx="663.0" cy="273.5" r="7"/><text class="t-pt" x="651.0" y="273.5" text-anchor="end" dominant-baseline="middle">Rewrite billing</text></g><g class="pop" style="--i:4"><circle class="pt" cx="328.0" cy="176.0" r="7"/><text class="t-pt" x="340.0" y="176.0" text-anchor="start" dominant-baseline="middle">CSV import</text></g></svg><figcaption><b>One-click invite is the clear first move</b>: highest impact for the least effort.<span class="source">Source: Example data</span></figcaption></figure><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-quad.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;quadrant&quot;,
+  &quot;id&quot;: &quot;ex-quad&quot;,
+  &quot;title&quot;: &quot;Impact versus effort&quot;,
+  &quot;desc&quot;: &quot;Five initiatives placed by effort and impact. One-click invite is high impact and low effort.&quot;,
+  &quot;caption&quot;: &quot;**One-click invite is the clear first move**: highest impact for the least effort.&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;xAxis&quot;: {
+    &quot;label&quot;: &quot;Effort&quot;,
+    &quot;low&quot;: &quot;Days&quot;,
+    &quot;high&quot;: &quot;Quarters&quot;
+  },
+  &quot;yAxis&quot;: {
+    &quot;label&quot;: &quot;Impact&quot;
+  },
+  &quot;quadrants&quot;: [
+    &quot;Quick wins&quot;,
+    &quot;Big bets&quot;,
+    &quot;Fill-ins&quot;,
+    &quot;Avoid&quot;
+  ],
+  &quot;hot&quot;: &quot;tl&quot;,
+  &quot;points&quot;: [
+    {
+      &quot;label&quot;: &quot;One-click invite&quot;,
+      &quot;x&quot;: 2,
+      &quot;y&quot;: 8.5,
+      &quot;key&quot;: true
+    },
+    {
+      &quot;label&quot;: &quot;SSO&quot;,
+      &quot;x&quot;: 7.5,
+      &quot;y&quot;: 7.5
+    },
+    {
+      &quot;label&quot;: &quot;Dark mode&quot;,
+      &quot;x&quot;: 2.5,
+      &quot;y&quot;: 3
+    },
+    {
+      &quot;label&quot;: &quot;Rewrite billing&quot;,
+      &quot;x&quot;: 9,
+      &quot;y&quot;: 3.5
+    },
+    {
+      &quot;label&quot;: &quot;CSV import&quot;,
+      &quot;x&quot;: 4,
+      &quot;y&quot;: 6
+    }
+  ]
+}</code></pre></div></div></details></article><article class="vcard" id="ex-score"><header class="vhead"><span class="vtype">scorecard</span><h3>Q4 scorecard</h3><p class="vbest">Board, exec, QBRs: many metrics, trend and status at once</p></header><div class="table-wrap scorecard" data-reveal><table class="data"><caption>Q4 scorecard</caption><thead><tr><th scope="col">Metric</th><th scope="col">Trend</th><th scope="col" class="n">Now</th><th scope="col" class="n">Target</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">ARR</th><td><svg class="viz spark" viewBox="0 0 120 30" width="120" height="30" aria-hidden="true"><path class="series key draw" pathLength="1" d="M4.0 26.0 L32.0 22.0 L60.0 16.0 L88.0 10.0 L116.0 4.0"/><circle class="dot key" cx="116.0" cy="4.0" r="2.6"/></svg></td><td class="n"><strong>$4.2M</strong></td><td class="n">$4.0M</td><td><span class="chip good">On track</span></td></tr><tr><th scope="row">Net retention</th><td><svg class="viz spark" viewBox="0 0 120 30" width="120" height="30" aria-hidden="true"><path class="series key draw" pathLength="1" d="M4.0 4.0 L32.0 10.3 L60.0 16.6 L88.0 19.7 L116.0 26.0"/><circle class="dot key" cx="116.0" cy="26.0" r="2.6"/></svg></td><td class="n"><strong>105%</strong></td><td class="n">110%</td><td><span class="chip warn">At risk</span></td></tr><tr><th scope="row">Monthly churn</th><td><svg class="viz spark" viewBox="0 0 120 30" width="120" height="30" aria-hidden="true"><path class="series draw" pathLength="1" d="M4.0 26.0 L32.0 24.5 L60.0 17.2 L88.0 6.9 L116.0 4.0"/><circle class="dot" cx="116.0" cy="4.0" r="2.6"/></svg></td><td class="n"><strong>3.1%</strong></td><td class="n">1.5%</td><td><span class="chip bad">Off track</span></td></tr><tr><th scope="row">Burn multiple</th><td><svg class="viz spark" viewBox="0 0 120 30" width="120" height="30" aria-hidden="true"><path class="series key draw" pathLength="1" d="M4.0 4.0 L32.0 10.3 L60.0 16.6 L88.0 22.9 L116.0 26.0"/><circle class="dot key" cx="116.0" cy="26.0" r="2.6"/></svg></td><td class="n"><strong>1.4×</strong></td><td class="n">1.5×</td><td><span class="chip good">On track</span></td></tr></tbody></table><p class="source-line">Source: Example data</p></div><details class="fold vspec"><summary><span>JSON spec for scripts/viz.py</span></summary><div class="fold-body"><div class="code"><div class="code-head"><span>ex-score.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;type&quot;: &quot;scorecard&quot;,
+  &quot;id&quot;: &quot;ex-score&quot;,
+  &quot;title&quot;: &quot;Q4 scorecard&quot;,
+  &quot;source&quot;: &quot;Example data&quot;,
+  &quot;rows&quot;: [
+    {
+      &quot;label&quot;: &quot;ARR&quot;,
+      &quot;values&quot;: [
+        3.1,
+        3.3,
+        3.6,
+        3.9,
+        4.2
+      ],
+      &quot;now&quot;: &quot;$4.2M&quot;,
+      &quot;target&quot;: &quot;$4.0M&quot;,
+      &quot;status&quot;: &quot;good&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Net retention&quot;,
+      &quot;values&quot;: [
+        112,
+        110,
+        108,
+        107,
+        105
+      ],
+      &quot;now&quot;: &quot;105%&quot;,
+      &quot;target&quot;: &quot;110%&quot;,
+      &quot;status&quot;: &quot;warn&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Monthly churn&quot;,
+      &quot;values&quot;: [
+        1.6,
+        1.7,
+        2.2,
+        2.9,
+        3.1
+      ],
+      &quot;now&quot;: &quot;3.1%&quot;,
+      &quot;target&quot;: &quot;1.5%&quot;,
+      &quot;status&quot;: &quot;bad&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Burn multiple&quot;,
+      &quot;values&quot;: [
+        2.1,
+        1.9,
+        1.7,
+        1.5,
+        1.4
+      ],
+      &quot;now&quot;: &quot;1.4×&quot;,
+      &quot;target&quot;: &quot;1.5×&quot;,
+      &quot;status&quot;: &quot;good&quot;
+    }
+  ]
+}</code></pre></div></div></details></article></div></section></article>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><p>Generated by <code>scripts/gallery.py</code>. Rebuild after changing a style guide or viz.py.</p><div><strong>Sources</strong><ul><li>Example data only.</li></ul></div></div></footer>
+<script>
+(()=>{
+  const doc=document.documentElement;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* theme toggle */
+  const tbtn=document.querySelector('.theme-toggle');
+  if(tbtn)tbtn.addEventListener('click',()=>{
+    const cur=doc.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    const next=cur==='dark'?'light':'dark';
+    doc.setAttribute('data-theme',next);
+    try{localStorage.setItem('doc-theme',next)}catch(e){}
+  });
+
+  /* progress bar + topbar state */
+  const bar=document.querySelector('.progress'),top=document.querySelector('.topbar');
+  let ticking=false;
+  const onScroll=()=>{ticking=false;const h=doc.scrollHeight-innerHeight;const p=h>0?scrollY/h:0;
+    if(bar)bar.style.transform='scaleX('+p.toFixed(4)+')';if(top)top.classList.toggle('is-scrolled',scrollY>innerHeight*.6)};
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+
+  /* split hero headline into words (accessible: full text kept for AT) */
+  document.querySelectorAll('[data-split]').forEach(el=>{
+    if(reduce)return;
+    const full=el.textContent.replace(/\s+/g,' ').trim();
+    let i=0;
+    const wrapWords=node=>{
+      const frag=document.createDocumentFragment();
+      node.childNodes.forEach(n=>{
+        if(n.nodeType===3){
+          n.textContent.split(/(\s+)/).forEach(part=>{
+            if(!part)return;
+            if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(' '));return}
+            const w=document.createElement('span');w.className='w';
+            const s=document.createElement('span');s.textContent=part;s.style.setProperty('--i',i++);
+            w.appendChild(s);frag.appendChild(w);
+          });
+        }else if(n.nodeType===1&&n.tagName!=='A'){
+          const c=n.cloneNode(false);c.appendChild(wrapWords(n));frag.appendChild(c);
+        }else frag.appendChild(n.cloneNode(true));
+      });
+      return frag;
+    };
+    const vis=document.createElement('span');vis.setAttribute('aria-hidden','true');vis.appendChild(wrapWords(el));
+    const sr=document.createElement('span');sr.className='sr-only';sr.textContent=full;
+    el.textContent='';el.append(sr,vis);el.classList.add('split');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('is-in')));
+  });
+
+  /* count-up: the final value is already in the HTML */
+  const countUp=el=>{
+    const final=el.textContent;const m=final.match(/^(\D*?)(\d[\d,]*\.?\d*)(.*)$/s);
+    if(!m||reduce)return;
+    const [,pre,num,post]=m;const target=parseFloat(num.replace(/,/g,''));
+    const dec=(num.split('.')[1]||'').length;const comma=num.includes(',');
+    const t0=performance.now(),dur=1100;
+    const fmt=v=>{let s=v.toFixed(dec);if(comma)s=Number(s).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});return pre+s+post};
+    const step=t=>{const k=Math.min(1,(t-t0)/dur);const e=1-Math.pow(1-k,4);el.textContent=fmt(target*e);if(k<1)requestAnimationFrame(step);else el.textContent=final};
+    requestAnimationFrame(step);
+  };
+
+  /* reveal on view (once) */
+  const targets=document.querySelectorAll('[data-reveal],.figure,.journey');
+  const show=el=>{el.classList.add('is-in');el.querySelectorAll('[data-count]').forEach(countUp)};
+  if(reduce||!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('is-in'))}
+  else{
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px',threshold:.08});
+    targets.forEach(el=>io.observe(el));
+  }
+  document.querySelectorAll('.journey li').forEach((li,i)=>li.style.setProperty('--i',i));
+
+  /* scrollspy */
+  const links=[...document.querySelectorAll('.toc a[href^="#"]')];
+  if(links.length&&'IntersectionObserver' in window){
+    const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+    const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));const a=map.get(e.target.id);if(a)a.setAttribute('aria-current','true')}}),{rootMargin:'-35% 0px -60% 0px'});
+    map.forEach((_,id)=>{const s=document.getElementById(id);if(s)spy.observe(s)});
+  }
+
+  /* copy buttons */
+  document.querySelectorAll('.code').forEach(block=>{
+    const btn=block.querySelector('.copy'),pre=block.querySelector('pre');if(!btn||!pre)return;
+    btn.addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(pre.innerText);btn.textContent='Copied'}catch(e){btn.textContent='Select and copy'}
+      setTimeout(()=>btn.textContent='Copy',1600);
+    });
+  });
+
+  /* tabs (audience switcher) */
+  document.querySelectorAll('[data-tabs]').forEach(group=>{
+    const tabs=[...group.querySelectorAll('[role="tab"]')];
+    const select=(t,init)=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+      const p=document.getElementById(x.getAttribute('aria-controls'));if(p){p.hidden=!on;if(on&&!init)p.querySelectorAll('[data-reveal],.figure').forEach(show)}})};
+    select(tabs.find(t=>t.getAttribute('aria-selected')==='true')||tabs[0],true);
+    tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(t));
+      t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();select(n)}})});
+  });
+
+  /* print: open folds and show every panel */
+  let opened=[];
+  addEventListener('beforeprint',()=>{opened=[...document.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true);document.querySelectorAll('[data-reveal],.figure,.journey').forEach(el=>el.classList.add('is-in'))});
+  addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false)});
+})();
+</script>
+<script>
+(()=>{
+  const root=document.documentElement,btns=[...document.querySelectorAll('[data-set-style]')],note=document.querySelector('.style-note');
+  const set=id=>{root.setAttribute('data-style',id);btns.forEach(b=>b.setAttribute('aria-checked',b.dataset.setStyle===id));
+    const b=btns.find(b=>b.dataset.setStyle===id);if(note&&b)note.textContent=b.textContent+': '+b.title;try{localStorage.setItem('viz-style',id)}catch(e){}};
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.setStyle)));
+  set(root.getAttribute('data-style')||btns[0].dataset.setStyle);
+})();
+</script>
+</body>
+</html>
