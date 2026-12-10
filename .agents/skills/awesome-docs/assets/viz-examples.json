@@ -1,0 +1,1308 @@
+[
+  {
+    "type": "flowchart",
+    "id": "ex-flow",
+    "group": "Flows & processes",
+    "bestFor": "Engineering, ops, product: any process with decisions",
+    "title": "Refund request flow",
+    "desc": "A refund request is checked for amount. Under 100 dollars it is approved automatically; otherwise a manager reviews it and either approves or rejects it. Approved refunds are paid by Stripe.",
+    "caption": "**Most refunds never reach a person.** Only requests over $100 wait for a manager.",
+    "source": "Example data",
+    "nodes": [
+      {
+        "id": "start",
+        "label": "Refund requested",
+        "shape": "terminal",
+        "row": 0,
+        "col": 0
+      },
+      {
+        "id": "amt",
+        "label": "Amount\nover $100?",
+        "shape": "decision",
+        "row": 0,
+        "col": 1
+      },
+      {
+        "id": "auto",
+        "label": "Auto-approve",
+        "sub": "rules engine",
+        "row": 0,
+        "col": 2,
+        "key": true
+      },
+      {
+        "id": "review",
+        "label": "Manager review",
+        "sub": "SLA 4 h",
+        "row": 1,
+        "col": 1
+      },
+      {
+        "id": "ok",
+        "label": "Approved?",
+        "shape": "decision",
+        "row": 2,
+        "col": 1
+      },
+      {
+        "id": "reject",
+        "label": "Reject + notify",
+        "row": 2,
+        "col": 0
+      },
+      {
+        "id": "pay",
+        "label": "Pay out",
+        "sub": "stripe.refunds",
+        "shape": "io",
+        "row": 1,
+        "col": 3
+      },
+      {
+        "id": "done",
+        "label": "Done",
+        "shape": "terminal",
+        "row": 2,
+        "col": 3
+      }
+    ],
+    "edges": [
+      {
+        "from": "start",
+        "to": "amt"
+      },
+      {
+        "from": "amt",
+        "to": "auto",
+        "label": "No",
+        "active": true
+      },
+      {
+        "from": "amt",
+        "to": "review",
+        "label": "Yes"
+      },
+      {
+        "from": "review",
+        "to": "ok"
+      },
+      {
+        "from": "ok",
+        "to": "reject",
+        "label": "No"
+      },
+      {
+        "from": "ok",
+        "to": "pay",
+        "label": "Yes",
+        "fromSide": "right",
+        "toSide": "left"
+      },
+      {
+        "from": "auto",
+        "to": "pay",
+        "active": true
+      },
+      {
+        "from": "pay",
+        "to": "done"
+      }
+    ]
+  },
+  {
+    "type": "swimlane",
+    "id": "ex-swim",
+    "group": "Flows & processes",
+    "bestFor": "Product, ops, onboarding: who does what, across teams",
+    "title": "Release process across teams",
+    "desc": "Engineering opens a pull request, QA tests it on staging, product approves the release note, and ops deploys to production and monitors it.",
+    "caption": "**Three hand-offs, one owner each.** The QA lane is where releases wait longest.",
+    "source": "Example data",
+    "lanes": [
+      "Engineering",
+      "QA",
+      "Product",
+      "Ops"
+    ],
+    "nodes": [
+      {
+        "id": "pr",
+        "label": "Open PR",
+        "lane": "Engineering",
+        "col": 0
+      },
+      {
+        "id": "ci",
+        "label": "CI green",
+        "lane": "Engineering",
+        "col": 1
+      },
+      {
+        "id": "stg",
+        "label": "Test on staging",
+        "sub": "avg 1.5 days",
+        "lane": "QA",
+        "col": 2,
+        "key": true
+      },
+      {
+        "id": "note",
+        "label": "Approve notes",
+        "lane": "Product",
+        "col": 3
+      },
+      {
+        "id": "dep",
+        "label": "Deploy",
+        "lane": "Ops",
+        "col": 3
+      },
+      {
+        "id": "mon",
+        "label": "Monitor 24 h",
+        "lane": "Ops",
+        "col": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "pr",
+        "to": "ci"
+      },
+      {
+        "from": "ci",
+        "to": "stg"
+      },
+      {
+        "from": "stg",
+        "to": "note"
+      },
+      {
+        "from": "note",
+        "to": "dep"
+      },
+      {
+        "from": "dep",
+        "to": "mon",
+        "active": true
+      }
+    ],
+    "cell": [
+      168,
+      92
+    ]
+  },
+  {
+    "type": "flowchart",
+    "id": "ex-state",
+    "group": "Flows & processes",
+    "bestFor": "Engineering, product: lifecycle of an order, ticket or account",
+    "title": "Order states",
+    "desc": "An order starts as draft, becomes placed, then paid, then shipped. A placed order can be cancelled; a paid order can be refunded.",
+    "caption": "**Five states, two exits.** Only paid orders can be refunded.",
+    "source": "Example data",
+    "cell": [
+      170,
+      104
+    ],
+    "nodes": [
+      {
+        "id": "s",
+        "shape": "start",
+        "row": 0,
+        "col": 0
+      },
+      {
+        "id": "draft",
+        "label": "Draft",
+        "shape": "state",
+        "row": 0,
+        "col": 1
+      },
+      {
+        "id": "placed",
+        "label": "Placed",
+        "shape": "state",
+        "row": 0,
+        "col": 2
+      },
+      {
+        "id": "paid",
+        "label": "Paid",
+        "shape": "state",
+        "row": 0,
+        "col": 3,
+        "key": true
+      },
+      {
+        "id": "shipped",
+        "label": "Shipped",
+        "shape": "state",
+        "row": 0,
+        "col": 4
+      },
+      {
+        "id": "cancel",
+        "label": "Cancelled",
+        "shape": "state",
+        "row": 1,
+        "col": 2,
+        "muted": true
+      },
+      {
+        "id": "refund",
+        "label": "Refunded",
+        "shape": "state",
+        "row": 1,
+        "col": 3,
+        "muted": true
+      },
+      {
+        "id": "e",
+        "shape": "end",
+        "row": 1,
+        "col": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "s",
+        "to": "draft"
+      },
+      {
+        "from": "draft",
+        "to": "placed",
+        "label": "submit"
+      },
+      {
+        "from": "placed",
+        "to": "paid",
+        "label": "charge",
+        "active": true
+      },
+      {
+        "from": "paid",
+        "to": "shipped",
+        "label": "ship"
+      },
+      {
+        "from": "placed",
+        "to": "cancel",
+        "label": "cancel",
+        "dashed": true
+      },
+      {
+        "from": "paid",
+        "to": "refund",
+        "label": "refund",
+        "dashed": true
+      },
+      {
+        "from": "shipped",
+        "to": "e"
+      }
+    ]
+  },
+  {
+    "type": "architecture",
+    "id": "ex-arch",
+    "group": "Systems",
+    "bestFor": "Architects, engineering, CTO: what talks to what",
+    "title": "Search architecture",
+    "desc": "The web app and mobile app call the API. The API writes to Postgres and reads search results from the search index. A change stream from Postgres keeps the index current. Stripe is an external service.",
+    "caption": "**Only the highlighted path is new.** Writes are unchanged, so rollback means switching reads back.",
+    "source": "Example data",
+    "cell": [
+      196,
+      108
+    ],
+    "groups": [
+      {
+        "label": "Clients",
+        "nodes": [
+          "web",
+          "mobile"
+        ]
+      },
+      {
+        "label": "Our cloud · eu-west-1",
+        "nodes": [
+          "api",
+          "pg",
+          "idx",
+          "worker"
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "id": "web",
+        "label": "Web app",
+        "sub": "Next.js",
+        "row": 0,
+        "col": 0
+      },
+      {
+        "id": "mobile",
+        "label": "Mobile app",
+        "sub": "Expo",
+        "row": 1,
+        "col": 0
+      },
+      {
+        "id": "api",
+        "label": "API",
+        "sub": "api/search",
+        "row": 0,
+        "col": 1
+      },
+      {
+        "id": "pg",
+        "label": "Postgres",
+        "sub": "orders, catalogue",
+        "shape": "data",
+        "row": 1,
+        "col": 1
+      },
+      {
+        "id": "idx",
+        "label": "Search index",
+        "sub": "new",
+        "shape": "data",
+        "row": 0,
+        "col": 2,
+        "key": true
+      },
+      {
+        "id": "worker",
+        "label": "Sync worker",
+        "sub": "change stream",
+        "row": 1,
+        "col": 2,
+        "key": true
+      },
+      {
+        "id": "stripe",
+        "label": "Stripe",
+        "sub": "external",
+        "shape": "ext",
+        "row": 1,
+        "col": 3
+      }
+    ],
+    "edges": [
+      {
+        "from": "web",
+        "to": "api"
+      },
+      {
+        "from": "mobile",
+        "to": "api",
+        "fromSide": "right",
+        "toSide": "left"
+      },
+      {
+        "from": "api",
+        "to": "pg",
+        "label": "writes"
+      },
+      {
+        "from": "api",
+        "to": "idx",
+        "label": "reads",
+        "active": true
+      },
+      {
+        "from": "pg",
+        "to": "worker",
+        "label": "changes",
+        "active": true
+      },
+      {
+        "from": "worker",
+        "to": "idx",
+        "active": true,
+        "fromSide": "top",
+        "toSide": "bottom"
+      },
+      {
+        "from": "worker",
+        "to": "stripe",
+        "dashed": true,
+        "muted": true
+      }
+    ]
+  },
+  {
+    "type": "architecture",
+    "id": "ex-trust",
+    "group": "Systems",
+    "bestFor": "Security, compliance, legal: where data goes and who can see it",
+    "title": "Customer data flow and trust boundaries",
+    "desc": "Customer personal data enters through the browser, passes the API gateway into the private network, and is stored encrypted in Postgres. Analytics only receives pseudonymised events.",
+    "caption": "**Personal data never leaves the private boundary.** Analytics receives only pseudonymised IDs.",
+    "source": "Example data",
+    "cell": [
+      178,
+      106
+    ],
+    "groups": [
+      {
+        "label": "Private network · PII allowed",
+        "kind": "boundary",
+        "nodes": [
+          "svc",
+          "db",
+          "kms"
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "id": "user",
+        "label": "Customer browser",
+        "sub": "untrusted",
+        "shape": "ext",
+        "row": 0,
+        "col": 0
+      },
+      {
+        "id": "gw",
+        "label": "API gateway",
+        "sub": "TLS 1.3, WAF",
+        "row": 0,
+        "col": 1
+      },
+      {
+        "id": "svc",
+        "label": "Account service",
+        "sub": "PII: name, email",
+        "row": 0,
+        "col": 2,
+        "key": true
+      },
+      {
+        "id": "db",
+        "label": "Postgres",
+        "sub": "AES-256 at rest",
+        "shape": "data",
+        "row": 1,
+        "col": 2
+      },
+      {
+        "id": "kms",
+        "label": "KMS",
+        "sub": "keys",
+        "row": 1,
+        "col": 3
+      },
+      {
+        "id": "ana",
+        "label": "Analytics",
+        "sub": "pseudonymised",
+        "shape": "ext",
+        "row": 0,
+        "col": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "user",
+        "to": "gw",
+        "label": "HTTPS"
+      },
+      {
+        "from": "gw",
+        "to": "svc",
+        "label": "mTLS",
+        "active": true
+      },
+      {
+        "from": "svc",
+        "to": "db"
+      },
+      {
+        "from": "db",
+        "to": "kms",
+        "dashed": true
+      },
+      {
+        "from": "svc",
+        "to": "ana",
+        "label": "hashed id only",
+        "fromSide": "right",
+        "toSide": "left",
+        "dashed": true
+      }
+    ]
+  },
+  {
+    "type": "sequence",
+    "id": "ex-seq",
+    "group": "Systems",
+    "bestFor": "Engineering, architects, security: the order of calls in one flow",
+    "title": "Checkout sequence",
+    "desc": "The browser posts checkout to the API, which creates a payment intent with Stripe, stores the order, and returns a client secret. Stripe later sends a webhook that marks the order paid.",
+    "caption": "**The order is only marked paid by the webhook**, never by the browser.",
+    "source": "Example data",
+    "numbered": true,
+    "actors": [
+      {
+        "id": "b",
+        "label": "Browser"
+      },
+      {
+        "id": "api",
+        "label": "API",
+        "sub": "checkout.ts",
+        "key": true
+      },
+      {
+        "id": "db",
+        "label": "Postgres"
+      },
+      {
+        "id": "st",
+        "label": "Stripe",
+        "sub": "external"
+      }
+    ],
+    "messages": [
+      {
+        "from": "b",
+        "to": "api",
+        "label": "POST /checkout"
+      },
+      {
+        "from": "api",
+        "to": "st",
+        "label": "create PaymentIntent",
+        "key": true
+      },
+      {
+        "from": "st",
+        "to": "api",
+        "label": "client_secret",
+        "kind": "return"
+      },
+      {
+        "from": "api",
+        "to": "db",
+        "label": "insert order (pending)"
+      },
+      {
+        "from": "api",
+        "to": "b",
+        "label": "200 + client_secret",
+        "kind": "return"
+      },
+      {
+        "kind": "note",
+        "over": [
+          "b",
+          "st"
+        ],
+        "label": "Customer confirms the card in Stripe's form"
+      },
+      {
+        "from": "st",
+        "to": "api",
+        "label": "webhook: payment_succeeded",
+        "kind": "async",
+        "key": true
+      },
+      {
+        "from": "api",
+        "to": "api",
+        "label": "verify signature"
+      },
+      {
+        "from": "api",
+        "to": "db",
+        "label": "update order (paid)"
+      }
+    ]
+  },
+  {
+    "type": "arcs",
+    "id": "ex-arcs",
+    "group": "Systems",
+    "bestFor": "Exec, product, customers: who talks to whom, at a glance",
+    "title": "Agents messaging across machines",
+    "desc": "Three agents on a laptop and two on a cloud server send messages to each other directly. The planner sends work to the builder on the cloud server.",
+    "caption": "**Agents talk directly, across machines.** No copy-pasting between chats.",
+    "source": "Example data",
+    "panels": [
+      {
+        "label": "Laptop",
+        "nodes": [
+          "plan",
+          "rev",
+          "doc"
+        ]
+      },
+      {
+        "label": "Cloud server",
+        "nodes": [
+          "build",
+          "test"
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "id": "plan",
+        "label": "Planner",
+        "key": true
+      },
+      {
+        "id": "rev",
+        "label": "Reviewer"
+      },
+      {
+        "id": "doc",
+        "label": "Writer"
+      },
+      {
+        "id": "build",
+        "label": "Builder",
+        "sub": "gpu box"
+      },
+      {
+        "id": "test",
+        "label": "Tester"
+      }
+    ],
+    "arcs": [
+      {
+        "from": "plan",
+        "to": "build",
+        "label": "task",
+        "key": true
+      },
+      {
+        "from": "build",
+        "to": "rev",
+        "label": "diff"
+      },
+      {
+        "from": "rev",
+        "to": "plan"
+      },
+      {
+        "from": "build",
+        "to": "test"
+      }
+    ]
+  },
+  {
+    "type": "route",
+    "id": "ex-route",
+    "group": "Plans & journeys",
+    "bestFor": "Exec, product, onboarding: steps of a plan and where we are now",
+    "title": "Migration route",
+    "desc": "Five stages: shadow index done, five percent of traffic done, half of traffic in progress, all traffic next, and downsizing the database last.",
+    "caption": "**Two stages done, the third in progress.** Every stage can be reversed.",
+    "source": "Example data",
+    "stops": [
+      {
+        "label": "Shadow index",
+        "sub": "week 1",
+        "status": "done"
+      },
+      {
+        "label": "5% of searches",
+        "sub": "week 3",
+        "status": "done"
+      },
+      {
+        "label": "50% of searches",
+        "sub": "week 4",
+        "status": "now"
+      },
+      {
+        "label": "All searches",
+        "sub": "week 5"
+      },
+      {
+        "label": "Downsize DB",
+        "sub": "week 6"
+      }
+    ]
+  },
+  {
+    "type": "gantt",
+    "id": "ex-gantt",
+    "group": "Plans & journeys",
+    "bestFor": "Product, exec, board: what happens when, and what is late",
+    "title": "Q1 roadmap",
+    "desc": "Search index work runs weeks 1 to 4, mobile offline mode weeks 2 to 7, SSO weeks 5 to 8, with a launch milestone in week 6. Today is in week 4.",
+    "caption": "**SSO starts after search finishes**, so the two never compete for the platform team.",
+    "source": "Example data",
+    "scale": [
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "W7",
+      "W8"
+    ],
+    "today": 3.5,
+    "tasks": [
+      {
+        "group": "Platform"
+      },
+      {
+        "label": "Search index",
+        "start": 0,
+        "end": 4,
+        "status": "now"
+      },
+      {
+        "label": "SSO (SAML)",
+        "start": 4,
+        "end": 8,
+        "status": "next"
+      },
+      {
+        "group": "Mobile"
+      },
+      {
+        "label": "Offline mode",
+        "start": 1,
+        "end": 7,
+        "status": "risk",
+        "note": "2 weeks late"
+      },
+      {
+        "label": "Public launch",
+        "at": 6,
+        "note": "Launch"
+      }
+    ]
+  },
+  {
+    "type": "tree",
+    "id": "ex-tree",
+    "group": "Plans & journeys",
+    "bestFor": "Onboarding, product, architects: how a system or goal breaks down",
+    "title": "Goal breakdown",
+    "desc": "The goal of activation at 55 percent breaks into faster setup, team invites and first report, each with two initiatives.",
+    "caption": "**Invites carry the most weight**: two of the six initiatives sit under them.",
+    "source": "Example data",
+    "root": {
+      "label": "Activation 41% → 55%",
+      "children": [
+        {
+          "label": "Faster setup",
+          "children": [
+            {
+              "label": "Import from CSV"
+            },
+            {
+              "label": "Sample workspace"
+            }
+          ]
+        },
+        {
+          "label": "Team invites",
+          "key": true,
+          "children": [
+            {
+              "label": "One-click invite"
+            },
+            {
+              "label": "Slack invite bot"
+            }
+          ]
+        },
+        {
+          "label": "First report",
+          "children": [
+            {
+              "label": "Report templates"
+            },
+            {
+              "label": "Weekly email",
+              "muted": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "line",
+    "id": "ex-line",
+    "group": "Charts",
+    "bestFor": "Board, exec, data: a trend against a target, with the cause marked",
+    "title": "Monthly churn",
+    "desc": "Monthly churn rose from 1.6 percent in May to 3.1 percent in November after the pricing change in August, while the benchmark stayed near 1.8 percent.",
+    "caption": "**Churn doubled after the August pricing change** and is now 1.5 points above target.",
+    "source": "Example data",
+    "format": {
+      "suffix": "%",
+      "decimals": 1
+    },
+    "x": [
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov"
+    ],
+    "series": [
+      {
+        "name": "Our churn",
+        "values": [
+          1.6,
+          1.5,
+          1.7,
+          2.2,
+          2.6,
+          2.9,
+          3.1
+        ],
+        "key": true,
+        "area": true
+      },
+      {
+        "name": "Benchmark",
+        "values": [
+          1.9,
+          1.8,
+          1.8,
+          1.9,
+          1.8,
+          1.7,
+          1.8
+        ]
+      }
+    ],
+    "target": {
+      "value": 1.5,
+      "label": "Target 1.5%"
+    },
+    "annotations": [
+      {
+        "x": "Aug",
+        "text": "Pricing change"
+      }
+    ]
+  },
+  {
+    "type": "bar",
+    "id": "ex-bar",
+    "group": "Charts",
+    "bestFor": "Everyone: compare a few values, highlight the one that matters",
+    "title": "Search time by month",
+    "desc": "95th percentile search time rose every month from 0.9 seconds in July to 2.4 seconds in November, above the 1 second target.",
+    "caption": "**Search has missed its target every month since August.**",
+    "source": "Example data",
+    "format": {
+      "suffix": " s",
+      "decimals": 1
+    },
+    "x": [
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov"
+    ],
+    "values": [
+      0.9,
+      1.2,
+      1.6,
+      2.1,
+      2.4
+    ],
+    "highlight": [
+      4
+    ],
+    "target": {
+      "value": 1,
+      "label": "Target 1 s"
+    }
+  },
+  {
+    "type": "hbar",
+    "id": "ex-hbar",
+    "group": "Charts",
+    "bestFor": "Product, support, sales: ranked reasons or segments",
+    "title": "Top support ticket reasons",
+    "desc": "Double charges are the top reason with 412 tickets, followed by login problems, export errors, slow search and invoice questions.",
+    "caption": "**One bug causes a third of all tickets.** Fixing double charges removes 412 a month.",
+    "source": "Example data",
+    "items": [
+      {
+        "label": "Double charge",
+        "value": 412,
+        "key": true
+      },
+      {
+        "label": "Can't log in",
+        "value": 268
+      },
+      {
+        "label": "Export fails",
+        "value": 190
+      },
+      {
+        "label": "Search is slow",
+        "value": 155
+      },
+      {
+        "label": "Invoice question",
+        "value": 96
+      }
+    ]
+  },
+  {
+    "type": "stacked",
+    "id": "ex-stacked",
+    "group": "Charts",
+    "bestFor": "Board, finance, product: how a total is made up, over time",
+    "title": "Revenue mix",
+    "desc": "Quarterly revenue by plan. Enterprise grew from 30 to 52 percent of revenue over four quarters.",
+    "caption": "**Enterprise is now half of revenue**, up from under a third a year ago.",
+    "source": "Example data",
+    "percent": true,
+    "x": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ],
+    "series": [
+      {
+        "name": "Enterprise",
+        "values": [
+          30,
+          38,
+          45,
+          52
+        ]
+      },
+      {
+        "name": "Team",
+        "values": [
+          45,
+          42,
+          38,
+          34
+        ]
+      },
+      {
+        "name": "Starter",
+        "values": [
+          25,
+          20,
+          17,
+          14
+        ]
+      }
+    ]
+  },
+  {
+    "type": "waterfall",
+    "id": "ex-waterfall",
+    "group": "Charts",
+    "bestFor": "Finance, exec: how we get from one number to another",
+    "title": "Monthly infrastructure cost bridge",
+    "desc": "Monthly cost falls from 41 thousand dollars to 17 thousand: minus 25 for downsizing the database, plus 8 for the search index, minus 7 for caching.",
+    "caption": "**Net saving of $24k a month**, even after paying for the new search index.",
+    "source": "Example data",
+    "good": "down",
+    "format": {
+      "prefix": "$",
+      "suffix": "k"
+    },
+    "steps": [
+      {
+        "label": "Today",
+        "value": 41,
+        "type": "total"
+      },
+      {
+        "label": "Smaller\ndatabase",
+        "value": -25
+      },
+      {
+        "label": "Search\nindex",
+        "value": 8
+      },
+      {
+        "label": "Caching",
+        "value": -7
+      },
+      {
+        "label": "After",
+        "type": "total"
+      }
+    ]
+  },
+  {
+    "type": "funnel",
+    "id": "ex-funnel",
+    "group": "Charts",
+    "bestFor": "Product, growth, sales: where people drop off",
+    "title": "Activation funnel",
+    "desc": "Of 10,000 sign-ups, 7,400 finish setup, 3,100 invite a teammate, and 2,600 create a first report.",
+    "caption": "**The invite step loses 58% of teams**: the biggest leak by far.",
+    "source": "Example data",
+    "format": {
+      "decimals": 0
+    },
+    "stages": [
+      {
+        "label": "Signed up",
+        "value": 10000
+      },
+      {
+        "label": "Finished setup",
+        "value": 7400
+      },
+      {
+        "label": "Invited a teammate",
+        "value": 3100,
+        "leak": true
+      },
+      {
+        "label": "First report",
+        "value": 2600
+      }
+    ]
+  },
+  {
+    "type": "rings",
+    "id": "ex-rings",
+    "group": "Charts",
+    "bestFor": "Exec, board, product: progress toward goals",
+    "title": "Quarter goals",
+    "desc": "Revenue goal 82 percent complete, hiring 60 percent, uptime 99.95 percent of the 99.9 target.",
+    "caption": "**Two of three goals on track.** Hiring is behind the 75% mark expected at this point.",
+    "source": "Example data",
+    "items": [
+      {
+        "label": "Revenue goal",
+        "value": 82,
+        "target": 75,
+        "status": "good"
+      },
+      {
+        "label": "Hiring plan",
+        "value": 60,
+        "target": 75,
+        "status": "bad"
+      },
+      {
+        "label": "Uptime\n(99.9% target)",
+        "value": 100,
+        "display": "99.95%",
+        "status": "good"
+      }
+    ]
+  },
+  {
+    "type": "heatmap",
+    "id": "ex-heat",
+    "group": "Charts",
+    "bestFor": "Board, product, data: retention cohorts, usage by day and hour",
+    "title": "Retention by signup cohort",
+    "desc": "Share of each monthly cohort still active after one to six months. The September cohort retains best, at 71 percent after three months.",
+    "caption": "**Cohorts since September keep 10 points more users** at month three.",
+    "source": "Example data",
+    "format": {
+      "suffix": "%"
+    },
+    "cols": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6"
+    ],
+    "rows": [
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov"
+    ],
+    "values": [
+      [
+        88,
+        70,
+        61,
+        57,
+        54,
+        52
+      ],
+      [
+        86,
+        69,
+        60,
+        55,
+        53,
+        null
+      ],
+      [
+        87,
+        71,
+        62,
+        58,
+        null,
+        null
+      ],
+      [
+        92,
+        79,
+        71,
+        null,
+        null,
+        null
+      ],
+      [
+        93,
+        80,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        94,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ],
+    "min": 40,
+    "max": 100
+  },
+  {
+    "type": "quadrant",
+    "id": "ex-quad",
+    "group": "Charts",
+    "bestFor": "Exec, product, architects: prioritise options by two criteria",
+    "title": "Impact versus effort",
+    "desc": "Five initiatives placed by effort and impact. One-click invite is high impact and low effort.",
+    "caption": "**One-click invite is the clear first move**: highest impact for the least effort.",
+    "source": "Example data",
+    "xAxis": {
+      "label": "Effort",
+      "low": "Days",
+      "high": "Quarters"
+    },
+    "yAxis": {
+      "label": "Impact"
+    },
+    "quadrants": [
+      "Quick wins",
+      "Big bets",
+      "Fill-ins",
+      "Avoid"
+    ],
+    "hot": "tl",
+    "points": [
+      {
+        "label": "One-click invite",
+        "x": 2,
+        "y": 8.5,
+        "key": true
+      },
+      {
+        "label": "SSO",
+        "x": 7.5,
+        "y": 7.5
+      },
+      {
+        "label": "Dark mode",
+        "x": 2.5,
+        "y": 3
+      },
+      {
+        "label": "Rewrite billing",
+        "x": 9,
+        "y": 3.5
+      },
+      {
+        "label": "CSV import",
+        "x": 4,
+        "y": 6
+      }
+    ]
+  },
+  {
+    "type": "scorecard",
+    "id": "ex-score",
+    "group": "Charts",
+    "bestFor": "Board, exec, QBRs: many metrics, trend and status at once",
+    "title": "Q4 scorecard",
+    "source": "Example data",
+    "rows": [
+      {
+        "label": "ARR",
+        "values": [
+          3.1,
+          3.3,
+          3.6,
+          3.9,
+          4.2
+        ],
+        "now": "$4.2M",
+        "target": "$4.0M",
+        "status": "good"
+      },
+      {
+        "label": "Net retention",
+        "values": [
+          112,
+          110,
+          108,
+          107,
+          105
+        ],
+        "now": "105%",
+        "target": "110%",
+        "status": "warn"
+      },
+      {
+        "label": "Monthly churn",
+        "values": [
+          1.6,
+          1.7,
+          2.2,
+          2.9,
+          3.1
+        ],
+        "now": "3.1%",
+        "target": "1.5%",
+        "status": "bad"
+      },
+      {
+        "label": "Burn multiple",
+        "values": [
+          2.1,
+          1.9,
+          1.7,
+          1.5,
+          1.4
+        ],
+        "now": "1.4×",
+        "target": "1.5×",
+        "status": "good"
+      }
+    ]
+  }
+]
