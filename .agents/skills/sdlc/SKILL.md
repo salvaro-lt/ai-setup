@@ -10,7 +10,7 @@ description: >-
 # SDLC
 
 Take one feature from a vague request to a merged PR in five phases, and on to
-production where the repository gives agents standing delivery authority. Write
+production where `full-send`'s "What gives you this authority" section allows it. Write
 the phase artifacts to `.sdlc/<name>/` and use them to resume the work.
 
 Phase 1 is the only one where you talk to the user. After the user confirms
@@ -76,8 +76,8 @@ Goal: no open question remains that would change the result.
      third-party sandboxes. Check that they work, don't just ask about them.
    - **Risky actions:** migrations, feature flags, config outside the repo,
      anything that touches shared or production systems. Get a yes or no
-     for each one that the repository's standing delivery authority does not
-     already cover.
+     for each one that the standing delivery authority on the repository's
+     default branch does not already cover.
    - **Fallbacks:** if a criterion can't be proven here, agree on what
      counts as enough proof before merge, such as a fake or a recorded
      fixture. Record any post-merge checks as follow-up.
@@ -236,7 +236,7 @@ rule to failures found during review or CI.
 ## Phase 5: Ship (alone)
 
 Use the `full-send` skill to take the branch to a merged PR, and through its
-"Release" section when the repository gives standing delivery authority. Running
+"Release" section when its "What gives you this authority" section allows that. Running
 `sdlc` gives the same permission as "full send". If the user asked you to stop
 before merging or a proof, review, or merge gate remains blocked, use
 `full-stop` instead. The review and evidence rules below apply in either
@@ -403,6 +403,7 @@ the final report. This overrides "Asking the user" in `full-send`.
   your memory disagree, trust the artifact.
 - Any UI work, in any phase or outside `sdlc`, uses the `impeccable` skill.
 - Any test work, in any phase, follows the `testing` skill. If the repository
-  ships its own testing skill, use that one wherever this file says `testing`.
+  ships its own skill for a subject this file names (`testing`, `auth`, `postgres`,
+  `impeccable`), use that one instead. Skip one that does not apply to its stack.
 - Keep scope to `INTAKE.md`. If you find something unrelated, note it in the
   final report. Do not fix it.

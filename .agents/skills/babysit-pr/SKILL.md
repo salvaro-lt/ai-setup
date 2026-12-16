@@ -112,9 +112,9 @@ user, and ask before closing the PR unless closure was explicitly authorized.
 
 If nothing has changed, stay quiet rather than posting filler comments. Stop
 when `pr-wait` exits 0, or in T3 Code when the merge gate passes on the latest
-head. Merge only when the user requested it, or when the repository's `AGENTS.md`
-or `CLAUDE.md` gives agents standing delivery authority (then continue with the
-`full-send` skill, from its merge gate); otherwise report that the PR is ready. Right before a merge, run `git fetch` and
+head. Merge only when the user requested it, or when `full-send`'s "What gives you
+this authority" section allows it and nobody asked you to stop before the merge
+(then continue from its merge gate). Otherwise report that the PR is ready. Right before a merge, run `git fetch` and
 check the PR again. Never merge when it is BEHIND or DIRTY, or when base commits
 that landed after the last green run touch this PR's files. Rebase, push, and
 wait for green again.

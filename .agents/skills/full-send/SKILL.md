@@ -25,7 +25,8 @@ Either source gives you permission to:
 - Merge the PR once the merge gate passes.
 - Force-push the PR's own branch after a rebase. Record the observed PR head SHA before rebasing and use
   `--force-with-lease=refs/heads/<branch>:<observed-sha>`; never use an implicit lease.
-- Use the test methods that Proof needs, without asking first.
+- With a "full send" request only: use the test methods that Proof needs, without
+  asking first. See "Testing permission".
 
 ## Testing permission
 

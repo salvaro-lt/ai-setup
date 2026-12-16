@@ -8,7 +8,8 @@ date_added: "2026-02-27"
 
 # Verification before completion
 
-No claim without evidence you have seen for the exact current content.
+No completion claim, commit, PR, merge, deploy or handoff without evidence you
+have seen for the exact current content.
 
 1. Name the command or observation that would prove the claim.
 2. Run it, or reuse an earlier result whose code, inputs and environment have not
@@ -30,4 +31,5 @@ No claim without evidence you have seen for the exact current content.
 | UI works | the running screen, used and looked at | mocked tests |
 | Live | the running version is this commit, health passes, and the changed behavior works there | merged, image built, deploy command accepted |
 
-Words like "should", "probably" and "seems to" mean step 2 has not happened yet.
+"Should", "probably" and "seems to", or a quick "Done!" without evidence, mean
+step 2 has not happened yet.

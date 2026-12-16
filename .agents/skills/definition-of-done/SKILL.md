@@ -34,7 +34,7 @@ path belongs to a stack area, also load that area's skill (`nextjs`,
 
 | Touches | Extra steps |
 | --- | --- |
-| Anything the user sees (`app/**`, `components/**`, `apps/**`, UI packages) | `impeccable` context step, `polish` and detector on the changed files; screenshots at desktop and phone widths, light and dark |
+| Anything the user sees (`app/**`, `components/**`, `apps/**`, UI packages) | the repository's own UI skills, or `impeccable` (context step, `polish`, detector) where it has none; screenshots at desktop and phone widths, light and dark |
 | A new user-facing string | it is in the language the repository requires; where there is a message catalog, every locale has the key |
 | A migration or schema change | it is additive, so the previous release still runs on the new schema; tested on existing rows in a disposable database. Otherwise rollback is impossible and the owner decides |
 | An API contract, route or generated client | the contract, generated files and every consumer are updated together, or the change is additive |
@@ -88,7 +88,7 @@ failures. List pre-existing ones separately and say they remain.
 - `docs/decisions.md`: one dated line for a decision or trap the next change
   will hit.
 
-Run the `docs-drift-check` skill when unsure which documents mention the
+Run the `docs-drift-check` skill, when installed, if unsure which documents mention the
 changed command, path or behaviour.
 
 ## 5. Verdict
@@ -108,12 +108,12 @@ End with:
 "Mergeable" needs every check passing or failing only as it does on the base,
 every marked row's steps done, and no open item in section 3.
 
-Mergeable is not done. Where the repository gives agents delivery authority, the
-work is done when the commit is live and checked: continue with `full-send`.
+Mergeable is not done. This skill only checks and reports; whoever is finishing
+the change continues with `full-send`, as far as its authority section allows.
 
 ## Guardrail: pre-push hook
 
-A repo with no hook and no CI job for its checks is a finding (see `retro`).
+A repo with no hook and no CI job for its checks is a finding.
 [scripts/pre-push](scripts/pre-push) is a template that runs the same checks
 before every push and **fails only on failures the base does not have**, so it
 works in repos with existing lint debt. Install it in the target repo:
