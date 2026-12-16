@@ -3,12 +3,14 @@ name: sdlc
 description: >-
   Use when the user says "sdlc", requests the full development lifecycle,
   or asks to take a feature, a repository-local ticket, or a GitHub issue
-  ("sdlc #123", "take the next issue") through implementation to a merged PR.
+  ("sdlc #123", "take the next issue") through implementation to a merged PR,
+  and to production where the repository lets agents release.
 ---
 
 # SDLC
 
-Take one feature from a vague request to a merged PR in five phases. Write
+Take one feature from a vague request to a merged PR in five phases, and on to
+production where the repository gives agents standing delivery authority. Write
 the phase artifacts to `.sdlc/<name>/` and use them to resume the work.
 
 Phase 1 is the only one where you talk to the user. After the user confirms
@@ -37,7 +39,8 @@ Use issue mode when a GitHub Project exists, `work_source: github` (legacy `bebr
 
    ```sh
    git fetch origin
-   git worktree add ../<repo>-<name> -b feature/<name> origin/develop
+   base=$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name)
+   git worktree add ../<repo>-<name> -b feature/<name> "origin/$base"
    ```
 
    In T3 Code, start the thread in worktree mode instead. Never work on the
@@ -73,7 +76,8 @@ Goal: no open question remains that would change the result.
      third-party sandboxes. Check that they work, don't just ask about them.
    - **Risky actions:** migrations, feature flags, config outside the repo,
      anything that touches shared or production systems. Get a yes or no
-     for each one.
+     for each one that the repository's standing delivery authority does not
+     already cover.
    - **Fallbacks:** if a criterion can't be proven here, agree on what
      counts as enough proof before merge, such as a fake or a recorded
      fixture. Record any post-merge checks as follow-up.
@@ -231,8 +235,9 @@ rule to failures found during review or CI.
 
 ## Phase 5: Ship (alone)
 
-Use the `full-send` skill to take the branch to a merged PR. Running `sdlc`
-gives the same permission as "full send". If the user asked you to stop
+Use the `full-send` skill to take the branch to a merged PR, and through its
+"Release" section when the repository gives standing delivery authority. Running
+`sdlc` gives the same permission as "full send". If the user asked you to stop
 before merging or a proof, review, or merge gate remains blocked, use
 `full-stop` instead. The review and evidence rules below apply in either
 mode.
@@ -260,7 +265,8 @@ mode.
   is not proof of deployment; record a release only after observing the target
   environment.
 
-**Done when** the PR is merged (or handed off under `full-stop`), reusable
+**Done when** the PR is merged (or handed off under `full-stop`), the change is
+live and checked where your authority covers release, reusable
 learnings are recorded as described below, and you have sent the final
 report from `full-send`, with a link to `.sdlc/<name>/`.
 
@@ -308,8 +314,10 @@ These replace the steps in `sol-loop` and `code-review` that ask the user:
 - If a finding is still disputed after two replies, decide it yourself
   and record both sides. If the disputed finding is a blocker, do not
   merge. Leave the PR open, as in `full-stop`.
-- If Sol is unavailable, do not swap in another model. Finish with
-  `code-review` alone, note it in the report, and do not merge.
+- If Sol is unavailable, use `full-send`'s fallback: the strongest available
+  model that did not write the change, in a fresh context, with the same brief
+  and budget. Name it in the PR. If no independent model is available, finish
+  with `code-review` alone, note it in the report, and do not merge.
 - Running `sdlc` counts as permission to push once the reviews end.
 
 In the PR description, add the sol-loop line (`Reviewed with sol-loop:
@@ -376,8 +384,8 @@ the final report. This overrides "Asking the user" in `full-send`.
   the artifact for that phase.
 - If you are blocked, take the safe path and keep going where you can:
   - Never take a risky action the user did not approve in `INTAKE.md`.
-    Deleting data, touching production, and changing things outside the
-    repo count as risky.
+    Deleting data, changing things outside the repo, and touching production
+    count as risky, except a release that full-send's "Release" section covers.
   - If you can't prove a criterion, or the merge gate can't pass, finish
     everything else. Leave the PR open and unmerged, with the gaps marked
     ⚠️ in the evidence table.
@@ -394,6 +402,7 @@ the final report. This overrides "Asking the user" in `full-send`.
 - Write each artifact before you start the next phase. If an artifact and
   your memory disagree, trust the artifact.
 - Any UI work, in any phase or outside `sdlc`, uses the `impeccable` skill.
-- Any test work, in any phase, follows the `testing` skill.
+- Any test work, in any phase, follows the `testing` skill. If the repository
+  ships its own testing skill, use that one wherever this file says `testing`.
 - Keep scope to `INTAKE.md`. If you find something unrelated, note it in the
   final report. Do not fix it.

@@ -1,8 +1,8 @@
 ---
 name: definition-of-done
 description: >-
-  Definition of done for a change in a digimuza app or system-core: classify
-  what the diff touches, run the repo's CI checks, review what CI cannot
+  Definition of done for a change in any repository: classify what the diff
+  touches, run the repo's CI checks, review what CI cannot
   catch, list the docs to update, and end with a mergeable / not-mergeable
   verdict. Use when the user asks "is this ready", "prepare a PR", "run the
   checks", "what do I need to update", or before committing or filing a PR;
@@ -20,19 +20,24 @@ it. Read-only: this skill never commits, pushes, or runs anything with
 
 ```sh
 git fetch origin --quiet
-base=$(git merge-base HEAD origin/main)
+base=$(git merge-base HEAD "origin/$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name)")
 git diff --name-status "$base"   # committed
 git status --short               # uncommitted and untracked
 ```
 
-Mark every row whose path matches. Each marked row adds its steps. When a
+Read the repository's `AGENTS.md` first. Its layout, commands and checks win over
+the examples below; treat a path here as "the file that plays this role".
+
+Mark every row that applies. Each marked row adds its steps. When a
 path belongs to a stack area, also load that area's skill (`nextjs`,
 `business-module`, …) and apply its "Checks" or "Checklist" section.
 
 | Touches | Extra steps |
 | --- | --- |
-| `app/**`, `components/**` (anything the user sees) | `impeccable` context step, `polish` and detector on the changed files; screenshots at desktop and phone widths, light and dark |
-| `lib/i18n/messages.ts` or any new user-facing string | every key exists in both `lt` and `en`; no hard-coded strings in the diff |
+| Anything the user sees (`app/**`, `components/**`, `apps/**`, UI packages) | `impeccable` context step, `polish` and detector on the changed files; screenshots at desktop and phone widths, light and dark |
+| A new user-facing string | it is in the language the repository requires; where there is a message catalog, every locale has the key |
+| A migration or schema change | it is additive, so the previous release still runs on the new schema; tested on existing rows in a disposable database. Otherwise rollback is impossible and the owner decides |
+| An API contract, route or generated client | the contract, generated files and every consumer are updated together, or the change is additive |
 | A business module (system-core `src/<id>/**`, or `modules/index.ts` in an app) | `business-module` checklist: permissions and subroles, the six required tests, AI tool rules; run the `module-verify` skill |
 | `package.json` exports, `src/*/index.ts` in system-core | the public API changed: the pack check passes, the change is additive or the PR says what breaks |
 | `env.ts`, `lib/server-env.ts`, `.env.example` | every new key is in `.env.example` and the README env table; no value committed |
@@ -43,8 +48,8 @@ path belongs to a stack area, also load that area's skill (`nextjs`,
 ## 2. Run the checks
 
 Find the commands in the repo, do not guess them: the CI workflow under
-`.github/workflows/` first, then the `package.json` scripts. A typical app
-runs:
+`.github/workflows/` first, then `AGENTS.md`, then the `package.json` scripts
+(often one `verify` script). A typical app runs:
 
 ```sh
 pnpm typecheck
@@ -102,6 +107,9 @@ End with:
 
 "Mergeable" needs every check passing or failing only as it does on the base,
 every marked row's steps done, and no open item in section 3.
+
+Mergeable is not done. Where the repository gives agents delivery authority, the
+work is done when the commit is live and checked: continue with `full-send`.
 
 ## Guardrail: pre-push hook
 

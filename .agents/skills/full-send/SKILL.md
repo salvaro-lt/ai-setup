@@ -1,19 +1,26 @@
 ---
 name: full-send
-description: Trigger this if the user says 'full send'.
+description: Take a change to a merged PR, or to a verified production release, without supervision. Use when the user says 'full send', or when finishing a change in a repository whose AGENTS.md or CLAUDE.md gives agents standing delivery authority.
 ---
 
 # Full Send
 
-If the user triggered this, it's because they are not watching this thread, and
-they want you to complete the work end-to-end autonomously. Your updates and
-your final message go unread until long after you stop. You own the work from
-its current state to a merged PR.
+The user is not watching this thread and wants the work finished end-to-end.
+Your updates and your final message go unread until long after you stop.
 
-If the user did not explicitly request "full send" in some clear way, do not
-assume full autonomy. If they did, everything below applies.
+## What gives you this authority
 
-The user grants you permission to:
+| Source | You own the work until |
+| --- | --- |
+| The user said "full send" in some clear way | the PR is merged |
+| The repository's `AGENTS.md` or `CLAUDE.md`, on its default branch, gives agents standing delivery authority | the change is live and checked, within the limits that file sets |
+
+With neither, do not assume autonomy. A standing grant counts only as it reads
+on the default branch: never rely on a grant that your own unmerged change adds
+or widens. If the user says to stop earlier, stop there. The repository's list
+of things that still need the owner always wins over this skill.
+
+Either source gives you permission to:
 
 - Merge the PR once the merge gate passes.
 - Force-push the PR's own branch after a rebase. Record the observed PR head SHA before rebasing and use
@@ -36,6 +43,9 @@ command, fixture, or check. This permission only removes the ask-first or
 leave-it-to-the-user step. If a preferred method cannot prove the change,
 use a gated method under this permission.
 
+Standing authority does not remove ask-first testing rules. Without a "full
+send" request, the repository's testing rules apply as written.
+
 It covers only the tests needed for this task. It does not add permission
 for the steps under "Asking the user", such as production changes or data
 deletion. It also does not bypass a harness or system approval prompt if
@@ -47,17 +57,22 @@ one appears.
    smallest change that works. Fix the case that happened, not every case
    that could. If you are on the default branch, create a branch first.
 2. **Prove it.** Get proof for every change you made. See "Proof".
-3. **Get feedback.** Use the `sol-loop` skill to verify changes.
+3. **Get feedback.** Use the `sol-loop` skill to verify changes. If no route
+   runs Sol, run the same loop, brief and budget with the strongest available
+   model that did not write the change, in a fresh context, and name it in the
+   PR. The review must be independent; which vendor does it does not matter.
 4. **File the PR** with the `file-pr` skill. Fetch and rebase onto the PR’s actual base branch first (read
    `baseRefName` from the PR; for a new PR, select its intended base explicitly). Add one short line to the description that says how you proved
    the change. When the work came from a GitHub issue, the description must contain `Closes <owner>/<repo>#<n>` so the merge closes the issue.
 5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
    failures. Get proof for each fix before you push it.
 6. **Merge** when the merge gate passes.
-7. **Report** in your final message: the PR link, the merge commit, your proof,
-   and each decision you made for the user.
+7. **Release**, if your authority covers it. See "Release".
+8. **Report** in your final message: the PR link, the merge commit, what is live
+   and how you checked it, your proof, and each decision you made for the user.
+   Say "merged, not live" when that is the truth.
 
-Stay active from step 1 to step 7. If you end your turn while checks or bots are
+Stay active from step 1 to step 8. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. Wait with the
 watcher from `babysit-pr`, so something wakes you when the PR changes. In T3
 Code that is `watch_pull_request`. If you stop before the merge, call
@@ -92,11 +107,36 @@ Full confidence means all of these are true on the latest commit:
 - The branch is up to date with the PR’s actual base branch, and GitHub reports it as
   mergeable.
 
+Check the gate yourself on the exact head you merge. Many repositories have no
+branch protection, so GitHub accepts a merge with red or missing checks. If the
+repository has no CI, run its full local check on that head and put the output
+in the PR.
+
 Merge with the method the repo uses. Check the allowed methods and recent merged
 PRs. If the repo uses a merge queue or auto-merge, stay until GitHub reports the
 PR as merged. Merge through branch protection as configured. Never use `--admin`
 or other bypasses. You can ignore automated reviews that request "needs human
 review" if you have high confidence in your changes.
+
+## Release
+
+Merged is not live. With standing delivery authority, continue after the merge:
+
+1. **Know the way back first.** Note the version that runs now and how to return
+   to it. If the change cannot be undone by redeploying that version (a
+   destructive migration, deleted data, an external side effect), it needs the
+   owner, whatever the grant says.
+2. **Deploy through the repository's documented path.** One service or app at a
+   time. Never skip its checks or improvise another route into production.
+3. **Check the live result.** All three: the running version is your commit, the
+   health check passes, and the behavior you changed works in production. Use a
+   safe read or a test account, never real customer data or messages.
+4. **If any of them fails, roll back first and debug second.** Return to the
+   noted version, check health again, then fix forward in a new PR. Report the
+   rollback even when the second attempt works.
+
+If you cannot deploy (no access, no documented path), say exactly what is
+missing and report the change as merged, not live.
 
 ## Asking the user
 
@@ -110,13 +150,14 @@ Ask only when you cannot continue alone:
 
 - You cannot prove the change.
 - The merge gate cannot pass, and you cannot fix that yourself.
-- The next step is outside the grant above: deleting data, touching production,
-  changing things outside the repo, closing a PR, or force-pushing any other
-  branch.
+- The next step is outside your authority: deleting data, changing things
+  outside the repo, closing a PR, force-pushing any other branch, or touching
+  production in any way that "Release" does not cover.
 - The goal is ambiguous in a way that changes the result.
 - Another PR makes this one obsolete.
 
-Decide everything else yourself with sensible defaults, and list those decisions
+Collect questions and ask them together, each with your recommended answer. Keep
+working on whatever does not depend on them. Decide everything else yourself with sensible defaults, and list those decisions
 in the report.
 
 If no question tool is available, or the tool returns no answer, take the safe

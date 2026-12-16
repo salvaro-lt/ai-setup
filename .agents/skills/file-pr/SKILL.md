@@ -6,8 +6,9 @@ description: File a concise pull request. Use when the user asks to file, open, 
 # File PR
 
 Before filing, check whether a PR for this branch already exists. Review the
-diff locally against the base branch (`origin/develop`; this repo has no `main`) to make sure its
-contents match the goal.
+diff locally against the base branch to make sure its contents match the goal.
+The base is the repository's default branch unless its docs name another:
+`gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`.
 
 PR titles usually become commit messages, so follow the repository's title
 conventions. Look at recently merged PRs and Git history for examples. Prefer a
